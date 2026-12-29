@@ -8,7 +8,7 @@ terminée et tout corrigé, l'auteur renomme le fichier sans « relecture » et 
 les scripts ne servent alors plus.
 
 ## Contenu
-Copie de `mfc_5_final_cut_fr.tex`, dont les sections en attente sont remplies :
+Copie de `mfc_5_final_cut_fr.tex`, dont les sections vides sont remplies :
 - 1 Notations : document 1, et un tableau pour la construction elliptique ;
 - 2 Constructions et fonctionnelle associée : document 0, sections 1 et 3 ;
 - 3 Deux constructions de référence : texte du fichier principal, inchangé ;

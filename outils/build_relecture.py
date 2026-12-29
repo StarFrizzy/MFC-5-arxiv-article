@@ -220,10 +220,10 @@ biblio = bloc('0-bibliographie', b0) + bloc('4-bibliographie', b4) + r'\end{theb
 
 # ---------- Remplissage du fichier principal ----------
 def attente(titre):
-    """Titre d'une section en attente, suivi de son bloc inprogress."""
-    d = principal.index(r'\section{' + titre + '}')
-    f = principal.index(r'\end{inprogress}', d) + len(r'\end{inprogress}')
-    return principal[d:f]
+    """Titre d'une section vide du fichier principal."""
+    t = r'\section{' + titre + '}'
+    principal.index(t)
+    return t
 
 
 preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
@@ -232,7 +232,8 @@ tex = changer(
     principal,
     (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}', 1),
     (r'\begin{document}', '% Environnements du document 4\n' + preambule + '\n\n\\begin{document}', 1),
-    ("% Plan de l'article (29/12/2026). Seule la section 3 est rédigée.\n",
+    ("% Plan de l'article (29/12/2026). Seule la section 3 est rédigée ; les sections vides\n"
+     "% sont remplies par outils/build_relecture.py.\n",
      '% Les passages entre %%% DEBUT et %%% FIN viennent des documents 0, 1 et 4.\n'
      '% Contrôle : python3 outils/verifier_blocs.py\n', 1),
     (r'\section{Deux constructions de référence}',
