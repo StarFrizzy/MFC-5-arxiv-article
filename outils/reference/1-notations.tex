@@ -1,0 +1,50 @@
+\subsection{Constructions et fonctionnelle associée}
+
+Notations introduites dans la description d'une construction et de la fonctionnelle associée.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{0.62\textwidth}@{}}
+\hline
+Notation & Signification \\
+\hline
+$T = ABC$ & Triangle inscrit dans le cercle de rayon~$1$, représentant une forme de triangle \\
+$\Omega$ & Centre du cercle circonscrit au triangle (de rayon~$1$) \\
+$O$ & Centre de la construction, un centre du triangle au sens de Kimberling~; par défaut, $O = \Omega$ \\
+$\lambda$ & Paramètre réel, $\lambda \ge 1$ \\
+$A'$, $B'$, $C'$ & Images de $A$, $B$, $C$ par l'homothétie de centre~$O$ et de rapport~$\lambda$ \\
+$f$ & Règle associant un point à une paire ordonnée de sommets et au centre~$O$ \\
+$A_0$, $B_0$, $C_0$ & $A_0 = f(B,C,O)$, $B_0 = f(C,A,O)$, $C_0 = f(A,B,O)$ \\
+$K_{O,f}(X;Y,Z)(\lambda)$ & Règle $K$~: forme convexe de centre de symétrie $f(Y,Z,O)$, dont le bord passe par $X' = O + \lambda(X - O)$ \\
+$K(X;Y,Z)(\lambda)$ & Transformée du triangle au sommet~$X$~: $K_{O,f}(X;Y,Z)(\lambda)$, notée sans $O$ ni $f$, déterminés par le triangle \\
+$K_A(\lambda)$, $K_B(\lambda)$, $K_C(\lambda)$ & $K_{O,f}(A;B,C)(\lambda)$, $K_{O,f}(B;C,A)(\lambda)$, $K_{O,f}(C;A,B)(\lambda)$~: formes convexes emboîtées, de centres de symétrie $A_0$, $B_0$, $C_0$, dont les bords passent par $A'$, $B'$, $C'$ \\
+$\mathcal{C}_A(\lambda)$, $\mathcal{C}_B(\lambda)$, $\mathcal{C}_C(\lambda)$ & Couronnes~: $\mathcal{C}_A(\lambda) = \operatorname{Aire}(K_A(\lambda)) - \operatorname{Aire}(K_A(1))$, et de même \\
+$K_X(\lambda)/\lambda$ & Transformée normalisée en~$\lambda$~: image de $K_X(\lambda)$ par l'homothétie de centre~$O$ et de rapport~$1/\lambda$ \\
+$K_X^\infty$ & Forme symbolique au sommet~$X$~: limite de $K_X(\lambda)/\lambda$ au sens de la distance de Hausdorff quand $\lambda\to+\infty$, lorsqu'elle existe~; $\operatorname{Aire}(K_X^\infty)$ est son aire symbolique \\
+$O_\infty$ & Unique origine de la figure des formes symboliques, dessinée à part de celle de la construction \\
+$\mathcal{A}_A(\lambda)$, $\mathcal{A}_B(\lambda)$, $\mathcal{A}_C(\lambda)$ & Aires radiales~: aires des triangles $AA'C$, $BB'A$, $CC'B$ \\
+$\mathcal{F}(T,\lambda)$ & Fonctionnelle associée à une construction, définie pour $\lambda > 1$ \\
+$\mathcal{F}_A$, $\mathcal{F}_B$, $\mathcal{F}_C$ & Contributions des sommets~: $\mathcal{F}_A = \mathcal{A}_A/\mathcal{C}_A$, etc.~; $\mathcal{F} = \mathcal{F}_A + \mathcal{F}_B + \mathcal{F}_C$ \\
+$\overline{T}$ & Image du triangle~$T$ par une réflexion \\
+$\mathcal{F}_-(T,\lambda)$ & Fonctionnelle obtenue avec l'ordre de parcours inverse~; $\mathcal{F}_-(T,\lambda) = \mathcal{F}(\overline{T},\lambda)$ \\
+$\mathcal{F}_{\mathrm{s}}$, $\mathcal{F}_{\mathrm{a}}$ & Parties symétrique et antisymétrique~: $\mathcal{F}_{\mathrm{s}} = \tfrac{1}{2}(\mathcal{F} + \mathcal{F}_-)$, $\mathcal{F}_{\mathrm{a}} = \tfrac{1}{2}(\mathcal{F} - \mathcal{F}_-)$ \\
+$\mathcal{D}$ & Domaine des angles~: $\{(A,B) \mid A \ge 0,\ B \ge 0,\ A + B \le \pi\}$, avec $C = \pi - A - B$~; découpé en six chambres de Weyl par les triangles isocèles \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Construction circulaire}
+
+Notations propres à la construction circulaire.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{0.62\textwidth}@{}}
+\hline
+Notation & Signification \\
+\hline
+$\mathcal{S}(T,\lambda)$ & Fonctionnelle $\mathcal{F}(T,\lambda)$ de la construction circulaire \\
+$\mathcal{S}_A$, $\mathcal{S}_B$, $\mathcal{S}_C$ & Contributions $\mathcal{F}_A$, $\mathcal{F}_B$, $\mathcal{F}_C$ de la construction circulaire~; $\mathcal{S} = \mathcal{S}_A + \mathcal{S}_B + \mathcal{S}_C$ \\
+\hline
+\end{tabular}
+\end{center}

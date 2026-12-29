@@ -1,0 +1,52 @@
+\textbf{Conclusion des exemples.} La limite peut être proportionnelle ou non
+à celle de la construction circulaire, y compris avec des aires symboliques
+variables (encadré qui suit le théorème~\ref{thm:caracterisation}, sous-section~\ref{sec:th-caract}). D'après les théorèmes de la section~\ref{sec:theoremes}, seules
+comptent les aires des formes symboliques, à travers l'équation~(E).
+\end{indraft}
+
+\subsubsection{Variante à dénominateur unique}\label{sec:variante}
+
+\begin{indraft}
+On considère la fonctionnelle à dénominateur unique
+\[
+\mathcal{F}'(T,\lambda)=\frac{\mathcal{A}_A(\lambda)+\mathcal{A}_B(\lambda)+\mathcal{A}_C(\lambda)}
+{\operatorname{Aire}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)},
+\]
+où les aires radiales sont celles de~$\mathcal{F}$, avec
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$. Au
+dénominateur, une partie du plan commune à plusieurs couronnes n'est comptée
+qu'une fois. Pour la construction circulaire, les trois couronnes coïncident
+et ont pour aire $\pi(\lambda^2-1)$, donc $\mathcal{F}'=\mathcal{S}$.
+
+\begin{proposition}
+Pour toute construction vérifiant~(H) et tout triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}'(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Aire}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)},
+\qquad
+\frac{\mathcal{F}'}{\mathcal{S}}\longrightarrow
+\frac{\pi}{\operatorname{Aire}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)} .
+\]
+En particulier, la propriété~(P), avec $\mathcal{F}'$ à la place
+de~$\mathcal{F}$, est satisfaite avec la constante~$\rho$ si et seulement si
+$\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ pour tout triangle.
+\end{proposition}
+
+\begin{proof}
+Le numérateur vaut $\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$. D'après la
+sous-section~\ref{sec:reunion}, le dénominateur vaut
+$\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)$, avec
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ et $\operatorname{Aire}(U^\infty)>0$. Donc
+\[
+\lambda\,\mathcal{F}'=\frac{\lambda(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)}
+{2\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)}
+\longrightarrow\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Aire}(U^\infty)} .
+\]
+D'après la sous-section~\ref{sec:limite-commune},
+$\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, qui est
+strictement positif, car les trois sinus ne peuvent pas s'annuler ensemble pour
+un triangle. Donc $\mathcal{F}'/\mathcal{S}=\lambda\mathcal{F}'/\lambda\mathcal{S}$
+tend vers $\pi/\operatorname{Aire}(U^\infty)$, et (P) pour~$\mathcal{F}'$
+signifie que cette limite vaut~$\rho$ pour tout triangle.
+\end{proof}
+\end{indraft}

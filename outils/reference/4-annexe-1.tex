@@ -1,0 +1,121 @@
+\section*{Annexe~: visualisations des formes symboliques}
+\addcontentsline{toc}{section}{Annexe~: visualisations des formes symboliques}
+
+\begin{indraft}
+Pour chaque construction, une animation montre comment les formes $K_X(\lambda)$
+et les formes symboliques $K_X^\infty$ (sous-section~\ref{sec:prolegomenes}) varient avec le
+triangle. Une animation ne peut pas s'afficher dans un PDF~: pour la voir, ouvrir le
+lien Colab donné dans la légende de la figure de chaque construction. Chaque
+figure ci-dessous montre, pour le triangle scalène acutangle
+$(2\pi/9,4\pi/9,\pi/3)$, le même pour toutes les constructions, les panneaux
+central et droit de l'animation~; ce triangle est marqué par le point rouge de
+la figure~\ref{fig:path}.
+
+\textbf{Panneaux.} Chaque image d'une animation comporte trois panneaux.
+\begin{itemize}
+\item À gauche~: le domaine d'étude dans le plan $(A,B)$, c'est-à-dire les deux
+chambres de Weyl $A\le B$, $A\le C$, triangle de sommets $E=(\pi/3,\pi/3)$,
+$P_0=(0,0)$ et $P_1=(0,\pi)$~; les segments en pointillés sont les triangles
+rectangles. Le parcours est tracé, et un point marque le triangle courant.
+\item Au centre~: la construction pour $\lambda=1{,}4$~: cercle circonscrit,
+centre~$O$, triangle $ABC$ et formes $K_A(\lambda)$, $K_B(\lambda)$,
+$K_C(\lambda)$.
+\item À droite~: la construction symbolique ($\lambda=\infty$)~: cercle unité de
+centre~$O_\infty$, le triangle reporté comme repère, et les formes symboliques
+$K_A^\infty$, $K_B^\infty$, $K_C^\infty$. Comme le bord de
+$K_X(\lambda)/\lambda$ passe par~$X$, le bord de $K_X^\infty$ passe par le
+sommet~$X$ du triangle reporté. Chaque forme symbolique est tracée
+dans la couleur de son sommet~: rouge en~$A$, vert en~$B$, violet en~$C$.
+\end{itemize}
+
+\textbf{Parcours.} Le parcours part du triangle équilatéral~$E$~:
+\[
+P(s)=E+s\,\bigl[(1-t)(P_0-E)+t\,(P_1-E)\bigr],\qquad
+t=\tfrac12\bigl(1-\cos(\pi N s)\bigr),\qquad s\in[0,1].
+\]
+Pour $s$ fixé, le point est sur le segment qui joint $E+s(P_0-E)$, sur la droite
+des isocèles $A=B$, à $E+s(P_1-E)$, sur la droite des isocèles $A=C$, et sa
+première coordonnée est $A=\tfrac{\pi}{3}(1-s)$. Quand $s$ croît, le point fait
+$N$ allers ou retours entre les deux droites d'isocèles pendant que $A$ décroît
+de $\pi/3$ à~$0$~; les points de rebroussement sont des triangles isocèles. Le
+parcours est lisse~: le triangle et les formes varient continûment
+(figure~\ref{fig:path}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_path.pdf}{%
+  \includegraphics[width=0.4\textwidth]{fig_path.pdf}%
+}{%
+  \fbox{\parbox{0.4\textwidth}{\centering\small
+    Figure \texttt{fig\_path.pdf} not yet generated.}}%
+}
+\caption{Parcours des animations dans le domaine d'étude, avec $N=24$ passages~: départ en~$E$ (point noir), points de rebroussement sur les droites d'isocèles $A=B$ et $A=C$ (points bleus), flèches dans le sens du parcours~; en pointillés, les triangles rectangles. Le point rouge est le triangle $(2\pi/9,4\pi/9,\pi/3)$ représenté dans les figures ci-dessous. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/fig_path.ipynb}{open in Colab}.}
+\label{fig:path}
+\end{figure}
+
+\textbf{Paramètres des notebooks.} Ils sont fixés dans la première cellule~:
+\begin{itemize}
+\item \texttt{LAM} $=1{,}4$~: valeur de~$\lambda$ du panneau central~;
+\item \texttt{N} $=24$~: nombre de passages entre les deux droites d'isocèles~;
+\item \texttt{STEP} $=1^\circ$~: le parcours est rééchantillonné avec ce pas
+d'abscisse curviligne, une image par pas~; l'extrémité dégénérée ($A<0{,}5^\circ$)
+est laissée de côté~;
+\item \texttt{FPS} $=30$~: images par seconde de la vidéo~;
+\item \texttt{PAUSE} $=0{,}5$\,s~: la vidéo s'arrête sur le triangle équilatéral et
+sur chaque point de rebroussement isocèle~;
+\item \texttt{COLORS}~: couleurs des formes symboliques aux sommets $A$, $B$, $C$~;
+\item \texttt{TRIANGLE} $=(40^\circ,80^\circ,60^\circ)$~: le triangle des
+figures ci-dessous (notebooks des figures seulement).
+\end{itemize}
+Le cadre du panneau central est le même pendant toute la vidéo.
+
+\textbf{Construction circulaire.} Les formes $K_A(\lambda)=K_B(\lambda)=K_C(\lambda)$
+sont le disque de centre~$O$ et de rayon~$\lambda$. La forme symbolique est le
+disque unité, le même aux trois sommets et pour tout triangle.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_circle.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_circle.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_circle.pdf} not yet generated.}}%
+}
+\caption{Construction circulaire, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_circle.ipynb}{open in Colab}.}
+\label{fig:sym-circle}
+\end{figure}
+
+\textbf{Construction elliptique.} $K_A(\lambda)$ est l'ellipse de foyers $B$ et
+$C$ dont le bord passe par~$A'$. Quand $\lambda$ croît, les ellipses
+s'arrondissent, et la forme symbolique est le disque unité aux trois sommets,
+pour tout triangle (les foyers $B$, $C$ restent fixes tandis que
+$\lvert A'B\rvert/\lambda$ et $\lvert A'C\rvert/\lambda$ tendent vers~$1$~; les deux demi-axes
+divisés par~$\lambda$ tendent donc vers~$1$).
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_elliptic.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_elliptic.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_elliptic.pdf} not yet generated.}}%
+}
+\caption{Construction elliptique, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_elliptic.ipynb}{open in Colab}.}
+\label{fig:sym-elliptic}
+\end{figure}
+
+\textbf{Carrés parallèles au côté opposé (sous-section~\ref{sec:carres-cote}).} La forme
+symbolique en~$A$ est le carré de centre~$O_\infty$, de côtés parallèles et
+perpendiculaires à~$(BC)$ et de demi-côté
+$s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)$. Le long du
+parcours, les trois carrés tournent avec les côtés du triangle et leurs tailles
+varient.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_squares_side.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_squares_side.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_squares\_side.pdf} not yet generated.}}%
+}
+\caption{Carrés parallèles au côté opposé, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_squares_side.ipynb}{open in Colab}.}
+\label{fig:sym-squares-side}
+\end{figure}

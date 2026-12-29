@@ -1,0 +1,44 @@
+\textbf{Ellipses de forme fixe (sous-section~\ref{sec:ellipses-fixes}).} La forme symbolique en~$A$
+est l'ellipse de centre~$O_\infty$, de grand axe perpendiculaire à~$(BC)$ et de
+demi-axes $b_A$ et~$2b_A$, où $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$. Le long
+du parcours, les trois ellipses tournent avec les côtés du triangle et leurs
+tailles varient.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_ellipses_fixed.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_ellipses_fixed.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_ellipses\_fixed.pdf} not yet generated.}}%
+}
+\caption{Ellipses de forme fixe, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_fixed.ipynb}{open in Colab}.}
+\label{fig:sym-ellipses-fixed}
+\end{figure}
+
+\textbf{Ellipses orientées par $(OA)$ à aires compensées (l'encadré qui suit le théorème~\ref{thm:caracterisation}).}
+Pour cette figure et son animation, le rapport~$b$ est remplacé par le
+rapport~$b_g$ de l'encadré qui suit le théorème~\ref{thm:caracterisation}, avec
+$g(x)=\sin\bigl(\tfrac32(x-\tfrac\pi3)\bigr)$ et $\varepsilon=0{,}6$, ce qui rend les
+trois formes symboliques plus distinctes. La forme symbolique en~$A$ est
+l'ellipse de centre~$O_\infty$ de demi-axes $1$ sur~$(OA)$ et $b_g(A,B,C)$~; les
+écarts au disque unité se compensent toujours dans la limite
+de~$\lambda\mathcal{F}$.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_ellipses_compensation.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_ellipses_compensation.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_ellipses\_compensation.pdf} not yet generated.}}%
+}
+\caption{Ellipses orientées par $(OA)$ à aires compensées, rapport~$b_g$ de l'encadré qui suit le théorème~\ref{thm:caracterisation}, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_compensation.ipynb}{open in Colab}.}
+\label{fig:sym-ellipses-compensation}
+\end{figure}
+
+\textbf{Ellipses orientées par $(OA)$ de forme fixe.} Cette construction n'est
+pas étudiée dans ce document. Si le rapport des axes est une constante $b\neq1$,
+la forme symbolique en~$A$ est l'ellipse de centre~$O_\infty$ de demi-axes $1$
+sur~$(OA)$ et~$b$, la même pour tout triangle à rotation près~; d'après
+le corollaire de la sous-section~\ref{sec:aire-constante},
+$\lim_{\lambda\to+\infty}\lambda\mathcal{F}=\frac1b\lim_{\lambda\to+\infty}\lambda\mathcal{S}$.
+\end{indraft}

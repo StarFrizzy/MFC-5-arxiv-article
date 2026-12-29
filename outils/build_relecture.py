@@ -1,95 +1,253 @@
-"""Version de relecture : notations + documents 0 et 4 réunis (français).
+"""Remplit le fichier principal du projet avec les documents 0, 1 et 4 (français).
 
-Usage, depuis un dossier qui contient les clones des dépôts :
-    MFC-0-geometric-framework, MFC-1-notations, MFC-4-asymptotic-theorem
-    python3 build_relecture.py <dossier_des_clones> <dossier_de_sortie>
-puis compiler <dossier_de_sortie>/mfc_final_cut_relecture_fr.tex (pdflatex, 3 passes).
+À N'EXÉCUTER QU'UNE FOIS. Le fichier produit, mfc_final_cut_relecture_fr.tex, est
+ensuite un document autonome : le script refuse de l'écraser.
 
-Contenu produit :
-- page de titre et résumé du document 0, puis une table des matières commune ;
-- les notations (document 1) en tête, sans numéro ni mention de leur origine ;
-- le document 0, puis le document 4 (annexe comprise), chacun avec un titre visible
-  et sa numérotation propre (les renvois internes restent justes) ;
-- aucun saut de page entre les chapitres, sauf après la table des matières ;
-- une bibliographie commune (documents 0 et 4), puis la liste des notes d'édition.
-Les sources ne sont pas modifiées.
+Usage, depuis la racine de MFC-5-final-cut :
+    python3 outils/build_relecture.py <dossier_des_clones>
+où <dossier_des_clones> contient les clones de MFC-0-geometric-framework,
+MFC-1-notations et MFC-4-asymptotic-theorem.
+
+Le fichier produit est une copie de mfc_5_final_cut_fr.tex dont les sections en
+attente (1, 2, 4 et 5) sont remplies. Chaque passage copié est encadré par deux
+balises (%%% DEBUT nom / %%% FIN nom) et enregistré dans outils/reference/, ce qui
+permet à outils/verifier_blocs.py de signaler toute modification.
+
+Les seuls changements apportés aux passages copiés sont ceux qu'impose la réunion :
+niveau des titres, étiquettes, et renvois (« document~0, section~1 », « théorème~1 »...)
+remplacés par des \\ref. Ils sont tous écrits ci-dessous ; le script s'arrête si l'un
+d'eux ne trouve pas exactement le texte attendu.
 """
-import os, re, shutil, sys
+import os
+import re
+import shutil
+import subprocess
+import sys
 
-src, out = sys.argv[1], sys.argv[2]
-D0 = os.path.join(src, 'MFC-0-geometric-framework')
-D1 = os.path.join(src, 'MFC-1-notations')
-D4 = os.path.join(src, 'MFC-4-asymptotic-theorem')
+ICI = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(ICI)
+REF = os.path.join(ICI, 'reference')
+SORTIE = os.path.join(RACINE, 'mfc_final_cut_relecture_fr.tex')
 
-
-def rd(p):
-    return open(p, encoding='utf-8').read().split('\n')
-
-
-def find(L, s, start=0):
-    for i in range(start, len(L)):
-        if L[i].startswith(s):
-            return i
-    raise SystemExit('introuvable : ' + s)
-
-
-d0 = rd(os.path.join(D0, 'mfc_0_geometric_framework_fr.tex'))
-d1 = rd(os.path.join(D1, 'mfc_1_notations_fr.tex'))
-d4 = rd(os.path.join(D4, 'mfc_4_asymptotic_theorem_fr.tex'))
-
-b0 = find(d0, r'\begin{document}'); c0 = find(d0, r'\clearpage', b0)
-bib0 = find(d0, r'\begin{thebibliography}'); ebib0 = find(d0, r'\end{thebibliography}')
-b1 = find(d1, r'\begin{document}'); c1 = find(d1, r'\clearpage', b1); e1 = find(d1, r'\end{document}')
-b4 = find(d4, r'\begin{document}'); c4 = find(d4, r'\clearpage', b4)
-bib4 = find(d4, r'\begin{thebibliography}'); ebib4 = find(d4, r'\end{thebibliography}')
-
-SUB = r'\mfgsubtitle{Documents 0, 1 et 4 --- version de relecture}'
-head = '\n'.join(d0[:b0])
-head = re.sub(r'\\mfgsubtitle\{[^}]*\}', lambda m: SUB, head) if r'\mfgsubtitle' in head else head + '\n' + SUB
-head += '\n' + r'\renewcommand{\contentsname}{Table des matières}'
-th4 = '\n'.join(l for l in d4[:b4] if l.startswith((r'\newtheorem', r'\theoremstyle')))
+if len(sys.argv) != 2:
+    raise SystemExit(__doc__)
+if os.path.exists(SORTIE):
+    raise SystemExit('Arrêt : ' + SORTIE + ' existe déjà (le script ne sert qu\'une fois).')
+D0, D1, D4 = (os.path.join(sys.argv[1], n) for n in
+              ('MFC-0-geometric-framework', 'MFC-1-notations', 'MFC-4-asymptotic-theorem'))
 
 
-def nobreak(lines):
-    return [l.replace(r'\clearpage', '') for l in lines]
+def lire(*p):
+    with open(os.path.join(*p), encoding='utf-8') as f:
+        return f.read()
 
 
-def part(tag, title, lines):
-    return '\n'.join([
-        r'\setcounter{section}{0}',
-        r'\renewcommand{\theHsection}{' + tag + r'.\arabic{section}}',
-        r'\bigskip\begin{center}\Large\bfseries ' + title + r'\end{center}\medskip',
-        r'\phantomsection\addcontentsline{toc}{section}{\textbf{' + title + '}}',
-    ] + nobreak(lines)) + '\n'
+def commit(d):
+    return subprocess.run(['git', '-C', d, 'rev-parse', '--short', 'HEAD'],
+                          capture_output=True, text=True, check=True).stdout.strip()
 
 
-# notations : sans numéro, sans mention du document 1
-notes = [l for l in d1[c1 + 1:e1]
-         if not l.startswith((r'\printeditnotes', r'\tableofcontents', r'\renewcommand{\contentsname}'))
-         and l.strip() != r'\clearpage']
-notes = '\n'.join(notes)
-notes = notes.replace(r'\section{Notations}', r'\section*{Notations}\addcontentsline{toc}{section}{Notations}', 1)
-notes = re.sub(r'\\subsection\{([^}]*)\}',
-               lambda m: r'\subsection*{' + m.group(1) + r'}\addcontentsline{toc}{subsection}{' + m.group(1) + '}',
-               notes)
-notes = r'\setcounter{section}{0}' + '\n' + r'\renewcommand{\theHsection}{d1.\arabic{section}}' + '\n' + notes + '\n'
+def entre(t, debut, fin):
+    """Texte de t qui va de debut (compris) à fin (non compris)."""
+    if t.count(debut) != 1:
+        raise SystemExit('Début introuvable ou multiple : ' + debut)
+    i = t.index(debut)
+    j = t.find(fin, i + len(debut))
+    if j < 0:
+        raise SystemExit('Fin introuvable : ' + fin)
+    return t[i:j]
 
-p_title = '\n'.join(d0[b0 + 1:c0 + 1]) + '\n' + r'\tableofcontents' + '\n' + r'\clearpage' + '\n'
-p0 = part('d0', 'Document 0 --- Cadre géométrique', d0[c0 + 1:bib0])
-p4 = part('d4', 'Document 4 --- Le théorème asymptotique', d4[c4 + 1:bib4])
-bib = '\n'.join(d0[bib0:ebib0]) + '\n' + '\n'.join(d4[bib4 + 1:ebib4]) + '\n' + r'\end{thebibliography}'
 
-tex = (head + '\n' + r'\input{mfc_draft}' + '\n' + th4 + '\n' + r'\begin{document}' + '\n'
-       + p_title + notes + p0 + p4 + bib + '\n\n' + r'\printeditnotes' + '\n' + r'\end{document}' + '\n')
+def changer(t, *couples):
+    """Remplacements (ancien, nouveau, nombre attendu)."""
+    for ancien, nouveau, n in couples:
+        if t.count(ancien) != n:
+            raise SystemExit('%d occurrence(s) au lieu de %d : %s' % (t.count(ancien), n, ancien))
+        t = t.replace(ancien, nouveau)
+    return t
 
-os.makedirs(os.path.join(out, 'figures', 'questions'), exist_ok=True)
-shutil.copy(os.path.join(D0, 'mfc_preamble.tex'), out)
-shutil.copy(os.path.join(D4, 'mfc_draft.tex'), out)
-for d in (D0, D4):
-    for sub in ('figures', os.path.join('figures', 'questions')):
-        p = os.path.join(d, sub)
-        for f in os.listdir(p):
-            if f.endswith('.pdf'):
-                shutil.copy(os.path.join(p, f), os.path.join(out, sub))
-open(os.path.join(out, 'mfc_final_cut_relecture_fr.tex'), 'w', encoding='utf-8').write(tex)
-print('ok :', os.path.join(out, 'mfc_final_cut_relecture_fr.tex'))
+
+d0 = lire(D0, 'mfc_0_geometric_framework_fr.tex')
+d1 = lire(D1, 'mfc_1_notations_fr.tex')
+d4 = lire(D4, 'mfc_4_asymptotic_theorem_fr.tex')
+principal = lire(RACINE, 'mfc_5_final_cut_fr.tex')
+source = {'0': 'document 0, commit ' + commit(D0), '1': 'document 1, commit ' + commit(D1),
+          '4': 'document 4, commit ' + commit(D4)}
+blocs = {}
+
+
+def bloc(nom, texte):
+    texte = re.sub(r'\n(\\clearpage\n)+', '\n', '\n' + texte).strip('\n') + '\n'
+    blocs[nom] = texte
+    return ('%%% DEBUT ' + nom + ' (' + source[nom[0]] + ')\n' + texte + '%%% FIN ' + nom + '\n')
+
+
+# ---------- Document 1 : notations ----------
+notations = bloc('1-notations', entre(d1, r'\subsection{Constructions et fonctionnelle associée}',
+                                      r'\end{document}'))
+
+# ---------- Document 0 ----------
+socle = bloc('0-socle', changer(
+    entre(d0, r'\section{Constructions sur le socle géométrique}', r'\section{Exemples de constructions}'),
+    (r'\section{Constructions sur le socle géométrique}',
+     r'\subsection{Constructions sur le socle géométrique}\label{sec:socle}', 1)))
+fonctionnelle = bloc('0-fonctionnelle', changer(
+    entre(d0, r'\section{Fonctionnelle associée à une construction}', r'\begin{thebibliography}'),
+    (r'\section{Fonctionnelle associée à une construction}',
+     r'\subsection{Fonctionnelle associée à une construction}\label{sec:fonctionnelle}', 1)))
+
+repere = bloc('0-repere', changer(
+    entre(d0, 'Dans toute cette section, on prend $O$ comme origine', r'\subsection{Construction circulaire}'),
+    ('Dans toute cette section', 'Dans toute cette sous-section', 1),
+    ('sous-section~2.1', r'sous-section~\ref{sec:circulaire}', 1)))
+carres = bloc('0-carres-cote', changer(
+    entre(d0, r'\subsection{Carrés parallèles au côté opposé}', r'\subsection{Ellipses de forme fixe}'),
+    (r'\subsection{Carrés parallèles au côté opposé}',
+     r'\subsubsection{Carrés parallèles au côté opposé}\label{sec:carres-cote}', 1)))
+ellipses = bloc('0-ellipses-fixes', changer(
+    entre(d0, r'\subsection{Ellipses de forme fixe}', r'\subsection{Carrés orientés par'),
+    (r'\subsection{Ellipses de forme fixe}',
+     r'\subsubsection{Ellipses de forme fixe}\label{sec:ellipses-fixes}', 1)))
+
+# ---------- Document 4 ----------
+TH = [(r'théorème~1', r'théorème~\ref{thm:limite}'), (r'théorème~2', r'théorème~\ref{thm:caracterisation}')]
+
+
+def th(t):
+    for a, b in TH:
+        t = t.replace(a, b)
+    return t
+
+
+prolegomenes = bloc('4-prolegomenes', changer(
+    th(entre(d4, r'\section{Prolégomènes}', r'\section{Théorèmes asymptotiques}')),
+    (r'\section{Prolégomènes}', r'\subsection{Prolégomènes}\label{sec:prolegomenes}', 1),
+    ('(document~2)', r'(sous-section~\ref{sec:circulaire})', 1),
+    ('(document~3)', r'(sous-section~\ref{sec:elliptique})', 1)))
+
+theoremes = changer(
+    th(entre(d4, r'\subsection{Asymptotique des formes}', r'\section{Conclusion}')),
+    (r'\subsection{Asymptotique des formes}', r'\subsection{Asymptotique des formes}\label{sec:asymp-formes}', 1),
+    (r'\subsubsection{Formes symboliques}', r'\subsubsection{Formes symboliques}\label{sec:formes-symboliques}', 1),
+    (r'\subsubsection{Symétrie et disque commun}',
+     r'\subsubsection{Symétrie et disque commun}\label{sec:disque-commun}', 1),
+    (r'\subsubsection{Aire de la réunion des couronnes}',
+     r'\subsubsection{Aire de la réunion des couronnes}\label{sec:reunion}', 1),
+    (r'\subsection{Asymptotique des fonctionnelles}',
+     r'\subsection{Asymptotique des fonctionnelles}\label{sec:asymp-fonct}', 1),
+    (r'\subsubsection{Limite}', r'\subsubsection{Limite}\label{sec:th-limite}', 1),
+    (r'\subsubsection{Caractérisation}', r'\subsubsection{Caractérisation}\label{sec:th-caract}', 1),
+    (r'\subsubsection{Aire constante}', r'\subsubsection{Aire constante}\label{sec:aire-constante}', 1),
+    (r'\subsubsection{Variante à dénominateur unique}',
+     r'\subsubsection{Variante à dénominateur unique}\label{sec:variante}', 1),
+    (r'\begin{theorem}[Limite]', r'\begin{theorem}[Limite]\label{thm:limite}', 1),
+    (r'\begin{theorem}[Caractérisation]', r'\begin{theorem}[Caractérisation]\label{thm:caracterisation}', 1),
+    ('(document~0, section~1)', r'(sous-section~\ref{sec:socle})', 1),
+    ('sous-section~2.1.1', r'sous-section~\ref{sec:formes-symboliques}', 1),
+    ('sous-section~2.1.2', r'sous-section~\ref{sec:disque-commun}', 2),
+    ('sous-section~2.1.3', r'sous-section~\ref{sec:reunion}', 1),
+    ('Les trois constructions des encadrés de cette sous-section sont définies dans le document~0,\n'
+     'section~2 (\\emph{Exemples de constructions}), avec le repère',
+     'Les carrés parallèles au côté opposé et les ellipses de forme fixe sont définis dans la\n'
+     'sous-section~\\ref{sec:exemples}, avec le repère', 1),
+    ('dans le document~2 ne fait intervenir', r'à la section~\ref{sec:reference} ne fait intervenir', 1),
+    ('dans le document~0, sous-section~2.3 (', r'dans la sous-section~\ref{sec:carres-cote} (', 1),
+    ('dans le document~0, sous-section~2.4 (', r'dans la sous-section~\ref{sec:ellipses-fixes} (', 1),
+    ('du document~0, section~2.', r'de la sous-section~\ref{sec:exemples}.', 1),
+    ("D'après le document~2", r"D'après la sous-section~\ref{sec:limite-commune}", 2),
+    ('(document~3)', "(voir l'annexe)", 1),
+    ('sous-section~2.2.1', r'sous-section~\ref{sec:th-limite}', 1),
+    ('sous-section~2.2.2', r'sous-section~\ref{sec:th-caract}', 3),
+    ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1))
+# L'encadré sur les carrés orientés par (OA) va dans la version détaillée (documents 2 et 3).
+encadre_oa = entre(theoremes, r'\begin{qabox}{Que vaut la limite pour les carrés orientés par $(OA)$~?}',
+                   r'\textbf{Conclusion des exemples.}')
+avant, apres = theoremes.split(encadre_oa)
+theoremes_a, theoremes_b = bloc('4-theoremes-1', avant), bloc('4-theoremes-2', apres)
+
+conclusion = bloc('4-conclusion', changer(
+    th(entre(d4, r'\section{Conclusion}', r'\section*{Annexe~: visualisations')),
+    (r'\section{Conclusion}' + '\n', '', 1),
+    ('section~2 conduisent', r'section~\ref{sec:theoremes} conduisent', 1),
+    ('(remarque, sous-sections~2.1 et~2.2)',
+     r'(remarque de la sous-section~\ref{sec:th-caract})', 1),
+    ('le document~0 et dans le présent document', 'le présent document', 1)))
+
+annexe = changer(
+    th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
+    ('(section~1)', r'(sous-section~\ref{sec:prolegomenes})', 1),
+    (r'opposé (sous-section~2.2.1)', r'opposé (sous-section~\ref{sec:carres-cote})', 1),
+    (r'fixe (sous-section~2.2.2)', r'fixe (sous-section~\ref{sec:ellipses-fixes})', 1),
+    ("d'après le\nle corollaire de la sous-section~2.2.3",
+     "d'après\nle corollaire de la sous-section~\\ref{sec:aire-constante}", 1))
+figure_oa = entre(annexe, r'\textbf{Carrés orientés par $(OA)$', r'\textbf{Ellipses de forme fixe')
+avant, apres = annexe.split(figure_oa)
+annexe = bloc('4-annexe-1', avant) + '\n' + bloc('4-annexe-2', apres)
+
+b0 = entre(d0, r'\begin{thebibliography}', r'\end{thebibliography}')
+b4 = entre(d4, r'\begin{thebibliography}{9}', r'\end{thebibliography}').replace(r'\begin{thebibliography}{9}' + '\n', '')
+biblio = bloc('0-bibliographie', b0) + bloc('4-bibliographie', b4) + r'\end{thebibliography}' + '\n'
+
+
+# ---------- Remplissage du fichier principal ----------
+def attente(titre):
+    """Titre d'une section en attente, suivi de son bloc inprogress."""
+    d = principal.index(r'\section{' + titre + '}')
+    f = principal.index(r'\end{inprogress}', d) + len(r'\end{inprogress}')
+    return principal[d:f]
+
+
+preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
+                      if l.startswith((r'\newtheorem', r'\theoremstyle', r'\renewcommand{\mfgdraftlabel}')))
+tex = changer(
+    principal,
+    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}', 1),
+    (r'\begin{document}', '% Environnements du document 4\n' + preambule + '\n\n\\begin{document}', 1),
+    ("% Plan de l'article (29/12/2026). Seule la section 3 est rédigée.\n",
+     '% Les passages entre %%% DEBUT et %%% FIN viennent des documents 0, 1 et 4.\n'
+     '% Contrôle : python3 outils/verifier_blocs.py\n', 1),
+    (r'\section{Deux constructions de référence}',
+     r'\section{Deux constructions de référence}\label{sec:reference}', 1),
+    (r'\subsection{Construction circulaire}', r'\subsection{Construction circulaire}\label{sec:circulaire}', 1),
+    (r'\subsection{Construction elliptique}', r'\subsection{Construction elliptique}\label{sec:elliptique}', 1),
+    (r'\subsection{Limite commune}', r'\subsection{Limite commune}\label{sec:limite-commune}', 1),
+    (attente('Notations'), '\\section{Notations}\n\n' + notations, 1),
+    (attente('Constructions et fonctionnelle associée'),
+     '\\section{Constructions et fonctionnelle associée}\n\n' + socle + '\n' + fonctionnelle, 1),
+    (attente('Théorèmes asymptotiques'), '\n'.join([
+        r'\section{Théorèmes asymptotiques}\label{sec:theoremes}', '', prolegomenes,
+        r'\subsection{Deux autres constructions}\label{sec:exemples}', '',
+        'Cette sous-section définit deux constructions qui servent d\'exemples pour les',
+        'théorèmes de cette section.\\editnote{Contre-exemples à rédiger~: des objets qui ne sont pas',
+        'des constructions au sens de la sous-section~\\ref{sec:socle}.}\\editnote{À décider~: ajouter ou non',
+        'les ellipses orientées par $(OA)$ de forme fixe (rapport des axes constant).}', '',
+        repere, carres, ellipses, theoremes_a,
+        "Par exemple, pour les carrés de centre~$A_0$ dont une diagonale est parallèle à",
+        "$(OA)$, la forme symbolique est un carré d'aire~$2$ quel que soit le triangle, et la",
+        "limite vaut $\\pi/2$ fois celle de la construction circulaire.\\editnote{Citer la version",
+        "détaillée (Zenodo), qui contient cette construction.}", '', theoremes_b]), 1),
+    (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
+     + '\n\\printeditnotes\n\n\\clearpage\n\\renewcommand{\\contentsname}{Table des matières}\n\\tableofcontents', 1))
+
+for motif in (r'documents?~[0-9]', r'sections?~[0-9]', r'théorème~[0-9]'):
+    for m in re.finditer(motif, tex):
+        print('Renvoi en dur conservé :', ' '.join(tex[max(0, m.start() - 50):m.end() + 30].split()))
+
+os.makedirs(REF, exist_ok=True)
+for nom, texte in blocs.items():
+    with open(os.path.join(REF, nom + '.tex'), 'w', encoding='utf-8') as f:
+        f.write(texte)
+with open(SORTIE, 'w', encoding='utf-8') as f:
+    f.write(tex)
+shutil.copy(os.path.join(D4, 'mfc_draft.tex'), RACINE)
+
+# Figures citées par le document, copiées depuis les dépôts 0 et 4.
+for nom in sorted(set(re.findall(r'\\IfFileExists\{figures/([^}]*)\}', tex))):
+    for d in (D0, D4):
+        if os.path.exists(os.path.join(d, 'figures', nom)):
+            os.makedirs(os.path.dirname(os.path.join(RACINE, 'figures', nom)), exist_ok=True)
+            shutil.copy(os.path.join(d, 'figures', nom), os.path.join(RACINE, 'figures', nom))
+            break
+    else:
+        print('Figure absente :', nom)
+print('Écrit :', SORTIE, '-', len(blocs), 'passages copiés')
