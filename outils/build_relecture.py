@@ -1,6 +1,6 @@
 """Remplit le fichier principal du projet avec les documents 0, 1 et 4 (français).
 
-Le fichier produit, mfc_arxiv_article_relecture_fr.tex, n'est pas suivi par Git. S'il
+Le fichier produit, mfc_arxiv_article_relecture_fr.tex, est poussé sur GitHub pour qu'Overleaf le compile. S'il
 existe déjà, l'ancien est gardé sous le nom mfc_arxiv_article_relecture_fr_ancien.tex.
 
 Usage, depuis la racine de MFC-5-arxiv-article :

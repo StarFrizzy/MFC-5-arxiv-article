@@ -3,7 +3,7 @@
 Produit par `outils/build_relecture.py`, depuis la racine du dépôt :
 `python3 outils/build_relecture.py <dossier_des_clones>` (clones des dépôts 0, 1 et 4).
 
-Le fichier généré et `outils/reference/` ne sont pas suivis par Git. Une fois la relecture
+Le fichier généré est poussé sur GitHub pour qu'Overleaf le compile ; `outils/reference/` n'est pas suivi par Git. Une fois la relecture
 terminée et tout corrigé, l'auteur renomme le fichier sans « relecture » et le pousse ;
 les scripts ne servent alors plus.
 
