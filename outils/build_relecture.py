@@ -261,7 +261,8 @@ for motif in (r'documents?~[0-9]', r'sections?~[0-9]', r'théorème~[0-9]'):
     for m in re.finditer(motif, tex):
         print('Renvoi en dur conservé :', ' '.join(tex[max(0, m.start() - 50):m.end() + 30].split()))
 
-os.makedirs(REF, exist_ok=True)
+shutil.rmtree(REF, ignore_errors=True)  # retire les passages de références périmés
+os.makedirs(REF)
 for nom, texte in blocs.items():
     with open(os.path.join(REF, nom + '.tex'), 'w', encoding='utf-8') as f:
         f.write(texte)
