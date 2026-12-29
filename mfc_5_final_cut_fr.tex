@@ -31,4 +31,146 @@ sur les formes de triangles}
 \end{inprogress}
 \end{abstract}
 
+\clearpage
+
+% Plan de l'article (29/12/2026). Seule la section 3 est rédigée.
+
+\section{Notations}
+
+\begin{inprogress}
+À reprendre du document~1.
+\end{inprogress}
+
+\section{Constructions et fonctionnelle associée}
+
+\begin{inprogress}
+À reprendre du document~0.
+\end{inprogress}
+
+\section{Deux constructions de référence}
+
+\begin{inprogress}
+Cette section présente la construction circulaire et la construction elliptique,
+et montre que leurs fonctionnelles ont le même comportement quand $\lambda\to+\infty$.
+
+Les deux constructions ont les mêmes aires radiales, car celles-ci ne dépendent
+pas des formes~$K$. Au sommet~$A$, l'aire radiale est celle du
+triangle~$AA'C$. Sa base $AA'$ vaut $\lambda-1$, et la distance de~$C$ à la
+droite~$(OA)$ vaut $\bigl|\sin\widehat{AOC}\bigr|=\lvert\sin 2B\rvert$ d'après le
+théorème de l'angle inscrit. Ainsi, par permutation circulaire,
+\[
+\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert,\qquad
+\mathcal{A}_B(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2C\rvert,\qquad
+\mathcal{A}_C(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2A\rvert .
+\]
+
+\subsection{Construction circulaire}
+
+La construction circulaire est définie par les deux règles suivantes.
+\begin{itemize}
+\item La règle~$f$ est $f(Y,Z,O)=O$~; ainsi $A_0=B_0=C_0=O$.
+\item La règle~$K$ est la suivante~: $K_{O,f}(X;Y,Z)(\lambda)$ est le disque de
+centre~$O$ dont le bord passe par $X'=O+\lambda(X-O)$. Son rayon est~$\lambda$.
+\end{itemize}
+Les trois couronnes sont donc égales, d'aire $\pi(\lambda^2-1)$. On note
+$\mathcal{S}(T,\lambda)$ la fonctionnelle de cette construction. Comme
+$\lambda^2-1=(\lambda-1)(\lambda+1)$,
+\[
+\mathcal{S}(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}
+{2\pi(\lambda+1)} .
+\]
+
+\subsection{Construction elliptique}
+
+La construction elliptique est définie par les deux règles suivantes.
+\begin{itemize}
+\item La règle~$f$ est $f(Y,Z,O)=\tfrac12(Y+Z)$, le milieu de~$[YZ]$~; ainsi
+$A_0$, $B_0$, $C_0$ sont les milieux des côtés $[BC]$, $[CA]$, $[AB]$.
+\item La règle~$K$ est la suivante~: $K_{O,f}(X;Y,Z)(\lambda)$ est l'ellipse
+pleine de foyers $Y$ et~$Z$ dont le bord passe par $X'=O+\lambda(X-O)$.
+\end{itemize}
+
+\textbf{Emboîtement.} On prend $O$ pour origine. Pour~$X=A$, le demi-grand axe
+de $K_A(\lambda)$ vaut $\tfrac12\varphi_A(\lambda)$, avec
+\[
+\varphi_A(\lambda)=A'B+A'C=\lvert\lambda A-B\rvert+\lvert\lambda A-C\rvert .
+\]
+La fonction~$\varphi_A$ est convexe et, comme $\langle A,B\rangle=\cos 2C$ et
+$\langle A,C\rangle=\cos 2B$,
+\[
+\varphi_A'(1)=\frac{\langle A,A-B\rangle}{\lvert A-B\rvert}
++\frac{\langle A,A-C\rangle}{\lvert A-C\rvert}
+=\frac{2\sin^2 C}{\lvert A-B\rvert}+\frac{2\sin^2 B}{\lvert A-C\rvert}>0 .
+\]
+Donc $\varphi_A$ est strictement croissante sur $[1,+\infty[$. Deux ellipses de
+mêmes foyers dont les grands axes sont différents ont des bords disjoints, et
+la plus petite est contenue dans l'intérieur de la plus grande~: les ellipses
+sont emboîtées. Il en va de même en $B$ et~$C$ par permutation circulaire.
+
+\textbf{Couronnes.} La demi-distance focale vaut $\tfrac12 BC=\sin A$, et le
+demi-petit axe de $K_A(\lambda)$ s'en déduit par le théorème de Pythagore. Ainsi
+\[
+\operatorname{Aire}\bigl(K_A(\lambda)\bigr)
+=\frac{\pi}{4}\,\varphi_A(\lambda)\sqrt{\varphi_A(\lambda)^2-4\sin^2 A} .
+\]
+La couronne $\mathcal{C}_A(\lambda)$ est la différence entre cette aire et sa
+valeur en $\lambda=1$. On note $\mathcal{M}(T,\lambda)$ la fonctionnelle de cette
+construction.
+
+\subsection{Limite commune}
+
+\begin{proposition}
+Pour tout triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{S}(T,\lambda)
+=\lim_{\lambda\to+\infty}\lambda\,\mathcal{M}(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\pi} .
+\]
+\end{proposition}
+
+\begin{proof}
+Pour~$\mathcal{S}$, la limite se lit sur l'expression de~$\mathcal{S}$, puisque
+$\lambda/(\lambda+1)\to1$.
+
+Pour~$\mathcal{M}$, on a $\lvert\lambda A\rvert=\lambda$ et
+$\lvert B\rvert=\lvert C\rvert=1$, donc, par l'inégalité triangulaire,
+$2(\lambda-1)\le\varphi_A(\lambda)\le2(\lambda+1)$, d'où
+$\varphi_A(\lambda)/\lambda\to2$. Alors
+\[
+\frac{\operatorname{Aire}\bigl(K_A(\lambda)\bigr)}{\lambda^2}
+=\frac{\pi}{4}\cdot\frac{\varphi_A(\lambda)}{\lambda}
+\sqrt{\Bigl(\frac{\varphi_A(\lambda)}{\lambda}\Bigr)^2-\frac{4\sin^2 A}{\lambda^2}}
+\longrightarrow\pi .
+\]
+Comme $\operatorname{Aire}(K_A(1))$ ne dépend pas de~$\lambda$, on a aussi
+$\mathcal{C}_A(\lambda)/\lambda^2\to\pi$, et
+\[
+\lambda\,\frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+=\frac{\lambda(\lambda-1)}{2\lambda^2}\cdot
+\frac{\lvert\sin 2B\rvert}{\mathcal{C}_A(\lambda)/\lambda^2}
+\longrightarrow\frac{\lvert\sin 2B\rvert}{2\pi} .
+\]
+Les termes en $B$ et~$C$ s'en déduisent par permutation circulaire, et l'on
+obtient le résultat en les additionnant.
+\end{proof}
+
+Les disques et les ellipses sont des formes différentes, et pourtant les deux
+fonctionnelles ont la même limite. La section suivante explique ce fait et
+détermine quelles constructions le partagent.
+\end{inprogress}
+
+\section{Théorèmes asymptotiques}
+
+\begin{inprogress}
+À reprendre du document~4, avec les définitions des carrés parallèles au côté
+opposé et des ellipses de forme fixe (document~0, section~2).
+\end{inprogress}
+
+\section{Conclusion}
+
+\begin{inprogress}
+À rédiger.
+\end{inprogress}
+
 \end{document}
