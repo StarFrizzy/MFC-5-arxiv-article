@@ -21,9 +21,7 @@ Laissés de côté :
 - constructions circulaire et elliptique du document 0 (déjà dans la section 3) ;
 - définitions des carrés orientés par (OA) et des ellipses orientées par (OA) de forme
   fixe, et leurs figures de l'annexe (réservées au document qui réunira les documents
-  2 et 3) ; l'encart du document 4 sur les carrés orientés par (OA) est repris tel quel ;
-  celui sur les ellipses orientées par (OA) de forme fixe ne l'est pas (en attente de
-  décision) ;
+  2 et 3) ; les encarts du document 4 sur ces deux constructions sont repris tels quels ;
 - résumés des documents 0, 1 et 4.
 
 Seuls changements dans les passages copiés : niveau des titres, étiquettes et renvois.
