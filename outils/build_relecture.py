@@ -3,7 +3,7 @@
 Usage, depuis un dossier qui contient les clones des dépôts :
     MFC-0-geometric-framework, MFC-1-notations, MFC-4-asymptotic-theorem
     python3 build_relecture.py <dossier_des_clones> <dossier_de_sortie>
-puis compiler <dossier_de_sortie>/mfc_relecture_0_4_fr.tex (pdflatex, 3 passes).
+puis compiler <dossier_de_sortie>/mfc_final_cut_relecture_fr.tex (pdflatex, 3 passes).
 
 Contenu produit :
 - page de titre et résumé du document 0, puis une table des matières commune ;
@@ -91,5 +91,5 @@ for d in (D0, D4):
         for f in os.listdir(p):
             if f.endswith('.pdf'):
                 shutil.copy(os.path.join(p, f), os.path.join(out, sub))
-open(os.path.join(out, 'mfc_relecture_0_4_fr.tex'), 'w', encoding='utf-8').write(tex)
-print('ok :', os.path.join(out, 'mfc_relecture_0_4_fr.tex'))
+open(os.path.join(out, 'mfc_final_cut_relecture_fr.tex'), 'w', encoding='utf-8').write(tex)
+print('ok :', os.path.join(out, 'mfc_final_cut_relecture_fr.tex'))
