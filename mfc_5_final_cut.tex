@@ -17,4 +17,148 @@ To be written once Documents 0 to 4 are complete.
 \end{inprogress}
 \end{abstract}
 
+\clearpage
+
+% Plan of the article (29/12/2026). Only Section 3 is written.
+
+\section{Notation}
+
+\begin{inprogress}
+To be taken from Document~1.
+\end{inprogress}
+
+\section{Constructions and associated functional}
+
+\begin{inprogress}
+To be taken from Document~0.
+\end{inprogress}
+
+\section{Two reference constructions}
+
+\begin{inprogress}
+This section presents the circular construction and the elliptic construction,
+and shows that their functionals have the same behaviour as
+$\lambda\to+\infty$.
+
+The two constructions have the same radial areas, since these do not depend on
+the shapes~$K$. At vertex~$A$, the radial area is that of the triangle~$AA'C$.
+Its base $AA'$ has length $\lambda-1$, and the distance from~$C$ to the
+line~$(OA)$ is $\bigl|\sin\widehat{AOC}\bigr|=\lvert\sin 2B\rvert$ by the
+inscribed angle theorem. Hence, by circular permutation,
+\[
+\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert,\qquad
+\mathcal{A}_B(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2C\rvert,\qquad
+\mathcal{A}_C(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2A\rvert .
+\]
+
+\subsection{Circular construction}
+
+The circular construction is defined by the following two rules.
+\begin{itemize}
+\item The rule~$f$ is $f(Y,Z,O)=O$; hence $A_0=B_0=C_0=O$.
+\item The rule~$K$ is: $K_{O,f}(X;Y,Z)(\lambda)$ is the disc of centre~$O$
+whose boundary passes through $X'=O+\lambda(X-O)$. Its radius is~$\lambda$.
+\end{itemize}
+The three crowns are therefore equal, with area $\pi(\lambda^2-1)$. We denote by
+$\mathcal{S}(T,\lambda)$ the functional of this construction. Since
+$\lambda^2-1=(\lambda-1)(\lambda+1)$,
+\[
+\mathcal{S}(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}
+{2\pi(\lambda+1)} .
+\]
+
+\subsection{Elliptic construction}
+
+The elliptic construction is defined by the following two rules.
+\begin{itemize}
+\item The rule~$f$ is $f(Y,Z,O)=\tfrac12(Y+Z)$, the midpoint of~$[YZ]$; hence
+$A_0$, $B_0$, $C_0$ are the midpoints of the sides $[BC]$, $[CA]$, $[AB]$.
+\item The rule~$K$ is: $K_{O,f}(X;Y,Z)(\lambda)$ is the filled ellipse with
+foci $Y$ and~$Z$ whose boundary passes through $X'=O+\lambda(X-O)$.
+\end{itemize}
+
+\textbf{Nestedness.} We take $O$ as origin. For~$X=A$, the semi-major axis of
+$K_A(\lambda)$ is $\tfrac12\varphi_A(\lambda)$, with
+\[
+\varphi_A(\lambda)=A'B+A'C=\lvert\lambda A-B\rvert+\lvert\lambda A-C\rvert .
+\]
+The function~$\varphi_A$ is convex and, since $\langle A,B\rangle=\cos 2C$ and
+$\langle A,C\rangle=\cos 2B$,
+\[
+\varphi_A'(1)=\frac{\langle A,A-B\rangle}{\lvert A-B\rvert}
++\frac{\langle A,A-C\rangle}{\lvert A-C\rvert}
+=\frac{2\sin^2 C}{\lvert A-B\rvert}+\frac{2\sin^2 B}{\lvert A-C\rvert}>0 .
+\]
+Hence $\varphi_A$ is strictly increasing on $[1,+\infty)$. Two ellipses with the
+same foci and different major axes have disjoint boundaries, and the smaller
+one lies in the interior of the larger one: the ellipses are nested. The same
+holds at $B$ and~$C$ by circular permutation.
+
+\textbf{Crowns.} Half the distance between the foci is
+$\tfrac12 BC=\sin A$, and the semi-minor axis of $K_A(\lambda)$ follows by the
+Pythagorean theorem. Hence
+\[
+\operatorname{Area}\bigl(K_A(\lambda)\bigr)
+=\frac{\pi}{4}\,\varphi_A(\lambda)\sqrt{\varphi_A(\lambda)^2-4\sin^2 A} .
+\]
+The crown $\mathcal{C}_A(\lambda)$ is the difference between this area and its
+value at $\lambda=1$. We denote by $\mathcal{M}(T,\lambda)$ the functional of
+this construction.
+
+\subsection{Common limit}
+
+\begin{proposition}
+For every triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{S}(T,\lambda)
+=\lim_{\lambda\to+\infty}\lambda\,\mathcal{M}(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\pi} .
+\]
+\end{proposition}
+
+\begin{proof}
+For~$\mathcal{S}$, the limit is read off the expression of~$\mathcal{S}$, since
+$\lambda/(\lambda+1)\to1$.
+
+For~$\mathcal{M}$, we have $\lvert\lambda A\rvert=\lambda$ and
+$\lvert B\rvert=\lvert C\rvert=1$, so, by the triangle inequality,
+$2(\lambda-1)\le\varphi_A(\lambda)\le2(\lambda+1)$, whence
+$\varphi_A(\lambda)/\lambda\to2$. Then
+\[
+\frac{\operatorname{Area}\bigl(K_A(\lambda)\bigr)}{\lambda^2}
+=\frac{\pi}{4}\cdot\frac{\varphi_A(\lambda)}{\lambda}
+\sqrt{\Bigl(\frac{\varphi_A(\lambda)}{\lambda}\Bigr)^2-\frac{4\sin^2 A}{\lambda^2}}
+\longrightarrow\pi .
+\]
+Since $\operatorname{Area}(K_A(1))$ does not depend on~$\lambda$, we also have
+$\mathcal{C}_A(\lambda)/\lambda^2\to\pi$, and
+\[
+\lambda\,\frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+=\frac{\lambda(\lambda-1)}{2\lambda^2}\cdot
+\frac{\lvert\sin 2B\rvert}{\mathcal{C}_A(\lambda)/\lambda^2}
+\longrightarrow\frac{\lvert\sin 2B\rvert}{2\pi} .
+\]
+The terms at $B$ and~$C$ follow by circular permutation, and adding the three
+terms gives the result.
+\end{proof}
+
+Discs and ellipses are different shapes, and yet the two functionals have the
+same limit. The next section explains this fact and determines which
+constructions share it.
+\end{inprogress}
+
+\section{Asymptotic theorems}
+
+\begin{inprogress}
+To be taken from Document~4, with the definitions of the squares parallel to the
+opposite side and of the ellipses of fixed shape (Document~0, Section~2).
+\end{inprogress}
+
+\section{Conclusion}
+
+\begin{inprogress}
+To be written.
+\end{inprogress}
+
 \end{document}
