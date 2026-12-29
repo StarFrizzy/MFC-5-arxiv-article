@@ -1,12 +1,15 @@
 # mfc_final_cut_relecture_fr.tex : construction et contrôle
 
-Produit le 29/12/2026 par `outils/build_relecture.py`, exécuté une seule fois.
-C'est désormais un document autonome : on le relit et on le modifie directement.
-Le script refuse de l'écraser.
+Produit par `outils/build_relecture.py`, depuis la racine du dépôt :
+`python3 outils/build_relecture.py <dossier_des_clones>` (clones des dépôts 0, 1 et 4).
+
+Le fichier généré et `outils/reference/` ne sont pas suivis par Git. Une fois la relecture
+terminée et tout corrigé, l'auteur renomme le fichier sans « relecture » et le pousse ;
+les scripts ne servent alors plus.
 
 ## Contenu
 Copie de `mfc_5_final_cut_fr.tex`, dont les sections en attente sont remplies :
-- 1 Notations : document 1 ;
+- 1 Notations : document 1, et un tableau pour la construction elliptique ;
 - 2 Constructions et fonctionnelle associée : document 0, sections 1 et 3 ;
 - 3 Deux constructions de référence : texte du fichier principal, inchangé ;
 - 4 Théorèmes asymptotiques : document 4 (sections 1 et 2), et les définitions des carrés

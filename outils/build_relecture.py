@@ -1,7 +1,7 @@
 """Remplit le fichier principal du projet avec les documents 0, 1 et 4 (français).
 
-À N'EXÉCUTER QU'UNE FOIS. Le fichier produit, mfc_final_cut_relecture_fr.tex, est
-ensuite un document autonome : le script refuse de l'écraser.
+Le fichier produit, mfc_final_cut_relecture_fr.tex, n'est pas suivi par Git. S'il
+existe déjà, l'ancien est gardé sous le nom mfc_final_cut_relecture_fr_ancien.tex.
 
 Usage, depuis la racine de MFC-5-final-cut :
     python3 outils/build_relecture.py <dossier_des_clones>
@@ -31,8 +31,6 @@ SORTIE = os.path.join(RACINE, 'mfc_final_cut_relecture_fr.tex')
 
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
-if os.path.exists(SORTIE):
-    raise SystemExit('Arrêt : ' + SORTIE + ' existe déjà (le script ne sert qu\'une fois).')
 D0, D1, D4 = (os.path.join(sys.argv[1], n) for n in
               ('MFC-0-geometric-framework', 'MFC-1-notations', 'MFC-4-asymptotic-theorem'))
 
@@ -85,6 +83,25 @@ def bloc(nom, texte):
 # ---------- Document 1 : notations ----------
 notations = bloc('1-notations', entre(d1, r'\subsection{Constructions et fonctionnelle associée}',
                                       r'\end{document}'))
+
+# Notations de la construction elliptique (absentes du document 1)
+notations += r'''
+\subsection{Construction elliptique}
+
+Notations propres à la construction elliptique.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{0.62\textwidth}@{}}
+\hline
+Notation & Signification \\
+\hline
+$\mathcal{M}(T,\lambda)$ & Fonctionnelle $\mathcal{F}(T,\lambda)$ de la construction elliptique \\
+$\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, longueur du grand axe de l'ellipse $K_A(\lambda)$, de foyers $B$ et~$C$ \\
+\hline
+\end{tabular}
+\end{center}
+'''
 
 # ---------- Document 0 ----------
 socle = bloc('0-socle', changer(
@@ -237,6 +254,8 @@ os.makedirs(REF, exist_ok=True)
 for nom, texte in blocs.items():
     with open(os.path.join(REF, nom + '.tex'), 'w', encoding='utf-8') as f:
         f.write(texte)
+if os.path.exists(SORTIE):
+    os.replace(SORTIE, SORTIE.replace('.tex', '_ancien.tex'))
 with open(SORTIE, 'w', encoding='utf-8') as f:
     f.write(tex)
 shutil.copy(os.path.join(D4, 'mfc_draft.tex'), RACINE)

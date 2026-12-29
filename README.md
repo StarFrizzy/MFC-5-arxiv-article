@@ -9,6 +9,6 @@ Construit à la fin du projet ; pour l'instant, seule l'initialisation est faite
 
 - `mfc_5_final_cut.tex` : version de référence (anglais)
 - `mfc_5_final_cut_fr.tex` : version française
-- `mfc_final_cut_relecture_fr.tex` : version française remplie, à relire (voir `outils/relecture-final-cut.md`)
+- `outils/` : génération de la version à relire, non suivie par Git (voir `outils/relecture-final-cut.md`)
 - `mfc_draft.tex` : marque « Brouillon », utilisée par la version à relire
 - `mfc_preamble.tex` : préambule commun à la série
