@@ -253,9 +253,6 @@ tex = changer(
     (attente('Théorèmes asymptotiques'), '\n'.join([
         r'\section{Théorèmes asymptotiques}\label{sec:theoremes}', '', prolegomenes,
         r'\subsection{Exemples et contre-exemples du théorème}\label{sec:exemples}', '',
-        'Cette sous-section définit deux constructions qui servent d\'exemples pour les',
-        'théorèmes de cette section, puis une famille de constructions utilisée dans la',
-        'sous-section~\\ref{sec:aire-constante}.', '',
         repere, carres, ellipses, carres_oa, famille, ellipses_oa, theoremes]), 1),
     (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
      + '\n\\printeditnotes\n\n\\clearpage\n\\renewcommand{\\contentsname}{Table des matières}\n\\tableofcontents', 1))
