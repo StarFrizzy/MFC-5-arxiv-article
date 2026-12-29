@@ -12,16 +12,13 @@ Copie de `mfc_5_final_cut_fr.tex`, dont les sections vides sont remplies :
 - 1 Notations : document 1, et un tableau pour la construction elliptique ;
 - 2 Constructions et fonctionnelle associée : document 0, sections 1 et 3 ;
 - 3 Deux constructions de référence : texte du fichier principal, inchangé ;
-- 4 Théorèmes asymptotiques : document 4 (sections 1 et 2), et les définitions des carrés
-  parallèles au côté opposé, des ellipses de forme fixe et des constructions par un
-  convexe K0 orientées par (OX) (document 0, section 2) ;
+- 4 Théorèmes asymptotiques : document 4 (sections 1 et 2), et les exemples du document 0
+  (section 2, sous-sections 2.3 à 2.7), réunis en 4.2 « Exemples et contre-exemples du
+  théorème » ;
 - 5 Conclusion, annexe et bibliographie : documents 0 et 4.
 
 Laissés de côté :
 - constructions circulaire et elliptique du document 0 (déjà dans la section 3) ;
-- définitions des carrés orientés par (OA) et des ellipses orientées par (OA) de forme
-  fixe, et leurs figures de l'annexe (réservées au document qui réunira les documents
-  2 et 3) ; les encarts du document 4 sur ces deux constructions sont repris tels quels ;
 - résumés des documents 0, 1 et 4.
 
 Seuls changements dans les passages copiés : niveau des titres, étiquettes et renvois.
