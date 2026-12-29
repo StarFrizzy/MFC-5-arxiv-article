@@ -13,13 +13,15 @@ Copie de `mfc_5_final_cut_fr.tex`, dont les sections en attente sont remplies :
 - 2 Constructions et fonctionnelle associée : document 0, sections 1 et 3 ;
 - 3 Deux constructions de référence : texte du fichier principal, inchangé ;
 - 4 Théorèmes asymptotiques : document 4 (sections 1 et 2), et les définitions des carrés
-  parallèles au côté opposé et des ellipses de forme fixe (document 0, section 2) ;
+  parallèles au côté opposé, des ellipses de forme fixe et des constructions par un
+  convexe K0 orientées par (OX) (document 0, section 2) ;
 - 5 Conclusion, annexe et bibliographie : documents 0 et 4.
 
 Laissés de côté :
 - constructions circulaire et elliptique du document 0 (déjà dans la section 3) ;
-- carrés orientés par (OA), avec leur encadré et leur figure de l'annexe (réservés au
-  document qui réunira les documents 2 et 3) ;
+- carrés orientés par (OA) et ellipses orientées par (OA) de forme fixe, avec leurs
+  encadrés et leurs figures de l'annexe (réservés au document qui réunira les
+  documents 2 et 3) ;
 - résumés des documents 0, 1 et 4.
 
 Seuls changements dans les passages copiés : niveau des titres, étiquettes et renvois.

@@ -125,6 +125,16 @@ ellipses = bloc('0-ellipses-fixes', changer(
     entre(d0, r'\subsection{Ellipses de forme fixe}', r'\subsection{Carrés orientés par'),
     (r'\subsection{Ellipses de forme fixe}',
      r'\subsubsection{Ellipses de forme fixe}\label{sec:ellipses-fixes}', 1)))
+# Famille des constructions par un convexe K0 orientées par (OX) : utilisée par la
+# proposition « Forme symbolique », le corollaire et l'encadré de compensation. La phrase
+# sur les carrés orientés par (OA), absents de l'article, est retirée.
+famille = bloc('0-famille-K0', changer(
+    entre(d0, r'\subsection{Constructions par un convexe', r'\subsection{Ellipses orientées par'),
+    (r'\subsection{Constructions par un convexe',
+     r'\subsubsection{Constructions par un convexe', 1),
+    ('{(OX)}}\n', '{(OX)}}\\label{sec:famille-K0}\n', 1),
+    ("Les carrés orientés par~$(OA)$ de la sous-section~2.5 en sont le cas où $K_0$\n"
+     "est un carré et $f$ la règle du milieu.\n", '', 1)))
 
 # ---------- Document 4 ----------
 TH = [(r'théorème~1', r'théorème~\ref{thm:limite}'), (r'théorème~2', r'théorème~\ref{thm:caracterisation}')]
@@ -175,7 +185,10 @@ theoremes = changer(
     ('(document~3)', "(voir l'annexe)", 1),
     ('sous-section~2.2.1', r'sous-section~\ref{sec:th-limite}', 1),
     ('sous-section~2.2.2', r'sous-section~\ref{sec:th-caract}', 3),
-    ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1))
+    ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),
+    ('définies dans le\ndocument~0, sous-section~2.6.', 'définies dans la\nsous-section~\\ref{sec:famille-K0}.', 1),
+    ('(document~0,\nsous-section~2.6)', r'(sous-section~\ref{sec:famille-K0})', 2),
+    ('(sous-section~2.2.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
 # L'encadré sur les carrés orientés par (OA) va dans la version détaillée (documents 2 et 3).
 encadre_oa = entre(theoremes, r'\begin{qabox}{Que vaut la limite pour les carrés orientés par $(OA)$~?}',
                    r'\textbf{Conclusion des exemples.}')
@@ -194,9 +207,8 @@ annexe = changer(
     th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
     ('(section~1)', r'(sous-section~\ref{sec:prolegomenes})', 1),
     (r'opposé (sous-section~2.2.1)', r'opposé (sous-section~\ref{sec:carres-cote})', 1),
-    (r'fixe (sous-section~2.2.2)', r'fixe (sous-section~\ref{sec:ellipses-fixes})', 1),
-    ("d'après le\nle corollaire de la sous-section~2.2.3",
-     "d'après\nle corollaire de la sous-section~\\ref{sec:aire-constante}", 1))
+    (r'fixe (sous-section~2.2.2)', r'fixe (sous-section~\ref{sec:ellipses-fixes})', 1)
+    )
 figure_oa = entre(annexe, r'\textbf{Carrés orientés par $(OA)$', r'\textbf{Ellipses de forme fixe')
 avant, apres = annexe.split(figure_oa)
 annexe = bloc('4-annexe-1', avant) + '\n' + bloc('4-annexe-2', apres)
@@ -235,10 +247,11 @@ tex = changer(
         r'\section{Théorèmes asymptotiques}\label{sec:theoremes}', '', prolegomenes,
         r'\subsection{Deux autres constructions}\label{sec:exemples}', '',
         'Cette sous-section définit deux constructions qui servent d\'exemples pour les',
-        'théorèmes de cette section.\\editnote{Contre-exemples à rédiger~: des objets qui ne sont pas',
+        'théorèmes de cette section, puis une famille de constructions utilisée dans la',
+        'sous-section~\\ref{sec:aire-constante}.\\editnote{Contre-exemples à rédiger~: des objets qui ne sont pas',
         'des constructions au sens de la sous-section~\\ref{sec:socle}.}\\editnote{À décider~: ajouter ou non',
         'les ellipses orientées par $(OA)$ de forme fixe (rapport des axes constant).}', '',
-        repere, carres, ellipses, theoremes_a,
+        repere, carres, ellipses, famille, theoremes_a,
         "Par exemple, pour les carrés de centre~$A_0$ dont une diagonale est parallèle à",
         "$(OA)$, la forme symbolique est un carré d'aire~$2$ quel que soit le triangle, et la",
         "limite vaut $\\pi/2$ fois celle de la construction circulaire.\\editnote{Citer la version",
