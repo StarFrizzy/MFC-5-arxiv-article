@@ -189,8 +189,8 @@ theoremes = changer(
     ('définies dans le\ndocument~0, sous-section~2.6.', 'définies dans la\nsous-section~\\ref{sec:famille-K0}.', 1),
     ('(document~0,\nsous-section~2.6)', r'(sous-section~\ref{sec:famille-K0})', 2),
     ('(sous-section~2.2.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
-# L'encadré sur les carrés orientés par (OA) va dans la version détaillée (documents 2 et 3).
-encadre_oa = entre(theoremes, r'\begin{qabox}{Que vaut la limite pour les carrés orientés par $(OA)$~?}',
+# L'encart sur les ellipses orientées par (OA) de forme fixe n'est pas repris (en attente de décision).
+encadre_oa = entre(theoremes, r'\begin{qabox}{Que vaut la limite pour les ellipses orientées par $(OA)$ de forme fixe~?}',
                    r'\textbf{Conclusion des exemples.}')
 avant, apres = theoremes.split(encadre_oa)
 theoremes_a, theoremes_b = bloc('4-theoremes-1', avant), bloc('4-theoremes-2', apres)
@@ -250,11 +250,7 @@ tex = changer(
         'Cette sous-section définit deux constructions qui servent d\'exemples pour les',
         'théorèmes de cette section, puis une famille de constructions utilisée dans la',
         'sous-section~\\ref{sec:aire-constante}.', '',
-        repere, carres, ellipses, famille, theoremes_a,
-        "Par exemple, pour les carrés de centre~$A_0$ dont une diagonale est parallèle à",
-        "$(OA)$, la forme symbolique est un carré d'aire~$2$ quel que soit le triangle, et la",
-        "limite vaut $\\pi/2$ fois celle de la construction circulaire.\\editnote{Citer la version",
-        "détaillée (Zenodo), qui contient cette construction.}", '', theoremes_b]), 1),
+        repere, carres, ellipses, famille, theoremes_a, theoremes_b]), 1),
     (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
      + '\n\\printeditnotes\n\n\\clearpage\n\\renewcommand{\\contentsname}{Table des matières}\n\\tableofcontents', 1))
 
