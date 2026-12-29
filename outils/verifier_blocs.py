@@ -1,7 +1,7 @@
 """Signale toute modification des passages venant des documents 0, 1 et 4.
 
 Usage, depuis la racine du dépôt : python3 outils/verifier_blocs.py
-Compare chaque passage de mfc_final_cut_relecture_fr.tex, entre %%% DEBUT nom et
+Compare chaque passage de mfc_arxiv_article_relecture_fr.tex, entre %%% DEBUT nom et
 %%% FIN nom, à l'original de outils/reference/. Ne modifie aucun fichier.
 """
 import difflib
@@ -10,7 +10,7 @@ import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(os.path.dirname(ICI), 'mfc_final_cut_relecture_fr.tex'), encoding='utf-8') as f:
+with open(os.path.join(os.path.dirname(ICI), 'mfc_arxiv_article_relecture_fr.tex'), encoding='utf-8') as f:
     tex = f.read()
 
 ecarts = 0

@@ -1,14 +1,12 @@
-# MFC-5-final-cut
+# MFC-5-arxiv-article
 
-Document final du projet MFG : concaténation des documents 0 à 4
-(dépôts MFC-0-geometric-framework, MFC-1-notations, MFC-2-circle-construction,
-MFC-3-elliptic-construction, MFC-4-asymptotic-theorem), avec leurs résumés
-transformés en transitions, une conclusion et un résumé global.
+Article destiné à arXiv : notations, constructions et fonctionnelle associée
+(document 0), deux constructions de référence (circulaire et elliptique), puis les
+théorèmes asymptotiques du document 4 avec leurs exemples. La version détaillée
+(documents 0, 2 et 3) est construite dans le dépôt MFC-5-zenodo-article.
 
-Construit à la fin du projet ; pour l'instant, seule l'initialisation est faite.
-
-- `mfc_5_final_cut.tex` : version de référence (anglais)
-- `mfc_5_final_cut_fr.tex` : version française
-- `outils/` : génération de la version à relire, non suivie par Git (voir `outils/relecture-final-cut.md`)
+- `mfc_5_arxiv_article.tex` : version de référence (anglais)
+- `mfc_5_arxiv_article_fr.tex` : version française
+- `outils/` : génération de la version à relire, non suivie par Git (voir `outils/relecture-arxiv-article.md`)
 - `mfc_draft.tex` : marque « Brouillon », utilisée par la version à relire
 - `mfc_preamble.tex` : préambule commun à la série

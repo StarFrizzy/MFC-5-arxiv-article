@@ -1,14 +1,14 @@
 """Remplit le fichier principal du projet avec les documents 0, 1 et 4 (français).
 
-Le fichier produit, mfc_final_cut_relecture_fr.tex, n'est pas suivi par Git. S'il
-existe déjà, l'ancien est gardé sous le nom mfc_final_cut_relecture_fr_ancien.tex.
+Le fichier produit, mfc_arxiv_article_relecture_fr.tex, n'est pas suivi par Git. S'il
+existe déjà, l'ancien est gardé sous le nom mfc_arxiv_article_relecture_fr_ancien.tex.
 
-Usage, depuis la racine de MFC-5-final-cut :
+Usage, depuis la racine de MFC-5-arxiv-article :
     python3 outils/build_relecture.py <dossier_des_clones>
 où <dossier_des_clones> contient les clones de MFC-0-geometric-framework,
 MFC-1-notations et MFC-4-asymptotic-theorem.
 
-Le fichier produit est une copie de mfc_5_final_cut_fr.tex dont les sections en
+Le fichier produit est une copie de mfc_5_arxiv_article_fr.tex dont les sections en
 attente (1, 2, 4 et 5) sont remplies. Chaque passage copié est encadré par deux
 balises (%%% DEBUT nom / %%% FIN nom) et enregistré dans outils/reference/, ce qui
 permet à outils/verifier_blocs.py de signaler toute modification.
@@ -27,7 +27,7 @@ import sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 REF = os.path.join(ICI, 'reference')
-SORTIE = os.path.join(RACINE, 'mfc_final_cut_relecture_fr.tex')
+SORTIE = os.path.join(RACINE, 'mfc_arxiv_article_relecture_fr.tex')
 
 if len(sys.argv) != 2:
     raise SystemExit(__doc__)
@@ -68,7 +68,7 @@ def changer(t, *couples):
 d0 = lire(D0, 'mfc_0_geometric_framework_fr.tex')
 d1 = lire(D1, 'mfc_1_notations_fr.tex')
 d4 = lire(D4, 'mfc_4_asymptotic_theorem_fr.tex')
-principal = lire(RACINE, 'mfc_5_final_cut_fr.tex')
+principal = lire(RACINE, 'mfc_5_arxiv_article_fr.tex')
 source = {'0': 'document 0, commit ' + commit(D0), '1': 'document 1, commit ' + commit(D1),
           '4': 'document 4, commit ' + commit(D4)}
 blocs = {}

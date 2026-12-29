@@ -1,4 +1,4 @@
-# mfc_final_cut_relecture_fr.tex : construction et contrôle
+# mfc_arxiv_article_relecture_fr.tex : construction et contrôle
 
 Produit par `outils/build_relecture.py`, depuis la racine du dépôt :
 `python3 outils/build_relecture.py <dossier_des_clones>` (clones des dépôts 0, 1 et 4).
@@ -8,7 +8,7 @@ terminée et tout corrigé, l'auteur renomme le fichier sans « relecture » et 
 les scripts ne servent alors plus.
 
 ## Contenu
-Copie de `mfc_5_final_cut_fr.tex`, dont les sections vides sont remplies :
+Copie de `mfc_5_arxiv_article_fr.tex`, dont les sections vides sont remplies :
 - 1 Notations : document 1, et un tableau pour la construction elliptique ;
 - 2 Constructions et fonctionnelle associée : document 0, sections 1 et 3 ;
 - 3 Deux constructions de référence : texte du fichier principal, inchangé ;
