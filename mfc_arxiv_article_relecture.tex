@@ -7,13 +7,12 @@
 % Built at the end of the project; this file is only an initialization.
 
 % ---------- Running header (specific to the arXiv article) ----------
-% Page header from Section 2 on: section on the left, subsection on the right.
+% Page header from Section 2 on: section then subsection, centred.
 \usepackage{fancyhdr}
 \setlength{\headheight}{14pt}
 \fancypagestyle{mfcpath}{%
   \fancyhf{}%
-  \fancyhead[L]{\small\itshape\leftmark}%
-  \fancyhead[R]{\small\itshape\rightmark}%
+  \fancyhead[C]{\small\itshape\leftmark\hspace{2em}\rightmark}%
   \fancyfoot[C]{\thepage}%
   \renewcommand{\headrulewidth}{0.4pt}}
 
