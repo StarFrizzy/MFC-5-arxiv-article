@@ -34,6 +34,7 @@ sur les formes de triangles}
 \fancypagestyle{mfcpath}{%
   \fancyhf{}%
   \fancyhead[C]{\small\itshape{\def\\{ }\mfgtitle}, \mfcyear}%
+  \fancyfoot[L]{\small\itshape\rightmark}%
   \fancyfoot[R]{Page \thepage\ / \pageref{LastPage}}%
   \renewcommand{\headrulewidth}{0.4pt}}
 
@@ -60,6 +61,8 @@ sur les formes de triangles}
 % sont remplies par outils/build_relecture.py.
 
 \pagestyle{mfcpath}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}% titre de la section de premier niveau (la première de la page) en bas à gauche
+\renewcommand{\subsectionmark}[1]{}
 \section{Notations}
 
 \section{Constructions et fonctionnelle associée}

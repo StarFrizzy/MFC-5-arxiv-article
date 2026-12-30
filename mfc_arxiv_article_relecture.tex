@@ -20,6 +20,7 @@
 \fancypagestyle{mfcpath}{%
   \fancyhf{}%
   \fancyhead[C]{\small\itshape{\def\\{ }\mfgtitle}, \mfcyear}%
+  \fancyfoot[L]{\small\itshape\rightmark}%
   \fancyfoot[R]{Page \thepage\ / \pageref{LastPage}}%
   \renewcommand{\headrulewidth}{0.4pt}}
 
@@ -51,6 +52,8 @@ To be written once Documents 0 to 4 are complete.
 % Plan of the article (29/12/2026). Only Section 3 is written.
 
 \pagestyle{mfcpath}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}% first-level section title (the first one on the page) at bottom left
+\renewcommand{\subsectionmark}[1]{}
 \section{Notation}
 
 %%% DEBUT 1-notations (Document 1, commit a61e0dc)
