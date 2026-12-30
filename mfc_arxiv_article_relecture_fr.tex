@@ -39,7 +39,6 @@ sur les formes de triangles}
 
 \mfgsubtitle{Comportement asymptotique et formes symboliques}
 
-% Environnements du document 4
 \renewcommand{\mfgdraftlabel}{Brouillon}
 \theoremstyle{plain}
 \newtheorem{theorem}{Théorème}
@@ -68,8 +67,8 @@ sur les formes de triangles}
 
 \clearpage
 
-% Les passages entre %%% DEBUT et %%% FIN viennent des documents 0, 1 et 4.
-% Contrôle : python3 outils/verifier_blocs.py
+% Plan de l'article (29/12/2026). Seule la section 3 est rédigée ; les sections vides
+% sont remplies par outils/build_relecture.py.
 
 \section{Notations}
 
@@ -583,8 +582,8 @@ détermine quelles constructions le partagent.
 \subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}
 
 \begin{indraft}
-La construction circulaire (sous-section~\ref{sec:circulaire}) et la construction elliptique
-(sous-section~\ref{sec:elliptique}) se comportent de la même façon quand $\lambda\to+\infty$~: leurs
+La construction circulaire (\colorbox{yellow}{document~2}) et la construction elliptique
+(\colorbox{yellow}{document~3}) se comportent de la même façon quand $\lambda\to+\infty$~: leurs
 fonctionnelles décroissent comme $1/\lambda$, et $\lambda\,\mathcal{F}(T,\lambda)$
 a la même limite pour les deux, à savoir
 $\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
@@ -695,7 +694,7 @@ unité fermé.
 
 \begin{proof}
 On prend $O$ pour origine. Le centre de symétrie $X_0$ de $K_X(\lambda)$ ne
-dépend pas de~$\lambda$ (sous-section~\ref{sec:socle}), donc $K_X(\lambda)/\lambda$
+dépend pas de~$\lambda$ (\colorbox{yellow}{document~0}, \colorbox{yellow}{section~1}), donc $K_X(\lambda)/\lambda$
 est symétrique par rapport à~$X_0/\lambda$. Soit $x\in K_X^\infty$. Comme la
 distance de~$x$ à $K_X(\lambda)/\lambda$ est au plus
 $d_H\bigl(K_X(\lambda)/\lambda,K_X^\infty\bigr)$, qui tend vers~$0$ par~(H),
@@ -729,7 +728,7 @@ sous-section~\ref{sec:disque-commun}.
 
 \begin{proof}
 On prend $O$ pour origine et l'on note $L_X=K_X(\lambda)/\lambda$ et
-$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. La démonstration du lemme de la sous-section~\ref{sec:prolegomenes}
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. La démonstration du lemme de la \colorbox{yellow}{section~1}
 établit ceci~: si un convexe compact~$K$ contient $c+rD$ et si $L$ est un
 convexe compact avec $d_H(K,L)\le\varepsilon<r$, alors, avec $t=\varepsilon/r$,
 \[
@@ -799,7 +798,7 @@ $U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ et $\operatorname{Aire}(U^\i
 {2\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)}
 \longrightarrow\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Aire}(U^\infty)} .
 \]
-D'après la sous-section~\ref{sec:limite-commune},
+D'après le \colorbox{yellow}{document~2},
 $\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, qui est
 strictement positif, car les trois sinus ne peuvent pas s'annuler ensemble pour
 un triangle. Donc $\mathcal{F}'/\mathcal{S}=\lambda\mathcal{F}'/\lambda\mathcal{S}$
@@ -816,7 +815,7 @@ Les trois constructions des encadrés de cette section sont définies dans le \c
 coordonnées $x(\lambda)$, $y(\lambda)$ de $A'-A_0$ qui y sont introduits~; $O$
 est pris pour origine. Pour toute construction, l'aire radiale vaut
 $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$~: son calcul
-à la section~\ref{sec:reference} ne fait intervenir que $O$, $A$, $A'$ et~$C$, et non les
+dans le \colorbox{yellow}{document~2} ne fait intervenir que $O$, $A$, $A'$ et~$C$, et non les
 formes~$K$. Il en va de même en $B$ et $C$ par permutation circulaire.
 \end{indraft}
 
@@ -941,7 +940,7 @@ est l'aire symbolique d'au moins une construction.
 \end{theorem}
 
 \begin{proof}
-(1) D'après la sous-section~\ref{sec:limite-commune}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
+(1) D'après le \colorbox{yellow}{document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$~;
 cette limite est strictement positive, car les trois sinus ne peuvent pas
 s'annuler ensemble pour un triangle. Donc
@@ -1345,7 +1344,7 @@ exemple parce qu'elle oscille.
 
 \begin{indraft}
 Pour chaque construction, une animation montre comment les formes $K_X(\lambda)$
-et les formes symboliques $K_X^\infty$ (sous-section~\ref{sec:prolegomenes}) varient avec le
+et les formes symboliques $K_X^\infty$ (\colorbox{yellow}{section~1}) varient avec le
 triangle. Une animation ne peut pas s'afficher dans un PDF~: pour la voir, ouvrir le
 lien Colab donné dans la légende de la figure de chaque construction. Chaque
 figure ci-dessous montre, pour le triangle scalène acutangle

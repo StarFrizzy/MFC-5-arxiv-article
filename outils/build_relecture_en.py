@@ -110,8 +110,6 @@ prolegomenes = bloc('4-prolegomenes', changer(
     th(entre(d4, r'\section{Prolegomena: Symbolic shapes}', r'\section{Variant with a single denominator}')),
     (r'\section{Prolegomena: Symbolic shapes}',
      r'\subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}', 1),
-    ('(Document~2)', r'(Subsection~\ref{sec:circulaire})', 1),
-    ('(Document~3)', r'(Subsection~\ref{sec:elliptique})', 1),
 ))
 
 variante = bloc('4-variante', changer(
@@ -124,11 +122,9 @@ variante = bloc('4-variante', changer(
      r'\subsubsection{Area of the union of the annuli}\label{sec:reunion}', 1),
     (r"\subsection{The functional $\mathcal{F}'$}",
      r"\subsubsection{The functional $\mathcal{F}'$}\label{sec:fprime}", 1),
-    ('(Document~0, Section~1)', r'(Subsection~\ref{sec:socle})', 1),
-    ('lemma of Section~1', r'lemma of Subsection~\ref{sec:prolegomenes}', 1),
     ('Subsection~2.1', r'Subsection~\ref{sec:disque-commun}', 2),
     ('Subsection~2.2, the denominator', r'Subsection~\ref{sec:reunion}, the denominator', 1),
-    ('By Document~2', r'By Subsection~\ref{sec:limite-commune}', 1)))
+))
 
 theoremes = changer(
     th(entre(d4, r'\section{Asymptotic theorems}', r'\section{Conclusion}')),
@@ -138,8 +134,6 @@ theoremes = changer(
     (r'\subsection{Constant area}', r'\subsection{Constant area}\label{sec:aire-constante}', 1),
     (r'\begin{theorem}[Limit]', r'\begin{theorem}[Limit]\label{thm:limite}', 1),
     (r'\begin{theorem}[Characterization]', r'\begin{theorem}[Characterization]\label{thm:caracterisation}', 1),
-    ('computation in Document~2 involves', r'computation in Section~\ref{sec:reference} involves', 1),
-    ('By Document~2', r'By Subsection~\ref{sec:limite-commune}', 1),
     ('(Subsection~3.1)', r'(Subsection~\ref{sec:th-limite})', 1),
     ('Subsection~3.2)', r'Subsection~\ref{sec:th-caract})', 3),
     ('By the theorems of Section~3,', r'By the theorems of Section~\ref{sec:theoremes},', 1),
@@ -154,7 +148,6 @@ conclusion = bloc('4-conclusion', changer(
 
 annexe = changer(
     th(entre(d4, r'\section*{Appendix: visualizations', r'\begin{thebibliography}')),
-    ('(Section~1)', r'(Subsection~\ref{sec:prolegomenes})', 1),
     (r'opposite side (Subsection~3.1)', r'opposite side (Subsection~\ref{sec:th-limite})', 1),
     (r'Ellipses of fixed shape (Subsection~3.2)', r'Ellipses of fixed shape (Subsection~\ref{sec:th-caract})', 1),
     (r'$(OA)$ (Subsection~3.3)', r'$(OA)$ (Subsection~\ref{sec:aire-constante})', 1),
@@ -180,10 +173,7 @@ preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
 tex = changer(
     principal,
     (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}', 1),
-    (r'\begin{document}', '% Environments of Document 4\n' + preambule + '\n\n\\begin{document}', 1),
-    ("% Plan of the article (29/12/2026). Only Section 3 is written.\n",
-     '% The passages between %%% DEBUT and %%% FIN come from Documents 0, 1 and 4.\n'
-     '% Check: python3 outils/verifier_blocs.py en\n', 1),
+    (r'\begin{document}', preambule + '\n\n\\begin{document}', 1),
     (r'\section{Two reference constructions}',
      r'\section{Two reference constructions}\label{sec:reference}', 1),
     (r'\subsection{Circular construction}', r'\subsection{Circular construction}\label{sec:circulaire}', 1),

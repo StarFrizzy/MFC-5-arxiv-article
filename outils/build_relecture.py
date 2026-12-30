@@ -122,8 +122,6 @@ prolegomenes = bloc('4-prolegomenes', changer(
     th(entre(d4, r'\section{Prolégomènes~: Formes symboliques}', r'\section{Variante à dénominateur unique}')),
     (r'\section{Prolégomènes~: Formes symboliques}',
      r'\subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}', 1),
-    ('(document~2)', r'(sous-section~\ref{sec:circulaire})', 1),
-    ('(document~3)', r'(sous-section~\ref{sec:elliptique})', 1),
 ))
 
 variante = bloc('4-variante', changer(
@@ -136,11 +134,9 @@ variante = bloc('4-variante', changer(
      r'\subsubsection{Aire de la réunion des couronnes}\label{sec:reunion}', 1),
     (r"\subsection{La fonctionnelle $\mathcal{F}'$}",
      r"\subsubsection{La fonctionnelle $\mathcal{F}'$}\label{sec:fprime}", 1),
-    ('(document~0, section~1)', r'(sous-section~\ref{sec:socle})', 1),
-    ('lemme de la section~1', r'lemme de la sous-section~\ref{sec:prolegomenes}', 1),
     ('sous-section~2.1', r'sous-section~\ref{sec:disque-commun}', 2),
     ('sous-section~2.2, le dénominateur', r'sous-section~\ref{sec:reunion}, le dénominateur', 1),
-    ("D'après le document~2", r"D'après la sous-section~\ref{sec:limite-commune}", 1)))
+))
 
 theoremes = changer(
     th(entre(d4, r'\section{Théorèmes asymptotiques}', r'\section{Conclusion}')),
@@ -150,8 +146,6 @@ theoremes = changer(
     (r'\subsection{Aire constante}', r'\subsection{Aire constante}\label{sec:aire-constante}', 1),
     (r'\begin{theorem}[Limite]', r'\begin{theorem}[Limite]\label{thm:limite}', 1),
     (r'\begin{theorem}[Caractérisation]', r'\begin{theorem}[Caractérisation]\label{thm:caracterisation}', 1),
-    ('dans le document~2 ne fait intervenir', r'à la section~\ref{sec:reference} ne fait intervenir', 1),
-    ("D'après le document~2", r"D'après la sous-section~\ref{sec:limite-commune}", 1),
     ('(sous-section~3.1)', r'(sous-section~\ref{sec:th-limite})', 1),
     ('sous-section~3.2)', r'sous-section~\ref{sec:th-caract})', 3),
     ("D'après les théorèmes de la section~3,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),
@@ -166,7 +160,6 @@ conclusion = bloc('4-conclusion', changer(
 
 annexe = changer(
     th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
-    ('(section~1)', r'(sous-section~\ref{sec:prolegomenes})', 1),
     (r'opposé (sous-section~3.1)', r'opposé (sous-section~\ref{sec:th-limite})', 1),
     (r'fixe (sous-section~3.2)', r'fixe (sous-section~\ref{sec:th-caract})', 1),
     (r'$(OA)$ (sous-section~3.3)', r'$(OA)$ (sous-section~\ref{sec:aire-constante})', 1),
@@ -192,11 +185,7 @@ preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
 tex = changer(
     principal,
     (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}', 1),
-    (r'\begin{document}', '% Environnements du document 4\n' + preambule + '\n\n\\begin{document}', 1),
-    ("% Plan de l'article (29/12/2026). Seule la section 3 est rédigée ; les sections vides\n"
-     "% sont remplies par outils/build_relecture.py.\n",
-     '% Les passages entre %%% DEBUT et %%% FIN viennent des documents 0, 1 et 4.\n'
-     '% Contrôle : python3 outils/verifier_blocs.py\n', 1),
+    (r'\begin{document}', preambule + '\n\n\\begin{document}', 1),
     (r'\section{Deux constructions de référence}',
      r'\section{Deux constructions de référence}\label{sec:reference}', 1),
     (r'\subsection{Construction circulaire}', r'\subsection{Construction circulaire}\label{sec:circulaire}', 1),

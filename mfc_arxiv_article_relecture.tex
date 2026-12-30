@@ -24,7 +24,6 @@
 
 \mfgsubtitle{Asymptotic Behaviour and Symbolic Shapes}
 
-% Environments of Document 4
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem*{corollary}{Corollary}
@@ -48,8 +47,7 @@ To be written once Documents 0 to 4 are complete.
 
 \clearpage
 
-% The passages between %%% DEBUT and %%% FIN come from Documents 0, 1 and 4.
-% Check: python3 outils/verifier_blocs.py en
+% Plan of the article (29/12/2026). Only Section 3 is written.
 
 \section{Notation}
 
@@ -563,8 +561,8 @@ constructions share it.
 \subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}
 
 \begin{indraft}
-The circular construction (Subsection~\ref{sec:circulaire}) and the elliptic construction
-(Subsection~\ref{sec:elliptique}) behave in the same way as $\lambda\to+\infty$: their functionals
+The circular construction (\colorbox{yellow}{Document~2}) and the elliptic construction
+(\colorbox{yellow}{Document~3}) behave in the same way as $\lambda\to+\infty$: their functionals
 decrease like $1/\lambda$, and $\lambda\,\mathcal{F}(T,\lambda)$ has the same
 limit for both, namely
 $\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
@@ -674,7 +672,7 @@ unit disc.
 
 \begin{proof}
 Take $O$ as origin. The centre of symmetry $X_0$ of $K_X(\lambda)$ does not
-depend on~$\lambda$ (Subsection~\ref{sec:socle}), so $K_X(\lambda)/\lambda$ is
+depend on~$\lambda$ (\colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~1}), so $K_X(\lambda)/\lambda$ is
 symmetric with respect to~$X_0/\lambda$. Let $x\in K_X^\infty$. Since the
 distance from~$x$ to $K_X(\lambda)/\lambda$ is at most
 $d_H\bigl(K_X(\lambda)/\lambda,K_X^\infty\bigr)$, which tends to~$0$ by~(H),
@@ -707,7 +705,7 @@ Subsection~\ref{sec:disque-commun}.
 
 \begin{proof}
 Take $O$ as origin and write $L_X=K_X(\lambda)/\lambda$ and
-$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. The proof of the lemma of Subsection~\ref{sec:prolegomenes} establishes
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. The proof of the lemma of \colorbox{yellow}{Section~1} establishes
 the following: if a compact convex set~$K$ contains $c+rD$ and $L$ is a compact
 convex set with $d_H(K,L)\le\varepsilon<r$, then, with $t=\varepsilon/r$,
 \[
@@ -777,7 +775,7 @@ $U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ and $\operatorname{Area}(U^\
 {2\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)}
 \longrightarrow\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Area}(U^\infty)} .
 \]
-By Subsection~\ref{sec:limite-commune},
+By \colorbox{yellow}{Document~2},
 $\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, which is
 positive, since the three sines cannot vanish together for a triangle. Hence
 $\mathcal{F}'/\mathcal{S}=\lambda\mathcal{F}'/\lambda\mathcal{S}$ tends to
@@ -794,7 +792,7 @@ The three constructions of the boxes of this section are defined in \colorbox{ye
 coordinates $x(\lambda)$, $y(\lambda)$ of $A'-A_0$ introduced there; $O$ is
 taken as origin. For every construction, the radial area is
 $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$: its
-computation in Section~\ref{sec:reference} involves only $O$, $A$, $A'$ and~$C$, not the
+computation in \colorbox{yellow}{Document~2} involves only $O$, $A$, $A'$ and~$C$, not the
 shapes~$K$. The same holds at $B$ and $C$ by circular permutation.
 \end{indraft}
 
@@ -917,7 +915,7 @@ the symbolic area of at least one construction.
 \end{theorem}
 
 \begin{proof}
-(1) By Subsection~\ref{sec:limite-commune}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
+(1) By \colorbox{yellow}{Document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$; this
 limit is positive, since the three sines cannot vanish together for a
 triangle. Hence $\mathcal{F}/\mathcal{S}=\lambda\mathcal{F}/\lambda\mathcal{S}$
@@ -1315,7 +1313,7 @@ studied.
 
 \begin{indraft}
 For each construction, an animation shows how the shapes $K_X(\lambda)$ and the
-symbolic shapes $K_X^\infty$ (Subsection~\ref{sec:prolegomenes}) change with the triangle.
+symbolic shapes $K_X^\infty$ (\colorbox{yellow}{Section~1}) change with the triangle.
 An animation cannot be shown in a PDF: to watch it, open the Colab link given
 in the caption of the figure of each construction. Each figure below shows,
 for the scalene acute triangle $(2\pi/9,4\pi/9,\pi/3)$, the same for all the
