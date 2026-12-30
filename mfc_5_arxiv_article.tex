@@ -8,11 +8,17 @@
 % ---------- Running header (specific to the arXiv article) ----------
 % Page header from Section 2 on: section then subsection, centred.
 \usepackage{fancyhdr}
+\usepackage{lastpage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{Page \thepage\ / \pageref{LastPage}}%
+  \renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
 \setlength{\headheight}{14pt}
 \fancypagestyle{mfcpath}{%
   \fancyhf{}%
   \fancyhead[C]{\small\itshape\leftmark\hspace{2em}\rightmark}%
-  \fancyfoot[C]{\thepage}%
+  \fancyfoot[R]{Page \thepage\ / \pageref{LastPage}}%
   \renewcommand{\headrulewidth}{0.4pt}}
 
 \mfgsubtitle{Asymptotic Behaviour and Symbolic Shapes}
