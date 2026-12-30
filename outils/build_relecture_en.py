@@ -63,10 +63,20 @@ principal = lire(RACINE, 'mfc_5_arxiv_article.tex')
 source = {'0': 'Document 0, commit ' + commit(D0), '1': 'Document 1, commit ' + commit(D1),
           '4': 'Document 4, commit ' + commit(D4)}
 blocs = {}
+RENVOI = r'Documents?~[0-9]|Subsections?~[0-9][0-9.]*[0-9]|Sections?~[0-9]|Theorem~[0-9]'
 
 
 def bloc(nom, texte):
     texte = re.sub(r'\n(\\clearpage\n)+', '\n', '\n' + texte).strip('\n') + '\n'
+    # Renvois restés en toutes lettres : surlignés en jaune, et signalés dans la console.
+    lignes = texte.split('\n')
+    for k, l in enumerate(lignes):
+        if l.lstrip().startswith(('\\section', '\\subsection', '\\subsubsection', '%')):
+            continue
+        for m in re.finditer(RENVOI, l):
+            print('Hard reference (highlighted in yellow):', nom, '-', m.group(0))
+        lignes[k] = re.sub(RENVOI, lambda m: r'\colorbox{yellow}{' + m.group(0) + '}', l)
+    texte = '\n'.join(lignes)
     blocs[nom] = texte
     return ('%%% DEBUT ' + nom + ' (' + source[nom[0]] + ')\n' + texte + '%%% FIN ' + nom + '\n')
 
@@ -130,7 +140,6 @@ theoremes = changer(
     (r'\begin{theorem}[Characterization]', r'\begin{theorem}[Characterization]\label{thm:caracterisation}', 1),
     ('computation in Document~2 involves', r'computation in Section~\ref{sec:reference} involves', 1),
     ('By Document~2', r'By Subsection~\ref{sec:limite-commune}', 1),
-    ('(Document~3)', '(see the appendix)', 1),
     ('(Subsection~3.1)', r'(Subsection~\ref{sec:th-limite})', 1),
     ('Subsection~3.2)', r'Subsection~\ref{sec:th-caract})', 3),
     ('By the theorems of Section~3,', r'By the theorems of Section~\ref{sec:theoremes},', 1),
@@ -141,8 +150,7 @@ conclusion = bloc('4-conclusion', changer(
     th(entre(d4, r'\section{Conclusion}', r'\section*{Appendix: visualizations')),
     (r'\section{Conclusion}' + '\n', '', 1),
     ('The theorems of Section~3', r'The theorems of Section~\ref{sec:theoremes}', 1),
-    ('(remark, Subsections~3.1 and~3.2)', r'(remark of Subsection~\ref{sec:th-caract})', 1),
-    ('in Document~0 and in\nthe present document', 'in\nthe present document', 1)))
+))
 
 annexe = changer(
     th(entre(d4, r'\section*{Appendix: visualizations', r'\begin{thebibliography}')),
@@ -189,9 +197,6 @@ tex = changer(
     (attente('Conclusion'), variante + '\n' + theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
      + '\n\\printeditnotes\n\n\\clearpage\n\\tableofcontents', 1))
 
-for motif in (r'Documents?~[0-9]', r'Sections?~[0-9]', r'Theorem~[0-9]'):
-    for m in re.finditer(motif, tex):
-        print('Hard reference kept:', ' '.join(tex[max(0, m.start() - 50):m.end() + 30].split()))
 
 shutil.rmtree(REF, ignore_errors=True)  # retire les passages de références périmés
 os.makedirs(REF)
