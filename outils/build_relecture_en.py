@@ -72,27 +72,8 @@ def bloc(nom, texte):
 
 
 # ---------- Document 1: notations ----------
-notations = bloc('1-notations', entre(d1, r'\subsection{Constructions and associated functional}',
+notations = bloc('1-notations', entre(d1, 'Notations introduced in the description',
                                       r'\end{document}'))
-
-# Notations of the elliptic construction (not in Document 1)
-notations += r"""
-\subsection{Elliptic construction}
-
-Notations specific to the elliptic construction.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}l p{0.62\textwidth}@{}}
-\hline
-Notation & Meaning \\
-\hline
-$\mathcal{M}(T,\lambda)$ & Functional $\mathcal{F}(T,\lambda)$ of the elliptic construction \\
-$\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, length of the major axis of the ellipse $K_A(\lambda)$, with foci $B$ and~$C$ \\
-\hline
-\end{tabular}
-\end{center}
-"""
 
 # ---------- Document 0 ----------
 socle = bloc('0-socle', changer(

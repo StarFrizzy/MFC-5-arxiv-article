@@ -84,27 +84,8 @@ def bloc(nom, texte):
 
 
 # ---------- Document 1 : notations ----------
-notations = bloc('1-notations', entre(d1, r'\subsection{Constructions et fonctionnelle associée}',
+notations = bloc('1-notations', entre(d1, 'Notations introduites dans la description',
                                       r'\end{document}'))
-
-# Notations de la construction elliptique (absentes du document 1)
-notations += r'''
-\subsection{Construction elliptique}
-
-Notations propres à la construction elliptique.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}l p{0.62\textwidth}@{}}
-\hline
-Notation & Signification \\
-\hline
-$\mathcal{M}(T,\lambda)$ & Fonctionnelle $\mathcal{F}(T,\lambda)$ de la construction elliptique \\
-$\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, longueur du grand axe de l'ellipse $K_A(\lambda)$, de foyers $B$ et~$C$ \\
-\hline
-\end{tabular}
-\end{center}
-'''
 
 # ---------- Document 0 ----------
 socle = bloc('0-socle', changer(
