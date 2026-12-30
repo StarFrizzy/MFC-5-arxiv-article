@@ -157,31 +157,30 @@ def th(t):
 prolegomenes = bloc('4-prolegomenes', changer(
     th(entre(d4, r'\section{Prolégomènes}', r'\section{Théorèmes asymptotiques}')),
     (r'\section{Prolégomènes}', r'\subsection{Prolégomènes}\label{sec:prolegomenes}', 1),
+    (r'\subsection{Formes symboliques}', r'\subsubsection{Formes symboliques}\label{sec:formes-symboliques}', 1),
+    (r'\subsection{Symétrie et disque commun}',
+     r'\subsubsection{Symétrie et disque commun}\label{sec:disque-commun}', 1),
+    (r'\subsection{Aire de la réunion des couronnes}',
+     r'\subsubsection{Aire de la réunion des couronnes}\label{sec:reunion}', 1),
     ('(document~2)', r'(sous-section~\ref{sec:circulaire})', 1),
-    ('(document~3)', r'(sous-section~\ref{sec:elliptique})', 1)))
+    ('(document~3)', r'(sous-section~\ref{sec:elliptique})', 1),
+    ('(document~0, section~1)', r'(sous-section~\ref{sec:socle})', 1),
+    ('sous-section~1.1', r'sous-section~\ref{sec:formes-symboliques}', 1),
+    ('sous-section~1.2', r'sous-section~\ref{sec:disque-commun}', 2),
+    ('définies dans le\ndocument~0, sous-section~2.6.', 'définies dans la\nsous-section~\\ref{sec:famille-K0}.', 1)))
 
 theoremes = changer(
-    th(entre(d4, r'\subsection{Asymptotique des formes}', r'\section{Conclusion}')),
-    (r'\subsection{Asymptotique des formes}', r'\subsection{Asymptotique des formes}\label{sec:asymp-formes}', 1),
-    (r'\subsubsection{Formes symboliques}', r'\subsubsection{Formes symboliques}\label{sec:formes-symboliques}', 1),
-    (r'\subsubsection{Symétrie et disque commun}',
-     r'\subsubsection{Symétrie et disque commun}\label{sec:disque-commun}', 1),
-    (r'\subsubsection{Aire de la réunion des couronnes}',
-     r'\subsubsection{Aire de la réunion des couronnes}\label{sec:reunion}', 1),
-    (r'\subsection{Asymptotique des fonctionnelles}',
-     r'\subsection{Asymptotique des fonctionnelles}\label{sec:asymp-fonct}', 1),
-    (r'\subsubsection{Limite}', r'\subsubsection{Limite}\label{sec:th-limite}', 1),
-    (r'\subsubsection{Caractérisation}', r'\subsubsection{Caractérisation}\label{sec:th-caract}', 1),
-    (r'\subsubsection{Aire constante}', r'\subsubsection{Aire constante}\label{sec:aire-constante}', 1),
-    (r'\subsubsection{Variante à dénominateur unique}',
-     r'\subsubsection{Variante à dénominateur unique}\label{sec:variante}', 1),
+    th(entre(d4, r'\section{Théorèmes asymptotiques}', r'\section{Conclusion}')),
+    (r'\section{Théorèmes asymptotiques}' + '\n', '', 1),
+    (r'\subsection{Limite}', r'\subsection{Limite}\label{sec:th-limite}', 1),
+    (r'\subsection{Caractérisation}', r'\subsection{Caractérisation}\label{sec:th-caract}', 1),
+    (r'\subsection{Aire constante}', r'\subsection{Aire constante}\label{sec:aire-constante}', 1),
+    (r'\subsection{Variante à dénominateur unique}',
+     r'\subsection{Variante à dénominateur unique}\label{sec:variante}', 1),
     (r'\begin{theorem}[Limite]', r'\begin{theorem}[Limite]\label{thm:limite}', 1),
     (r'\begin{theorem}[Caractérisation]', r'\begin{theorem}[Caractérisation]\label{thm:caracterisation}', 1),
-    ('(document~0, section~1)', r'(sous-section~\ref{sec:socle})', 1),
-    ('sous-section~2.1.1', r'sous-section~\ref{sec:formes-symboliques}', 1),
-    ('sous-section~2.1.2', r'sous-section~\ref{sec:disque-commun}', 2),
-    ('sous-section~2.1.3', r'sous-section~\ref{sec:reunion}', 1),
-    ('Les trois constructions des encadrés de cette sous-section sont définies dans le document~0,\n'
+    ('sous-section~1.3', r'sous-section~\ref{sec:reunion}', 1),
+    ('Les trois constructions des encadrés de cette section sont définies dans le document~0,\n'
      'section~2 (\\emph{Exemples de constructions}), avec le repère',
      'Les carrés parallèles au côté opposé et les ellipses de forme fixe sont définis dans la\n'
      'sous-section~\\ref{sec:exemples}, avec le repère', 1),
@@ -193,12 +192,11 @@ theoremes = changer(
     ('du document~0, section~2.', r'de la sous-section~\ref{sec:exemples}.', 1),
     ("D'après le document~2", r"D'après la sous-section~\ref{sec:limite-commune}", 2),
     ('(document~3)', "(voir l'annexe)", 1),
-    ('sous-section~2.2.1', r'sous-section~\ref{sec:th-limite}', 1),
-    ('sous-section~2.2.2', r'sous-section~\ref{sec:th-caract}', 3),
+    ('(sous-section~2.1)', r'(sous-section~\ref{sec:th-limite})', 1),
+    ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 3),
     ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),
-    ('définies dans le\ndocument~0, sous-section~2.6.', 'définies dans la\nsous-section~\\ref{sec:famille-K0}.', 1),
     ('(document~0,\nsous-section~2.6)', r'(sous-section~\ref{sec:famille-K0})', 2),
-    ('(sous-section~2.2.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
+    ('(sous-section~2.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
 theoremes = bloc('4-theoremes', theoremes)
 
 conclusion = bloc('4-conclusion', changer(
@@ -212,10 +210,10 @@ conclusion = bloc('4-conclusion', changer(
 annexe = changer(
     th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
     ('(section~1)', r'(sous-section~\ref{sec:prolegomenes})', 1),
-    (r'opposé (sous-section~2.2.1)', r'opposé (sous-section~\ref{sec:carres-cote})', 1),
-    (r'fixe (sous-section~2.2.2)', r'fixe (sous-section~\ref{sec:ellipses-fixes})', 1),
-    (r'$(OA)$ (sous-section~2.2.3)', r'$(OA)$ (sous-section~\ref{sec:carres-oa})', 1),
-    (r'$(OA)$ de forme fixe (sous-section~2.2.3)', r'$(OA)$ de forme fixe (sous-section~\ref{sec:ellipses-oa})', 1)
+    (r'opposé (sous-section~2.1)', r'opposé (sous-section~\ref{sec:carres-cote})', 1),
+    (r'fixe (sous-section~2.2)', r'fixe (sous-section~\ref{sec:ellipses-fixes})', 1),
+    (r'$(OA)$ (sous-section~2.3)', r'$(OA)$ (sous-section~\ref{sec:carres-oa})', 1),
+    (r'$(OA)$ de forme fixe (sous-section~2.3)', r'$(OA)$ de forme fixe (sous-section~\ref{sec:ellipses-oa})', 1)
     )
 annexe = bloc('4-annexe', annexe)
 
