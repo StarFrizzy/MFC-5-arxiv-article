@@ -20,8 +20,8 @@ sur les formes de triangles}
 % résumés transformés en transitions, une conclusion et un résumé global.
 % Construit à la fin du projet ; ce fichier n'est qu'une initialisation.
 
-% ---------- Chemin de fer (propre à l'article arXiv) ----------
-% En-tête des pages à partir de la section 2 : section puis sous-section, centrées.
+% ---------- En-tête (propre à l'article arXiv) ----------
+% En-tête des pages à partir des notations : titre et année, centrés.
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \fancypagestyle{plain}{%
@@ -30,16 +30,16 @@ sur les formes de triangles}
   \renewcommand{\headrulewidth}{0pt}}
 \pagestyle{plain}
 \setlength{\headheight}{14pt}
+\makeatletter\let\mfcyear\@date\makeatother
 \fancypagestyle{mfcpath}{%
   \fancyhf{}%
-  \fancyhead[C]{\small\itshape\leftmark\hspace{2em}\rightmark}%
+  \fancyhead[C]{\small\itshape{\def\\{ }\mfgtitle}, \mfcyear}%
   \fancyfoot[R]{Page \thepage\ / \pageref{LastPage}}%
   \renewcommand{\headrulewidth}{0.4pt}}
 
 \mfgsubtitle{Comportement asymptotique et formes symboliques}
 
 \begin{document}
-\renewcommand{\sectionmark}[1]{}\renewcommand{\subsectionmark}[1]{}% pas de chemin de fer avant la section 2
 
 \maketitle
 \thispagestyle{empty}
@@ -59,12 +59,9 @@ sur les formes de triangles}
 % Plan de l'article (29/12/2026). Seule la section 3 est rédigée ; les sections vides
 % sont remplies par outils/build_relecture.py.
 
+\pagestyle{mfcpath}
 \section{Notations}
 
-\clearpage
-\pagestyle{mfcpath}
-\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
-\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}
 \section{Constructions et fonctionnelle associée}
 
 \section{Deux constructions de référence}
