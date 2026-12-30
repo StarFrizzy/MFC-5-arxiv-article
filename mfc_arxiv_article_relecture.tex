@@ -1,0 +1,1714 @@
+\documentclass[10pt]{article}
+\input{mfc_preamble}
+\input{mfc_draft}
+
+% Final document: concatenation of Documents 0, 1, 2, 3 and 4, with their
+% abstracts turned into transitions, a conclusion and a global abstract.
+% Built at the end of the project; this file is only an initialization.
+
+% ---------- Running header (specific to the arXiv article) ----------
+% Page header from Section 2 on: section on the left, subsection on the right.
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\fancypagestyle{mfcpath}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape\leftmark}%
+  \fancyhead[R]{\small\itshape\rightmark}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+
+\mfgsubtitle{Asymptotic Behaviour and Symbolic Shapes}
+
+% Environments of Document 4
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem*{mfgdef}{Definition}
+
+\begin{document}
+\renewcommand{\sectionmark}[1]{}\renewcommand{\subsectionmark}[1]{}% no running header before Section 2
+
+\maketitle
+
+\begin{abstract}
+\begin{inprogress}
+To be written once Documents 0 to 4 are complete.
+\end{inprogress}
+\end{abstract}
+
+\clearpage
+
+% The passages between %%% DEBUT and %%% FIN come from Documents 0, 1 and 4.
+% Check: python3 outils/verifier_blocs.py en
+
+\section{Notation}
+
+%%% DEBUT 1-notations (Document 1, commit a92bd61)
+\subsection{Constructions and associated functional}
+
+Notations introduced in the description of a construction and of its associated functional.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{0.62\textwidth}@{}}
+\hline
+Notation & Meaning \\
+\hline
+$T = ABC$ & Triangle inscribed in the circle of radius~$1$, representing a triangle shape \\
+$\Omega$ & Circumcentre of the triangle (circumradius~$1$) \\
+$O$ & Centre of the construction, a centre of the triangle in the sense of Kimberling; by default, $O = \Omega$ \\
+$\lambda$ & Real parameter, $\lambda \ge 1$ \\
+$A'$, $B'$, $C'$ & Images of $A$, $B$, $C$ under the homothety of centre~$O$ and ratio~$\lambda$ \\
+$f$ & Rule associating a point with an ordered pair of vertices and the centre~$O$ \\
+$A_0$, $B_0$, $C_0$ & $A_0 = f(B,C,O)$, $B_0 = f(C,A,O)$, $C_0 = f(A,B,O)$ \\
+$K_{O,f}(X;Y,Z)(\lambda)$ & Rule $K$: convex shape with centre of symmetry $f(Y,Z,O)$ whose boundary passes through $X' = O + \lambda(X - O)$ \\
+$K(X;Y,Z)(\lambda)$ & Transform of the triangle at the vertex~$X$: $K_{O,f}(X;Y,Z)(\lambda)$, written without $O$ and $f$, which are determined by the triangle \\
+$K_A(\lambda)$, $K_B(\lambda)$, $K_C(\lambda)$ & $K_{O,f}(A;B,C)(\lambda)$, $K_{O,f}(B;C,A)(\lambda)$, $K_{O,f}(C;A,B)(\lambda)$: nested convex shapes with centres of symmetry $A_0$, $B_0$, $C_0$, whose boundaries pass through $A'$, $B'$, $C'$ \\
+$\mathcal{C}_A(\lambda)$, $\mathcal{C}_B(\lambda)$, $\mathcal{C}_C(\lambda)$ & Crowns: $\mathcal{C}_A(\lambda) = \operatorname{Area}(K_A(\lambda)) - \operatorname{Area}(K_A(1))$, and similarly \\
+$K_X(\lambda)/\lambda$ & $\lambda$-normalized transform: image of $K_X(\lambda)$ under the homothety of centre~$O$ and ratio~$1/\lambda$ \\
+$K_X^\infty$ & Symbolic shape at the vertex~$X$: limit of $K_X(\lambda)/\lambda$ in Hausdorff distance as $\lambda\to+\infty$, when it exists; $\operatorname{Area}(K_X^\infty)$ is its symbolic area \\
+$O_\infty$ & Only origin of the figure of the symbolic shapes, drawn separately from that of the construction \\
+$\mathcal{A}_A(\lambda)$, $\mathcal{A}_B(\lambda)$, $\mathcal{A}_C(\lambda)$ & Radial areas: areas of the triangles $AA'C$, $BB'A$, $CC'B$ \\
+$\mathcal{F}(T,\lambda)$ & Functional associated with a construction, defined for $\lambda > 1$ \\
+$\mathcal{F}_A$, $\mathcal{F}_B$, $\mathcal{F}_C$ & Contributions of the vertices: $\mathcal{F}_A = \mathcal{A}_A/\mathcal{C}_A$, etc.; $\mathcal{F} = \mathcal{F}_A + \mathcal{F}_B + \mathcal{F}_C$ \\
+$\overline{T}$ & Image of the triangle~$T$ under a reflection \\
+$\mathcal{F}_-(T,\lambda)$ & Functional obtained with the reverse order of traversal; $\mathcal{F}_-(T,\lambda) = \mathcal{F}(\overline{T},\lambda)$ \\
+$\mathcal{F}_{\mathrm{s}}$, $\mathcal{F}_{\mathrm{a}}$ & Symmetric and antisymmetric parts: $\mathcal{F}_{\mathrm{s}} = \tfrac{1}{2}(\mathcal{F} + \mathcal{F}_-)$, $\mathcal{F}_{\mathrm{a}} = \tfrac{1}{2}(\mathcal{F} - \mathcal{F}_-)$ \\
+$\mathcal{D}$ & Domain of the angles: $\{(A,B) \mid A \ge 0,\ B \ge 0,\ A + B \le \pi\}$, with $C = \pi - A - B$; divided into six Weyl chambers by the isosceles triangles \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Circular construction}
+
+Notations specific to the circular construction.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{0.62\textwidth}@{}}
+\hline
+Notation & Meaning \\
+\hline
+$\mathcal{S}(T,\lambda)$ & Functional $\mathcal{F}(T,\lambda)$ of the circular construction \\
+$\mathcal{S}_A$, $\mathcal{S}_B$, $\mathcal{S}_C$ & Contributions $\mathcal{F}_A$, $\mathcal{F}_B$, $\mathcal{F}_C$ of the circular construction; $\mathcal{S} = \mathcal{S}_A + \mathcal{S}_B + \mathcal{S}_C$ \\
+\hline
+\end{tabular}
+\end{center}
+%%% FIN 1-notations
+
+\subsection{Elliptic construction}
+
+Notations specific to the elliptic construction.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l p{0.62\textwidth}@{}}
+\hline
+Notation & Meaning \\
+\hline
+$\mathcal{M}(T,\lambda)$ & Functional $\mathcal{F}(T,\lambda)$ of the elliptic construction \\
+$\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, length of the major axis of the ellipse $K_A(\lambda)$, with foci $B$ and~$C$ \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\pagestyle{mfcpath}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}
+\section{Constructions and associated functional}
+
+%%% DEBUT 0-socle (Document 0, commit 36cd8ea)
+\subsection{Constructions on the geometric framework}\label{sec:socle}
+
+\paragraph{Triangle shapes.}
+We study triangles up to direct similarity: two triangles that are mapped
+onto one another by a direct similarity of the plane (the composition of a
+translation, a rotation and a homothety, without reflection) have the same
+\emph{shape}. Each shape has a representative inscribed in the circle of
+radius~$1$, unique up to rotation. We therefore
+only consider triangles inscribed in this circle, and we denote by~$\Omega$
+its centre: $\Omega$ is the circumcentre of the triangle, and the circumradius
+is~$1$. For other ways of parametrising the space of triangle shapes,
+see~\cite{lester}.\editnote{Pompeiu's theorem: triangle ``seen from a point~$P$'', with sides $PA$, $PB$, $PC$; converse and link with the space of shapes in~\cite{ohara}. To be explored later.}
+
+\paragraph{Centre of the construction.}
+Let $ABC$ be such a triangle, and let $O$ be a centre of the triangle in the
+sense of Kimberling~\cite{kimberling-etc}, that is, a point defined from the
+triangle independently of its position, its size and the order of its
+vertices. Unless otherwise stated, $O = \Omega$.
+
+\paragraph{The parameter~$\lambda$.}
+For a real number $\lambda \ge 1$, we denote by $A'$, $B'$, $C'$ the images of
+$A$, $B$, $C$ under the homothety of centre~$O$ and ratio~$\lambda$:
+\[
+\overrightarrow{OA'} = \lambda\,\overrightarrow{OA}, \qquad
+\overrightarrow{OB'} = \lambda\,\overrightarrow{OB}, \qquad
+\overrightarrow{OC'} = \lambda\,\overrightarrow{OC}.
+\]
+Thus $A'$ lies on the half-line $[OA)$, and similarly for $B'$ and~$C'$.
+For $\lambda = 1$, we have $A' = A$, $B' = B$, $C' = C$, and the construction
+is trivial.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_construction_principle.pdf}{%
+  \includegraphics[width=0.6\textwidth]{fig_construction_principle.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_construction\_principle.pdf} not yet generated.}}%
+}
+\caption{Construction at vertex~$A$ for $\lambda = 1.4$. The triangle $ABC$
+is inscribed in the unit circle; the half-lines $[OA)$, $[OB)$, $[OC)$ are
+dashed. The shape $K_A(1)$ has centre of symmetry~$A_0$ and its
+boundary passes through~$A$; the shape $K_A(1.4)$, with the same centre of
+symmetry, has its boundary passing through~$A'$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_construction_principle.ipynb}{open in Colab}.}
+\label{fig:construction-principle}
+\end{figure}
+
+\paragraph{Points associated with pairs of vertices.}
+With each ordered pair of vertices we associate a point of the plane,
+determined by these two vertices and the centre~$O$ alone, by means of the
+same rule~$f$ for the three pairs:
+\[
+A_0 = f(B,C,O), \qquad B_0 = f(C,A,O), \qquad C_0 = f(A,B,O).
+\]
+The rule~$f$ is required to be compatible with similarities, that is,
+$f\bigl(s(P),s(Q),s(O)\bigr) = s\bigl(f(P,Q,O)\bigr)$ for every
+similarity~$s$ of the plane, reflections included. We do not require $f(P,Q,O) = f(Q,P,O)$, so the
+order of the pairs is part of the definition. The points $A_0$, $B_0$, $C_0$
+do not necessarily lie on the sides of the triangle; the midpoint of the side
+and the centre~$O$ itself are two simple cases.
+
+\paragraph{Convex shapes.}
+We are given a rule~$K$ which associates with a vertex~$X$, the two other
+vertices $Y$, $Z$ taken in this order, the centre~$O$ and $\lambda \ge 1$ a
+convex shape $K_{O,f}(X;Y,Z)(\lambda)$, whose centre of symmetry is
+$f(Y,Z,O)$ and whose boundary passes through $X' = O + \lambda\,(X - O)$.
+With the three vertices are associated the shapes
+\[
+K_A(\lambda) = K_{O,f}(A;B,C)(\lambda), \qquad
+K_B(\lambda) = K_{O,f}(B;C,A)(\lambda), \qquad
+K_C(\lambda) = K_{O,f}(C;A,B)(\lambda),
+\]
+with centres of symmetry $A_0$, $B_0$, $C_0$. For $\lambda = 1$, the
+boundary of $K_A(1)$ passes through~$A$. For each vertex, the shapes are
+nested: for $\lambda < \lambda'$, $K_A(\lambda)$ is contained in the
+interior of $K_A(\lambda')$, and their boundaries do not intersect. In
+general, they are not homothetic to one another. The rule~$K$ is defined
+only from points, lines and angles determined by the triangle; it is
+therefore compatible with similarities.
+Since $O$ is a centre of the triangle and $X_0=f(Y,Z,O)$, the shape depends
+only on the vertices; we write $K(X;Y,Z)(\lambda)=K_{O,f}(X;Y,Z)(\lambda)$ and
+call it the \emph{transform of the triangle at the vertex~$X$}.
+
+\paragraph{Definition of a construction.}
+A construction is given by the definition of the centre~$O$, the rule~$f$
+and the rule~$K$. It applies to every triangle and every $\lambda \ge 1$.
+For a fixed construction, the only variables are the triangle, determined
+by two of its angles, and the parameter~$\lambda$.
+%%% FIN 0-socle
+
+%%% DEBUT 0-fonctionnelle (Document 0, commit 36cd8ea)
+\subsection{Functional associated with a construction}\label{sec:fonctionnelle}
+
+\paragraph{Crowns.}
+For $\lambda \ge 1$, the \emph{crown} associated with vertex~$A$ is the
+region lying between the shapes $K_A(1)$ and $K_A(\lambda)$. Since these
+shapes are nested, its area is
+\[
+\mathcal{C}_A(\lambda) = \operatorname{Area}\bigl(K_A(\lambda)\bigr)
+                       - \operatorname{Area}\bigl(K_A(1)\bigr).
+\]
+The crowns $\mathcal{C}_B(\lambda)$ and $\mathcal{C}_C(\lambda)$ associated
+with vertices~$B$ and~$C$ are defined in the same way. For $\lambda > 1$,
+these areas are positive.
+
+\paragraph{Radial areas.}
+The vertices are traversed in the order $A$, $C$, $B$. With each vertex we
+associate the triangle formed by this vertex, its image and the next vertex
+in this order, namely the triangles $AA'C$, $BB'A$ and $CC'B$. The
+\emph{radial area} at vertex~$A$ is the area of the triangle $AA'C$, denoted
+$\mathcal{A}_A(\lambda)$. If $H$ denotes the orthogonal projection of~$C$
+onto the line~$(OA)$, then
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\, AA' \cdot CH
+                       = \tfrac{1}{2}\, (\lambda - 1)\, OA \cdot CH .
+\]
+The radial areas $\mathcal{A}_B(\lambda)$ and $\mathcal{A}_C(\lambda)$ are
+the areas of the triangles $BB'A$ and $CC'B$.
+
+\begin{qabox}{Does the position of the centre~$O$ change the construction?}
+The definition of a construction does not depend on whether the centre~$O$
+lies inside or outside the triangle: the homothety of centre~$O$, the points
+$A'$, $B'$, $C'$ and the radial areas are defined in all cases. Since
+$\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\, OA \cdot CH$, where
+$H$ is the orthogonal projection of~$C$ onto the line~$(OA)$, the radial
+area at vertex~$A$ vanishes exactly when $O$ lies on the line~$(AC)$.
+
+When $O$ is the circumcentre, $O$ lies inside the triangle if and only if
+the triangle is acute, and $O$ lies on the line~$(AC)$ if and only if the
+angle at~$B$ is a right angle. For other centres~\cite{kimberling-etc},
+these properties are independent: the centroid always lies inside the
+triangle, whereas the de Longchamps point, reflection of the orthocentre in
+the circumcentre, lies outside some acute triangles.
+Figure~\ref{fig:centre-position} shows the four combinations.
+
+\begin{center}
+\IfFileExists{figures/questions/fig_centre_position.pdf}{%
+  \includegraphics[width=0.55\linewidth]{questions/fig_centre_position.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_centre\_position.pdf} not yet generated.}}%
+}
+\captionof{figure}{The four combinations for $\lambda = 1.4$; the radial triangles
+$AA'C$, $BB'A$ and $CC'B$ are shaded. Top left: acute triangle with angles
+$(70^\circ, 60^\circ, 50^\circ)$, $O$ the circumcentre (inside). Top right:
+obtuse triangle $(30^\circ, 120^\circ, 30^\circ)$, $O$ the circumcentre
+(outside). Bottom left: the same obtuse triangle, $O$ the centroid (inside).
+Bottom right: acute triangle $(80^\circ, 60^\circ, 40^\circ)$, $O$ the
+de Longchamps point (outside). Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/questions/fig_centre_position.ipynb}{open in Colab}.}
+\label{fig:centre-position}
+\end{center}
+\end{qabox}
+
+\paragraph{The functional.}
+Let $T$ denote the triangle $ABC$. For $\lambda > 1$, the functional
+associated with the construction is
+\[
+\mathcal{F}(T,\lambda)
+= \frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
++ \frac{\mathcal{A}_B(\lambda)}{\mathcal{C}_B(\lambda)}
++ \frac{\mathcal{A}_C(\lambda)}{\mathcal{C}_C(\lambda)} .
+\]
+
+For each vertex, we denote by
+\[
+\mathcal{F}_A(T,\lambda) = \frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)},
+\qquad
+\mathcal{F}_B(T,\lambda) = \frac{\mathcal{A}_B(\lambda)}{\mathcal{C}_B(\lambda)},
+\qquad
+\mathcal{F}_C(T,\lambda) = \frac{\mathcal{A}_C(\lambda)}{\mathcal{C}_C(\lambda)}
+\]
+its contribution to the functional, so that
+$\mathcal{F} = \mathcal{F}_A + \mathcal{F}_B + \mathcal{F}_C$. Writing the
+vertices explicitly as arguments, $\mathcal{F}_A(A,B,C;\lambda)$ denotes the
+contribution at the first vertex of the triangle whose vertices are named
+$A$, $B$, $C$. Since the definition of~$O$ does not depend on the order of
+the vertices, and since the rules~$f$ and~$K$ are the same for the three
+vertices,
+\[
+\mathcal{F}_B(A,B,C;\lambda) = \mathcal{F}_A(B,C,A;\lambda),
+\qquad
+\mathcal{F}_C(A,B,C;\lambda) = \mathcal{F}_A(C,A,B;\lambda).
+\]
+It is therefore enough to give the expression of~$\mathcal{F}_A$.
+
+\begin{proposition}
+Assume that the definition of the centre~$O$, the rule~$f$ and the rule~$K$
+are compatible with similarities, reflections included. Denote by
+$\mathcal{F}(A,B,C;\lambda)$ the functional of the triangle whose vertices
+are named $A$, $B$, $C$. Then, for every $\lambda > 1$:
+\begin{enumerate}
+\item for every similarity~$s$ of the plane,
+  $\mathcal{F}(sA,sB,sC;\lambda) = \mathcal{F}(A,B,C;\lambda)$;
+\item $\mathcal{F}(B,C,A;\lambda) = \mathcal{F}(A,B,C;\lambda)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. Let $s$ be a similarity of ratio $k > 0$. By compatibility, the centre
+of the triangle $sA\,sB\,sC$ is~$sO$, the associated points are $sA_0$,
+$sB_0$, $sC_0$, and the shapes are $sK_A(\lambda)$, $sK_B(\lambda)$,
+$sK_C(\lambda)$. Since $s$ is affine,
+$s\bigl(O + \lambda\,(A - O)\bigr) = sO + \lambda\,(sA - sO)$: the image
+of~$A'$ is the point associated with~$sA$ in the new construction, and
+similarly for $B'$ and~$C'$. The radial triangles of the new construction
+are therefore the images of $AA'C$, $BB'A$, $CC'B$, and its crowns the
+images of the crowns $\mathcal{C}_A(\lambda)$, $\mathcal{C}_B(\lambda)$,
+$\mathcal{C}_C(\lambda)$. As $s$ multiplies every area by~$k^2$, each of
+the three ratios $\mathcal{A}_A(\lambda)/\mathcal{C}_A(\lambda)$,
+$\mathcal{A}_B(\lambda)/\mathcal{C}_B(\lambda)$,
+$\mathcal{A}_C(\lambda)/\mathcal{C}_C(\lambda)$ is unchanged, and so is
+their sum.
+
+2. The centre~$O$ does not depend on the order of the vertices. With the
+names $(B, C, A)$, the vertex named~$A$ is~$B$, the vertex named~$B$
+is~$C$ and the vertex named~$C$ is~$A$: the radial triangles $AA'C$,
+$BB'A$, $CC'B$ of the new naming are the triangles $BB'A$, $CC'B$, $AA'C$,
+and the shapes $K_{O,f}(B;C,A)$, $K_{O,f}(C;A,B)$, $K_{O,f}(A;B,C)$ are
+$K_B$, $K_C$, $K_A$. The three terms of~$\mathcal{F}$ are only permuted,
+and their sum is unchanged.
+\end{proof}
+
+\paragraph{Reduction of the study domain.}
+A triangle is determined by two of its angles, $A$ and~$B$, the third one
+being $C = \pi - A - B$, together with the order of traversal of its
+vertices, which is fixed. The pairs of angles describe the domain
+\[
+\mathcal{D} = \{(A,B) \mid A \ge 0,\ B \ge 0,\ A + B \le \pi\}.
+\]
+The isosceles triangles, on the lines $A = B$, $B = C$ and $C = A$, divide
+$\mathcal{D}$ into six regions, the Weyl chambers~\cite{humphreys}, one for
+each ordering of the angles (Figure~\ref{fig:study-domain}). Renaming the
+vertices by a cyclic permutation ($A \to B \to C \to A$) preserves the order
+of traversal and leaves $\mathcal{F}$ unchanged (point~2 of the proposition): each triangle therefore
+appears three times in~$\mathcal{D}$, with the same value of~$\mathcal{F}$.
+Exchanging two vertices reverses the order of traversal and gives the image
+of the triangle under a reflection, which is another triangle (this is also the convention adopted
+in~\cite{kochetkov}). The study
+domain therefore consists of two adjacent chambers, $A \ge B \ge C$ and
+$A \ge C \ge B$, that is, the triangles whose longest side is~$[BC]$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_study_domain.pdf}{%
+  \includegraphics[width=0.42\textwidth]{fig_study_domain.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_study\_domain.pdf} not yet generated.}}%
+}
+\caption{The domain~$\mathcal{D}$ of the angles $(A,B)$, divided into six
+chambers by the isosceles triangles (dashed lines). The two coloured
+chambers, $A \ge B \ge C$ and $A \ge C \ge B$, form the study domain; the
+black dot is the equilateral triangle. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_study_domain.ipynb}{open in Colab}.}
+\label{fig:study-domain}
+\end{figure}
+
+\paragraph{Order of traversal.}
+Reversing the order of traversal amounts to replacing the triangle by its
+image under a reflection: if $\mathcal{F}_-$ denotes the functional obtained
+with the reverse order and $\overline{T}$ the image of~$T$ under a
+reflection, then $\mathcal{F}_-(T) = \mathcal{F}(\overline{T})$, by point~1 of the proposition
+applied to a reflection. Studying
+$\mathcal{F}$ on the two chambers of the study domain therefore also
+gives~$\mathcal{F}_-$; the two functionals coincide on isosceles triangles.
+The functionals
+\[
+\mathcal{F}_{\mathrm{s}} = \tfrac{1}{2}\,(\mathcal{F} + \mathcal{F}_-),
+\qquad
+\mathcal{F}_{\mathrm{a}} = \tfrac{1}{2}\,(\mathcal{F} - \mathcal{F}_-)
+\]
+are, respectively, invariant under every permutation of the vertices and
+changed into their opposite by the exchange of two vertices. It therefore
+suffices to study them on the single chamber $A \ge B \ge C$: for every
+point~$P$ of this chamber, with mirror point~$\overline{P}$ in the chamber
+$A \ge C \ge B$,
+\[
+\mathcal{F}(P) = \mathcal{F}_{\mathrm{s}}(P) + \mathcal{F}_{\mathrm{a}}(P),
+\qquad
+\mathcal{F}(\overline{P}) = \mathcal{F}_{\mathrm{s}}(P) - \mathcal{F}_{\mathrm{a}}(P),
+\]
+so that $\mathcal{F}$ is known at all the points of the chamber and at all
+their mirror points.
+
+\begin{qabox}{Which pairs of chambers can serve as study domain for~$\mathcal{F}$?}
+The study domain must contain each triangle once, up to a cyclic renaming of
+its vertices: it consists of one of the three chambers $A \ge B \ge C$,
+$B \ge C \ge A$, $C \ge A \ge B$ and one of the three others. Any two
+adjacent chambers are suitable, which gives six choices
+(Figure~\ref{fig:study-domain-choices}); two opposite chambers are also
+suitable, but they only meet at the equilateral triangle. Up to a cyclic
+renaming of the vertices, the six choices reduce to two types: either one
+angle is the largest (for instance~$A$, the choice made above), or one angle
+is the smallest.
+
+In the domain~$\mathcal{D}$, the acute triangles form the triangle with
+vertices $(\pi/2, 0)$, $(0, \pi/2)$ and $(\pi/2, \pi/2)$, whose sides carry
+the right triangles; the three corners of~$\mathcal{D}$ contain the obtuse
+triangles. With the first type, the obtuse triangles of the study domain
+form a single region, defined by one inequality ($A > \pi/2$ for the choice
+made above); with the second type, they form two regions.
+
+\begin{center}
+\IfFileExists{figures/questions/fig_study_domain_choices.pdf}{%
+  \includegraphics[width=0.95\linewidth]{questions/fig_study_domain_choices.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_study\_domain\_choices.pdf} not yet generated.}}%
+}
+\captionof{figure}{The six pairs of adjacent chambers; the triangles with an obtuse
+angle are hatched. Top row, from left to right: $A$ largest angle, $B$
+smallest angle, $C$ largest angle. Bottom row: $A$ smallest angle, $B$
+largest angle, $C$ smallest angle. The first panel is the study domain chosen
+above. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/questions/fig_study_domain_choices.ipynb}{open in Colab}.}
+\label{fig:study-domain-choices}
+\end{center}
+\end{qabox}
+%%% FIN 0-fonctionnelle
+
+
+\section{Two reference constructions}\label{sec:reference}
+
+\begin{inprogress}
+This section presents the circular construction and the elliptic construction,
+and shows that their functionals have the same behaviour as
+$\lambda\to+\infty$.
+
+The two constructions have the same radial areas, since these do not depend on
+the shapes~$K$. At vertex~$A$, the radial area is that of the triangle~$AA'C$.
+Its base $AA'$ has length $\lambda-1$, and the distance from~$C$ to the
+line~$(OA)$ is $\bigl|\sin\widehat{AOC}\bigr|=\lvert\sin 2B\rvert$ by the
+inscribed angle theorem. Hence, by circular permutation,
+\[
+\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert,\qquad
+\mathcal{A}_B(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2C\rvert,\qquad
+\mathcal{A}_C(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2A\rvert .
+\]
+
+\subsection{Circular construction}\label{sec:circulaire}
+
+The circular construction is defined by the following two rules.
+\begin{itemize}
+\item The rule~$f$ is $f(Y,Z,O)=O$; hence $A_0=B_0=C_0=O$.
+\item The rule~$K$ is: $K_{O,f}(X;Y,Z)(\lambda)$ is the disc of centre~$O$
+whose boundary passes through $X'=O+\lambda(X-O)$. Its radius is~$\lambda$.
+\end{itemize}
+The three crowns are therefore equal, with area $\pi(\lambda^2-1)$. We denote by
+$\mathcal{S}(T,\lambda)$ the functional of this construction. Since
+$\lambda^2-1=(\lambda-1)(\lambda+1)$,
+\[
+\mathcal{S}(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}
+{2\pi(\lambda+1)} .
+\]
+
+\subsection{Elliptic construction}\label{sec:elliptique}
+
+The elliptic construction is defined by the following two rules.
+\begin{itemize}
+\item The rule~$f$ is $f(Y,Z,O)=\tfrac12(Y+Z)$, the midpoint of~$[YZ]$; hence
+$A_0$, $B_0$, $C_0$ are the midpoints of the sides $[BC]$, $[CA]$, $[AB]$.
+\item The rule~$K$ is: $K_{O,f}(X;Y,Z)(\lambda)$ is the filled ellipse with
+foci $Y$ and~$Z$ whose boundary passes through $X'=O+\lambda(X-O)$.
+\end{itemize}
+
+\textbf{Nestedness.} We take $O$ as origin. For~$X=A$, the semi-major axis of
+$K_A(\lambda)$ is $\tfrac12\varphi_A(\lambda)$, with
+\[
+\varphi_A(\lambda)=A'B+A'C=\lvert\lambda A-B\rvert+\lvert\lambda A-C\rvert .
+\]
+The function~$\varphi_A$ is convex and, since $\langle A,B\rangle=\cos 2C$ and
+$\langle A,C\rangle=\cos 2B$,
+\[
+\varphi_A'(1)=\frac{\langle A,A-B\rangle}{\lvert A-B\rvert}
++\frac{\langle A,A-C\rangle}{\lvert A-C\rvert}
+=\frac{2\sin^2 C}{\lvert A-B\rvert}+\frac{2\sin^2 B}{\lvert A-C\rvert}>0 .
+\]
+Hence $\varphi_A$ is strictly increasing on $[1,+\infty)$. Two ellipses with the
+same foci and different major axes have disjoint boundaries, and the smaller
+one lies in the interior of the larger one: the ellipses are nested. The same
+holds at $B$ and~$C$ by circular permutation.
+
+\textbf{Crowns.} Half the distance between the foci is
+$\tfrac12 BC=\sin A$, and the semi-minor axis of $K_A(\lambda)$ follows by the
+Pythagorean theorem. Hence
+\[
+\operatorname{Area}\bigl(K_A(\lambda)\bigr)
+=\frac{\pi}{4}\,\varphi_A(\lambda)\sqrt{\varphi_A(\lambda)^2-4\sin^2 A} .
+\]
+The crown $\mathcal{C}_A(\lambda)$ is the difference between this area and its
+value at $\lambda=1$. We denote by $\mathcal{M}(T,\lambda)$ the functional of
+this construction.
+
+\subsection{Common limit}\label{sec:limite-commune}
+
+\begin{proposition}
+For every triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{S}(T,\lambda)
+=\lim_{\lambda\to+\infty}\lambda\,\mathcal{M}(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\pi} .
+\]
+\end{proposition}
+
+\begin{proof}
+For~$\mathcal{S}$, the limit is read off the expression of~$\mathcal{S}$, since
+$\lambda/(\lambda+1)\to1$.
+
+For~$\mathcal{M}$, we have $\lvert\lambda A\rvert=\lambda$ and
+$\lvert B\rvert=\lvert C\rvert=1$, so, by the triangle inequality,
+$2(\lambda-1)\le\varphi_A(\lambda)\le2(\lambda+1)$, whence
+$\varphi_A(\lambda)/\lambda\to2$. Then
+\[
+\frac{\operatorname{Area}\bigl(K_A(\lambda)\bigr)}{\lambda^2}
+=\frac{\pi}{4}\cdot\frac{\varphi_A(\lambda)}{\lambda}
+\sqrt{\Bigl(\frac{\varphi_A(\lambda)}{\lambda}\Bigr)^2-\frac{4\sin^2 A}{\lambda^2}}
+\longrightarrow\pi .
+\]
+Since $\operatorname{Area}(K_A(1))$ does not depend on~$\lambda$, we also have
+$\mathcal{C}_A(\lambda)/\lambda^2\to\pi$, and
+\[
+\lambda\,\frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+=\frac{\lambda(\lambda-1)}{2\lambda^2}\cdot
+\frac{\lvert\sin 2B\rvert}{\mathcal{C}_A(\lambda)/\lambda^2}
+\longrightarrow\frac{\lvert\sin 2B\rvert}{2\pi} .
+\]
+The terms at $B$ and~$C$ follow by circular permutation, and adding the three
+terms gives the result.
+\end{proof}
+
+Discs and ellipses are different shapes, and yet the two functionals have the
+same limit. The next section explains this fact and determines which
+constructions share it.
+\end{inprogress}
+
+\section{Asymptotic theorems}\label{sec:theoremes}
+
+%%% DEBUT 4-prolegomenes (Document 4, commit 25bbdf9)
+\subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}
+
+\begin{indraft}
+The circular construction (Subsection~\ref{sec:circulaire}) and the elliptic construction
+(Subsection~\ref{sec:elliptique}) behave in the same way as $\lambda\to+\infty$: their functionals
+decrease like $1/\lambda$, and $\lambda\,\mathcal{F}(T,\lambda)$ has the same
+limit for both, namely
+$\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
+the limit of $\lambda\,\mathcal{S}(T,\lambda)$. This raises the question of
+characterizing the constructions whose functional is, as $\lambda\to+\infty$,
+proportional to that of the circular construction, and those whose functional
+is not.
+
+\begin{mfgdef}
+For $\lambda\ge1$, $K_X(\lambda)/\lambda$, the \emph{$\lambda$-normalized transform}, denotes the image of
+$K_X(\lambda)$ under the homothety of centre~$O$ and ratio~$1/\lambda$. Since
+$X'=O+\lambda(X-O)$, its boundary passes through~$X$, and its centre of symmetry
+$O+(X_0-O)/\lambda$ tends to~$O$. When $K_X(\lambda)/\lambda$ converges in
+Hausdorff distance, as $\lambda\to+\infty$, to a compact convex set~$K_X^\infty$
+with non-empty interior, $K_X^\infty$ is called the \emph{symbolic shape} of the
+construction at the vertex~$X$, and $\operatorname{Area}(K_X^\infty)$ its
+\emph{symbolic area}. The symbolic shape is drawn on a figure of its own, separate
+from that of the construction, whose only origin is denoted~$O_\infty$.
+\end{mfgdef}
+
+In each of the constructions studied here, the symbolic shape keeps the same
+type whatever the triangle (square, ellipse, \dots), and this type depends on a
+single parameter (the size of the square, or the second semi-axis of the ellipse
+when the first one is fixed). The symbolic area then determines the symbolic
+shape, up to rotation: a symbolic area independent of the triangle amounts to a
+symbolic shape independent of the triangle.
+
+The symbolic shape is a definite subset of the plane, not a shape defined up to
+rotation: the homothety of centre~$O$ does not rotate the shapes. Thus
+$K_X^\infty$ has centre~$O_\infty$, its boundary passes through~$X$, and its
+directions are those given by the rule of the construction (for instance, for
+the squares oriented by~$(OA)$, diagonals parallel and perpendicular
+to~$(OA)$). The ``up to rotation'' above refers only to what the area
+determines. The orientation plays no role in Theorem~\ref{thm:limite}, which uses only the
+area.
+\editnote{Direction to study, interest not established: an operator between the
+initial shapes $K_A(1)$, $K_B(1)$, $K_C(1)$ and the symbolic shapes $K_A^\infty$,
+$K_B^\infty$, $K_C^\infty$.}
+
+\end{indraft}
+
+\begin{indraft}
+Constructions by a convex set~$K_0$ oriented by~$(OX)$ are defined in
+Subsection~\ref{sec:famille-K0}.
+
+\begin{lemma}
+Let $K$ be a compact convex set containing a disc $c+rD$, where $D$ is the
+closed unit disc and $r>0$, and let $L$ be a compact convex set with
+$d_H(K,L)\le\varepsilon<r$. Then, with $t=\varepsilon/r$,
+\[
+(1-t)^2\operatorname{Area}(K)\le\operatorname{Area}(L)\le(1+t)^2\operatorname{Area}(K).
+\]
+\end{lemma}
+
+\begin{proof}
+The hypothesis means $L\subset K+\varepsilon D$ and $K\subset L+\varepsilon D$.
+
+Upper bound. Let $k\in K$ and $b\in D$. Since $c+rb\in K$,
+\[
+k+\varepsilon b-c=(1+t)\Bigl(\tfrac{1}{1+t}(k-c)+\tfrac{t}{1+t}\,rb\Bigr),
+\]
+and the bracket is a convex combination of two points of $K-c$. Hence
+$L\subset K+\varepsilon D\subset c+(1+t)(K-c)$.
+
+Lower bound. Let $K_{-\varepsilon}=\{x\mid x+\varepsilon D\subset K\}$. First,
+$c+(1-t)(K-c)\subset K_{-\varepsilon}$: for $k\in K$ and $b\in D$,
+$c+(1-t)(k-c)+\varepsilon b=(1-t)k+t(c+rb)\in K$. Next,
+$K_{-\varepsilon}\subset L$: if $x\in K_{-\varepsilon}\setminus L$, since $L$ is
+compact and convex there is a unit vector~$u$ with $\langle y,u\rangle<\langle
+x,u\rangle$ for every $y\in L$; the point $z=x+\varepsilon u$ lies in~$K$, hence
+$z=y+w$ with $y\in L$ and $\lvert w\rvert\le\varepsilon$, and
+$\langle z,u\rangle\le\langle y,u\rangle+\varepsilon<\langle x,u\rangle+\varepsilon
+=\langle z,u\rangle$, a contradiction. Hence $c+(1-t)(K-c)\subset L$.
+
+A homothety of ratio~$s$ multiplies areas by~$s^2$, which gives both
+inequalities.
+\end{proof}
+
+For a construction and a triangle $T$, we consider the following condition.
+\begin{itemize}
+\item[(H)] For each vertex~$X$, $K_X(\lambda)/\lambda$ converges in Hausdorff
+distance, as $\lambda\to+\infty$, to a compact convex set~$K_X^\infty$ with
+non-empty interior, the symbolic shape at~$X$.
+\end{itemize}
+We write $a(A,B,C)=\operatorname{Area}(K_A^\infty)$. By compatibility with circular permutations, the symbolic area at~$B$ is
+$a(B,C,A)$ and the symbolic area at~$C$ is $a(C,A,B)$; (H) is
+understood for every triangle.
+\end{indraft}
+
+The symbolic shapes of the constructions studied in this document are shown in the appendix.
+%%% FIN 4-prolegomenes
+
+\subsection{Examples and counterexamples of the theorem}\label{sec:exemples}
+
+%%% DEBUT 0-repere (Document 0, commit 36cd8ea)
+Throughout this subsection, $O$ is taken as origin, so that
+$\lvert A\rvert=\lvert B\rvert=\lvert C\rvert=1$. Except for the circular
+construction (Subsection~\ref{sec:circulaire}), $A_0$ is the midpoint of~$[BC]$; we write $u$ a unit vector along $(BC)$ and $v$ the unit vector
+perpendicular to $(BC)$ pointing towards~$A$. In the frame $(A_0;u,v)$:
+\begin{itemize}
+\item the point $O$ lies on the perpendicular bisector of $[BC]$, at signed
+distance $\cos A$ from $(BC)$, so that $O-A_0=(\cos A)\,v$;
+\item the height of the triangle from~$A$ is
+$h=\langle A-A_0,v\rangle=2\sin B\sin C$, hence
+$\langle A-O,v\rangle=2\sin B\sin C-\cos A=\cos(B-C)$, using
+$\cos A=-\cos(B+C)=\sin B\sin C-\cos B\cos C$; since $\lvert A-O\rvert=1$, we
+get $\langle A-O,u\rangle=\pm\sin(B-C)$.
+\end{itemize}
+Since $A'=\lambda A$, the point $A'-A_0=\lambda(A-O)+(O-A_0)$ has coordinates
+\begin{equation}\label{eq:coords}
+x(\lambda)=\pm\lambda\sin(B-C),\qquad y(\lambda)=\cos A+\lambda\cos(B-C).
+\end{equation}
+%%% FIN 0-repere
+
+%%% DEBUT 0-carres-cote (Document 0, commit 36cd8ea)
+\subsubsection{Squares parallel to the opposite side}\label{sec:carres-cote}
+
+\textbf{Construction.} $K_A(\lambda)$ is the square of centre~$A_0$, with sides
+parallel and perpendicular to $(BC)$, whose boundary passes through~$A'$
+(Figure~\ref{fig:squares-side}); $K_B$ and $K_C$ are defined in the same way
+from $[CA]$ and $[AB]$. These squares are defined from $A_0$, $(BC)$ and $A'$
+only, hence compatible with similarities. Their half-side is
+$s(\lambda)=\max\bigl(\lvert x(\lambda)\rvert,\lvert y(\lambda)\rvert\bigr)$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_squares_side.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_squares_side.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_squares\_side.pdf} not yet generated.}}%
+}
+\caption{Squares of centre $A_0$ with sides parallel and perpendicular to $(BC)$, through $A$ ($K_A(1)$) and through $A'$ ($K_A(\lambda)$), for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_squares_side.ipynb}{open in Colab}.}
+\label{fig:squares-side}
+\end{figure}
+
+\textbf{Nestedness.} $\lvert x(\lambda)\rvert$ is non-decreasing. If
+$\cos(B-C)\ge0$, then $y(\lambda)$ is non-decreasing with $y(1)=h>0$, so
+$s$ is non-decreasing. If $\cos(B-C)<0$, set $\delta=\lvert B-C\rvert\in
+\left]\pi/2,\pi\right[$; then
+$\lvert x(1)\rvert-y(1)=\sin\delta-\cos\delta-\cos A
+=\sqrt2\sin(\delta-\pi/4)-\cos A\ge 1-\cos A\ge0$. On the interval where
+$\lvert y\rvert$ decreases, $\lvert x\rvert$ increases from a value at least
+$\lvert y\rvert$, so $s=\lvert x\rvert$ is non-decreasing there; afterwards both
+are non-decreasing. Hence the squares are nested for every triangle.
+%%% FIN 0-carres-cote
+
+%%% DEBUT 0-ellipses-fixes (Document 0, commit 36cd8ea)
+\subsubsection{Ellipses of fixed shape}\label{sec:ellipses-fixes}
+
+\textbf{Construction.} $K_A(\lambda)$ is the ellipse of centre~$A_0$, with
+axes in ratio~$2$, major axis perpendicular to $(BC)$, whose boundary passes
+through~$A'$ (Figure~\ref{fig:ellipses-fixed}). Its half minor axis~$b(\lambda)$
+satisfies $b(\lambda)^2=x(\lambda)^2+\tfrac14y(\lambda)^2$. Its boundary is
+smooth.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_ellipses_fixed.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_ellipses_fixed.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_ellipses\_fixed.pdf} not yet generated.}}%
+}
+\caption{Ellipses of centre $A_0$, axes in ratio~$2$, major axis perpendicular to $(BC)$, through $A$ and through $A'$, for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_ellipses_fixed.ipynb}{open in Colab}.}
+\label{fig:ellipses-fixed}
+\end{figure}
+
+\textbf{Nestedness.} With $\delta=B-C$,
+\[
+\frac{\mathrm{d}}{\mathrm{d}\lambda}\,b(\lambda)^2
+=\tfrac12\bigl(\lambda(1+3\sin^2\delta)+\cos A\cos\delta\bigr)
+\ge\tfrac12\bigl(1-\lvert\cos A\cos\delta\rvert\bigr)\ge0
+\qquad(\lambda\ge1),
+\]
+so the ellipses are nested for every triangle. (With the major axis parallel
+to $(BC)$ instead, nestedness fails for some obtuse triangles.)
+%%% FIN 0-ellipses-fixes
+
+%%% DEBUT 0-carres-oa (Document 0, commit 36cd8ea)
+\subsubsection{Squares oriented by \texorpdfstring{$(OA)$}{(OA)}}\label{sec:carres-oa}
+
+\textbf{Construction.} $K_A(\lambda)$ is the square of centre~$A_0$, with
+diagonals parallel and perpendicular to $(OA)$, whose boundary passes
+through~$A'$ (Figure~\ref{fig:squares-oa}). With $e_1=A-O$ and $e_2$ the
+perpendicular unit vector, its half-diagonal is
+\[
+s(\lambda)=\lvert\langle A'-A_0,e_1\rangle\rvert+\lvert\langle A'-A_0,e_2\rangle\rvert
+=\lvert c_1+\lambda\rvert+\lvert c_2\rvert,
+\qquad c_i=\langle O-A_0,e_i\rangle .
+\]
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_squares_oa.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_squares_oa.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_squares\_oa.pdf} not yet generated.}}%
+}
+\caption{Squares of centre $A_0$ with diagonals parallel and perpendicular to $(OA)$, through $A$ and through $A'$, for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_squares_oa.ipynb}{open in Colab}.}
+\label{fig:squares-oa}
+\end{figure}
+
+\textbf{Nestedness.} Since $\langle A,B\rangle=\cos 2C$ and
+$\langle A,C\rangle=\cos 2B$,
+$c_1+1=\langle A-A_0,A\rangle=1-\tfrac12(\cos 2B+\cos 2C)>0$; hence
+$s(\lambda)=c_1+\lambda+\lvert c_2\rvert$ is increasing, and the squares are
+nested for every triangle.
+%%% FIN 0-carres-oa
+
+%%% DEBUT 0-famille-K0 (Document 0, commit 36cd8ea)
+\subsubsection{Constructions by a convex set \texorpdfstring{$K_0$}{K0} oriented by \texorpdfstring{$(OX)$}{(OX)}}\label{sec:famille-K0}
+
+\begin{mfgdef}
+Let $K_0$ be a compact convex set with non-empty interior, symmetric with
+respect to the origin and to a line $\mathbb{R}e$, where $e$ is a unit vector
+on the boundary of~$K_0$; let $g$ be its Minkowski functional,
+$g(z)=\inf\{t>0\mid z\in tK_0\}$, that is, the factor by which $K_0$ must be
+dilated for its boundary to pass through~$z$. Given a rule~$f$, the \emph{construction by
+$K_0$ oriented by $(OX)$} is defined, for a vertex~$X$ followed by $Y$ and~$Z$,
+by
+\[
+K_X(\lambda)=X_0+r_X(\lambda)\,\rho_X(K_0),\qquad
+X_0=f(Y,Z,O),\qquad r_X(\lambda)=g\bigl(\rho_X^{-1}(X'-X_0)\bigr),
+\]
+where $\rho_X$ is the rotation that maps $e$ to $X-O$; we assume these shapes
+nested in~$\lambda$.
+The convex set~$K_0$ may depend on the angles of the triangle, taken from the
+vertex under consideration: we write $K_0(A,B,C)$ for that of vertex~$A$, and
+use $K_0(B,C,A)$ at~$B$ and $K_0(C,A,B)$ at~$C$; $e$ and $g$ then depend on them
+in the same way. The case of a fixed convex set~$K_0$ is the one where
+$K_0(A,B,C)$ does not depend on the angles.
+\end{mfgdef}
+
+The squares oriented by~$(OA)$ of Subsection~\ref{sec:carres-oa} are the case where $K_0$
+is a square and $f$ is the midpoint rule.
+%%% FIN 0-famille-K0
+
+%%% DEBUT 0-ellipses-oa (Document 0, commit 36cd8ea)
+\subsubsection{Ellipses oriented by \texorpdfstring{$(OA)$}{(OA)} of fixed shape}\label{sec:ellipses-oa}
+
+\textbf{Construction.} Let $b>0$ be a fixed real number. $K_A(\lambda)$ is the
+ellipse of centre~$A_0$, with axes parallel and perpendicular to $(OA)$, with
+semi-axes in the ratio~$b$ (the second perpendicular to $(OA)$), whose boundary
+passes through~$A'$ (Figure~\ref{fig:ellipses-oa}). With $e_1=A-O$, $e_2$ the
+perpendicular unit vector and $c_i=\langle O-A_0,e_i\rangle$, the semi-axis
+along $(OA)$ is $r(\lambda)$, with
+\[
+r(\lambda)^2=(\lambda+c_1)^2+\frac{c_2^2}{b^2}.
+\]
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_ellipses_oa.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_ellipses_oa.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_ellipses\_oa.pdf} not yet generated.}}%
+}
+\caption{Ellipses of centre $A_0$, with axis along $(OA)$, semi-axes in the ratio $b=0.5$, passing through $A$ and through $A'$, for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_ellipses_oa.ipynb}{open in Colab}.}
+\label{fig:ellipses-oa}
+\end{figure}
+
+\textbf{Nestedness.} As for the squares oriented by $(OA)$ (Subsection~\ref{sec:carres-oa}),
+$c_1+1>0$, so $\lambda+c_1>0$ for $\lambda\ge1$ and $r$ is increasing. Two
+ellipses with the same centre, the same axes and the same ratio~$b$, with
+different semi-axes, are nested: the ellipses are nested for every triangle.
+
+This is the construction of Subsection~\ref{sec:famille-K0} in which $K_0$ is the ellipse with
+semi-axes $1$ along~$e$ and $b$ in the perpendicular direction, and $f$ is the
+midpoint rule.
+%%% FIN 0-ellipses-oa
+
+%%% DEBUT 4-variante (Document 4, commit 25bbdf9)
+\subsection{Variant with a single denominator}\label{sec:variante}
+
+\subsubsection{Symmetry and common disc}\label{sec:disque-commun}
+
+\begin{indraft}
+\begin{proposition}
+For every construction satisfying~(H), each symbolic shape $K_X^\infty$ is
+symmetric with respect to~$O$, and there exists $r>0$ such that
+$O+rD\subset K_A^\infty\cap K_B^\infty\cap K_C^\infty$, where $D$ is the closed
+unit disc.
+\end{proposition}
+
+\begin{proof}
+Take $O$ as origin. The centre of symmetry $X_0$ of $K_X(\lambda)$ does not
+depend on~$\lambda$ (Subsection~\ref{sec:socle}), so $K_X(\lambda)/\lambda$ is
+symmetric with respect to~$X_0/\lambda$. Let $x\in K_X^\infty$. Since the
+distance from~$x$ to $K_X(\lambda)/\lambda$ is at most
+$d_H\bigl(K_X(\lambda)/\lambda,K_X^\infty\bigr)$, which tends to~$0$ by~(H),
+there are points $x_\lambda\in K_X(\lambda)/\lambda$ tending to~$x$. Their
+symmetric points $2X_0/\lambda-x_\lambda$ belong to $K_X(\lambda)/\lambda$ and
+tend to~$-x$, so $-x\in K_X^\infty$, which is closed. Hence $K_X^\infty$ is
+symmetric with respect to~$O$.
+
+By~(H), $K_X^\infty$ has an interior point~$p$: there exists $r_X>0$ such that
+$p+r_XD\subset K_X^\infty$, hence, by symmetry, $-p+r_XD\subset K_X^\infty$.
+For $b\in D$, the point $r_Xb=\tfrac12(p+r_Xb)+\tfrac12(-p+r_Xb)$ belongs to
+$K_X^\infty$ by convexity; so $r_XD\subset K_X^\infty$. We conclude with
+$r=\min(r_A,r_B,r_C)$.
+\end{proof}
+\end{indraft}
+
+\subsubsection{Area of the union of the annuli}\label{sec:reunion}
+
+\begin{indraft}
+\begin{proposition}
+For every construction satisfying~(H), as $\lambda\to+\infty$,
+\[
+\operatorname{Area}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)
+=\lambda^2\Bigl(\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)+o(1)\Bigr),
+\]
+the union being taken over the three vertices, and
+$\operatorname{Area}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)\ge\pi r^2>0$, with the $r$ of
+Subsection~\ref{sec:disque-commun}.
+\end{proposition}
+
+\begin{proof}
+Take $O$ as origin and write $L_X=K_X(\lambda)/\lambda$ and
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. The proof of the lemma of Subsection~\ref{sec:prolegomenes} establishes
+the following: if a compact convex set~$K$ contains $c+rD$ and $L$ is a compact
+convex set with $d_H(K,L)\le\varepsilon<r$, then, with $t=\varepsilon/r$,
+\[
+c+(1-t)(K-c)\subset L\subset c+(1+t)(K-c).
+\]
+We apply it with $c=O$ and $K=K_X^\infty$, which contains~$rD$
+(Subsection~\ref{sec:disque-commun}), for the three vertices at once. Let
+$\varepsilon_\lambda=\max_X d_H(L_X,K_X^\infty)$, which tends to~$0$ by~(H),
+and $t_\lambda=\varepsilon_\lambda/r$. For $\lambda$ large enough,
+$(1-t_\lambda)K_X^\infty\subset L_X\subset(1+t_\lambda)K_X^\infty$ for each
+vertex~$X$; since the ratio is the same for the three vertices,
+$(1-t_\lambda)U^\infty\subset\bigcup_X L_X\subset(1+t_\lambda)U^\infty$. Since a
+homothety of ratio~$s$ multiplies areas by~$s^2$,
+\[
+(1-t_\lambda)^2\operatorname{Area}(U^\infty)\le\operatorname{Area}\Bigl(\bigcup_X L_X\Bigr)
+\le(1+t_\lambda)^2\operatorname{Area}(U^\infty),
+\]
+so $\operatorname{Area}\bigl(\bigcup_X L_X\bigr)\to\operatorname{Area}(U^\infty)$.
+Since $\bigcup_X K_X(\lambda)$ is the image of $\bigcup_X L_X$ under the
+homothety of centre~$O$ and ratio~$\lambda$,
+$\operatorname{Area}\bigl(\bigcup_X K_X(\lambda)\bigr)=\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)$.
+Finally
+\[
+\bigcup_X K_X(\lambda)\setminus\bigcup_X K_X(1)\subset\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\subset\bigcup_X K_X(\lambda),
+\]
+and $\bigcup_X K_X(1)$ does not depend on~$\lambda$: the areas of the three
+sets differ by at most $\operatorname{Area}\bigl(\bigcup_X K_X(1)\bigr)$, which
+gives the result. The lower bound comes from $rD\subset U^\infty$.
+\end{proof}
+\end{indraft}
+
+\subsubsection{The functional $\mathcal{F}'$}\label{sec:fprime}
+
+\begin{indraft}
+We consider the functional with a single denominator
+\[
+\mathcal{F}'(T,\lambda)=\frac{\mathcal{A}_A(\lambda)+\mathcal{A}_B(\lambda)+\mathcal{A}_C(\lambda)}
+{\operatorname{Area}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)},
+\]
+where the radial areas are those of~$\mathcal{F}$, with
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$. In the
+denominator, a part of the plane common to several annuli is counted only once.
+For the circular construction, the three annuli coincide and have area
+$\pi(\lambda^2-1)$, so $\mathcal{F}'=\mathcal{S}$.
+
+\begin{proposition}
+For every construction satisfying~(H) and every triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}'(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)},
+\qquad
+\frac{\mathcal{F}'}{\mathcal{S}}\longrightarrow
+\frac{\pi}{\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)} .
+\]
+In particular, property~(P), with $\mathcal{F}'$ in place of~$\mathcal{F}$,
+holds with the constant~$\rho$ if and only if
+$\operatorname{Area}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ for every triangle.
+\end{proposition}
+
+\begin{proof}
+The numerator equals $\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$. By
+Subsection~\ref{sec:reunion}, the denominator equals
+$\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)$, with
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ and $\operatorname{Area}(U^\infty)>0$. Hence
+\[
+\lambda\,\mathcal{F}'=\frac{\lambda(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)}
+{2\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)}
+\longrightarrow\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Area}(U^\infty)} .
+\]
+By Subsection~\ref{sec:limite-commune},
+$\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, which is
+positive, since the three sines cannot vanish together for a triangle. Hence
+$\mathcal{F}'/\mathcal{S}=\lambda\mathcal{F}'/\lambda\mathcal{S}$ tends to
+$\pi/\operatorname{Area}(U^\infty)$, and (P) for~$\mathcal{F}'$ means that this
+limit equals~$\rho$ for every triangle.
+\end{proof}
+\end{indraft}
+%%% FIN 4-variante
+
+%%% DEBUT 4-theoremes (Document 4, commit 25bbdf9)
+\begin{indraft}
+Squares parallel to the opposite side and ellipses of fixed shape are defined in
+Subsection~\ref{sec:exemples}, with the frame $(A_0;u,v)$ and the
+coordinates $x(\lambda)$, $y(\lambda)$ of $A'-A_0$ introduced there; $O$ is
+taken as origin. For every construction, the radial area is
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$: its
+computation in Section~\ref{sec:reference} involves only $O$, $A$, $A'$ and~$C$, not the
+shapes~$K$. The same holds at $B$ and $C$ by circular permutation.
+\end{indraft}
+
+\subsection{Limit}\label{sec:th-limite}
+
+\begin{indraft}
+\begin{theorem}[Limit]\label{thm:limite}
+For every construction satisfying~(H) and every
+triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}(T,\lambda)
+=\frac{\lvert\sin 2B\rvert}{2a(A,B,C)}+\frac{\lvert\sin 2C\rvert}{2a(B,C,A)}
++\frac{\lvert\sin 2A\rvert}{2a(C,A,B)} .
+\]
+\end{theorem}
+
+\begin{proof}
+We treat the vertex~$A$; $B$ and $C$ follow by circular permutation. The
+radial area is $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$.
+Since $K_A(\lambda)/\lambda$ is the image of $K_A(\lambda)$ by the homothety of
+centre~$O$ and ratio $1/\lambda$,
+$\operatorname{Area}(K_A(\lambda))=\lambda^2\operatorname{Area}(K_A(\lambda)/\lambda)$,
+and by the lemma, applied to $K=K_A^\infty$ and $L=K_A(\lambda)/\lambda$,
+$\operatorname{Area}(K_A(\lambda)/\lambda)\to a(A,B,C)>0$;
+this limit also follows from the continuity of area with respect to the
+Hausdorff distance on compact convex sets (see~\cite{schneider}).
+Since $K_A(1)$ does not depend on~$\lambda$, the crown satisfies
+$\mathcal{C}_A(\lambda)=\lambda^2\bigl(a(A,B,C)+o(1)\bigr)$, hence
+\[
+\lambda\,\frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+=\frac{\lambda(\lambda-1)\lvert\sin 2B\rvert}{2\lambda^2\bigl(a(A,B,C)+o(1)\bigr)}
+\longrightarrow\frac{\lvert\sin 2B\rvert}{2a(A,B,C)} .
+\]
+\end{proof}
+
+\begin{qabox}{What is the limit for squares parallel to the opposite side?}
+The construction is defined in Subsection~\ref{sec:carres-cote} (definition, figure and nestedness).
+
+\textbf{Limit.} $s(\lambda)=\lambda\,s_A+O(1)$ with
+$s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)\ge1/\sqrt2$,
+so the crown equals $4\bigl(s(\lambda)^2-s(1)^2\bigr)=4\lambda^2s_A^2+O(\lambda)$
+and
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}
+=\frac18\left(\frac{\lvert\sin 2B\rvert}{s_A^2}+\frac{\lvert\sin 2C\rvert}{s_B^2}
++\frac{\lvert\sin 2A\rvert}{s_C^2}\right),
+\]
+where $s_B$, $s_C$ are defined from $C-A$ and $A-B$. The limit ratio to the
+circular construction equals $\pi/4$ for the equilateral triangle and
+$\frac{\pi(3\sqrt3-1)}{3(3+\sqrt3)}$ for the triangle
+$(5\pi/12,\pi/3,\pi/4)$; these two numbers are equal if and only if
+$9\sqrt3=13$, which is false. The limit is therefore not proportional to that
+of the circular construction.
+\end{qabox}
+\end{indraft}
+
+\begin{qabox}{Does this limit distinguish an acute triangle from its obtuse counterpart?}
+Let $ABC$ be a triangle whose angles $B$ and~$C$ are acute, and $H$ its
+orthocentre. The triangle $HBC$ has angles $(\pi-A,\ \pi/2-C,\ \pi/2-B)$, and
+it is obtuse if and only if $ABC$ is acute. Its image under a reflection has
+angles, in the order of the vertices,
+\[
+(A',B',C')=(\pi-A,\ \pi/2-B,\ \pi/2-C).
+\]
+We have $s_A=s(B-C)$, $s_B=s(C-A)$, $s_C=s(A-B)$, where the function
+$s(x)=\max\bigl(\lvert\sin x\rvert,\lvert\cos x\rvert\bigr)$ is even and has
+period~$\pi/2$; moreover, $\lvert\sin 2x\rvert$ does not change when $x$ is
+replaced by $\pi-x$ or by $\pi/2-x$. Since
+\[
+B'-C'=C-B,\qquad C'-A'=(A-C)-\pi/2,\qquad A'-B'=\pi/2-(A-B),
+\]
+the three terms of the limit are equal one by one, and
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}(A',B',C')
+=\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}(A,B,C).
+\]
+The limit therefore does not distinguish $ABC$ from the image of its obtuse
+counterpart under a reflection, although it is not proportional to that of the
+circular construction. The same computation holds for every limit of the form
+$\sum\lvert\sin 2B\rvert\,g(B-C)$, where $g$ is even and has period~$\pi/2$.
+For ellipses of fixed shape (Subsection~\ref{sec:th-caract}), $g$ has period~$\pi$ but
+not~$\pi/2$, and the property fails: for $ABC=(70^\circ,60^\circ,50^\circ)$,
+the limit is approximately $0.672$, whereas for
+$HBC=(110^\circ,40^\circ,30^\circ)$ it is approximately $0.391$ or $0.414$,
+depending on how the vertices are named.
+\end{qabox}
+
+\subsection{Characterization}\label{sec:th-caract}
+
+\begin{indraft}
+For a construction satisfying~(H) and a triangle $T$, we consider the
+following conditions.
+\begin{itemize}
+\item[(P)] There exists a constant $\rho>0$, the same for all triangles, such
+that $\mathcal{F}(T,\lambda)/\mathcal{S}(T,\lambda)\to\rho$ as
+$\lambda\to+\infty$.
+\item[(E)] With $u=\pi/a-\rho$,
+for every triangle,
+\[
+\lvert\sin 2B\rvert\,u(A,B,C)+\lvert\sin 2C\rvert\,u(B,C,A)
++\lvert\sin 2A\rvert\,u(C,A,B)=0 .
+\]
+\end{itemize}
+
+\begin{theorem}[Characterization]\label{thm:caracterisation}
+For a construction satisfying~(H):
+\begin{enumerate}
+\item For a construction satisfying~(H), condition~(P)
+holds with the constant~$\rho$ if and only if~(E) holds with this constant.
+\item The functions $a>0$ satisfying~(E) are exactly
+the functions $a=\pi/(\rho+u)$ with $\rho+u>0$, where
+\[
+u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
+\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
++\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
+\]
+and $v$ is an arbitrary function of the angles. Each of these functions~$a$ is
+the symbolic area of at least one construction.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Subsection~\ref{sec:limite-commune}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
+\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$; this
+limit is positive, since the three sines cannot vanish together for a
+triangle. Hence $\mathcal{F}/\mathcal{S}=\lambda\mathcal{F}/\lambda\mathcal{S}$
+tends to $\lim\lambda\mathcal{F}/\lim\lambda\mathcal{S}$, and (P) holds with
+the constant~$\rho$ if and only if, for every triangle,
+$\lim\lambda\mathcal{F}=\rho\lim\lambda\mathcal{S}$. By Theorem~\ref{thm:limite}, this reads
+\[
+\frac{\lvert\sin 2B\rvert}{a(A,B,C)}+\frac{\lvert\sin 2C\rvert}{a(B,C,A)}
++\frac{\lvert\sin 2A\rvert}{a(C,A,B)}
+=\frac{\rho}{\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr),
+\]
+which is~(E) after substituting $1/a=(\rho+u)/\pi$.
+
+(2) Let $N$ be the numerator and $\Sigma=\sin^2 2A+\sin^2 2B+\sin^2 2C$ the
+denominator of the fraction, and $Q=N/\Sigma$; $\Sigma$ does not vanish for a
+triangle. $N$ and $\Sigma$ are invariant under circular permutation, hence so
+is~$Q$, and $u(B,C,A)=v(B,C,A)-\lvert\sin 2C\rvert\,Q$,
+$u(C,A,B)=v(C,A,B)-\lvert\sin 2A\rvert\,Q$. The left-hand side of~(E) is then
+$N-\Sigma Q=0$: every such~$u$ is a solution. Conversely, if $u$
+satisfies~(E), taking $v=u$ gives $N=0$, hence $Q=0$, and the formula returns
+$u$: every solution is obtained. Finally, $u=\pi/a-\rho$ is equivalent to
+$a=\pi/(\rho+u)$, and $a>0$ to $\rho+u>0$.
+
+Realization. Let $a>0$ be a solution and $b=a/\pi$. Let $K_A(\lambda)$ be the
+ellipse of centre~$A_0$, the midpoint of $[BC]$, with an axis along $(OA)$,
+semi-axes in ratio $b(A,B,C)$ (the second one perpendicular to $(OA)$), whose
+boundary passes through~$A'$; $K_B$ and $K_C$ are defined in the same way with
+$b(B,C,A)$ and $b(C,A,B)$. These ellipses are symmetric with respect to
+$(OA)$ and $b$ depends only on the angles, so the construction is compatible
+with similarities, reflections included. With $e_1=A-O$, $e_2$ the
+perpendicular unit vector and $c_i=\langle O-A_0,e_i\rangle$, the semi-axis
+along $(OA)$ is $r(\lambda)$ with
+$r(\lambda)^2=(\lambda+c_1)^2+c_2^2/b^2$. Since $\langle A,B\rangle=\cos 2C$ and
+$\langle A,C\rangle=\cos 2B$,
+$c_1+1=\langle A-A_0,A\rangle=1-\tfrac12(\cos 2B+\cos 2C)>0$, so $r$ is
+increasing and the ellipses are nested. Finally $r(\lambda)/\lambda\to1$ and,
+as in the proof of the corollary below, $K_A(\lambda)/\lambda$ converges to the ellipse of centre~$O$
+with semi-axes $1$ along $(OA)$ and $b$, whose area is $\pi b=a$.
+\end{proof}
+
+\begin{qabox}{Can (P) hold with symbolic areas that are not constant?}
+Yes. The following construction realizes Theorem~\ref{thm:caracterisation} with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of Subsection~\ref{sec:exemples}.
+
+\textbf{Construction.} Let $\varepsilon=0.2$ and
+\[
+b(A,B,C)=\frac{1}{1+h(A,B,C)},\qquad
+h(A,B,C)=\varepsilon\,\lvert\sin 2A\,\sin 2C\rvert\,(A-B).
+\]
+$K_A(\lambda)$ is the ellipse of centre~$A_0$, with an axis along $(OA)$, whose
+semi-axes are in ratio $b(A,B,C)$ (the second one perpendicular to $(OA)$),
+and whose boundary passes through~$A'$ (Figure~\ref{fig:ellipses-compensation});
+$K_B$ and $K_C$ are defined in the same way with $b(B,C,A)$ and $b(C,A,B)$.
+Since $\lvert h\rvert\le\varepsilon\pi<1$, the ratio $b$ lies between
+$1/(1+\varepsilon\pi)\approx0.61$ and $1/(1-\varepsilon\pi)\approx2.69$. The
+ellipses are symmetric with respect to $(OA)$ and $b$ depends only on the
+angles, so the construction is compatible with similarities.
+This is a construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$
+(Subsection~\ref{sec:famille-K0}), with $K_0(A,B,C)$ the ellipse with semi-axes $1$
+and $b(A,B,C)$, and $f$ the midpoint rule; since $b$ changes from one vertex to
+another, $K_0$ depends on the vertex, and the proposition \emph{Symbolic shape}
+(Subsection~\ref{sec:aire-constante}) directly gives the limit obtained below.
+
+\begin{center}
+\IfFileExists{figures/fig_ellipses_compensation.pdf}{%
+  \includegraphics[width=0.55\linewidth]{fig_ellipses_compensation.pdf}%
+}{%
+  \fbox{\parbox{0.55\linewidth}{\centering\small
+    Figure \texttt{fig\_ellipses\_compensation.pdf} not yet generated.}}%
+}
+\captionof{figure}{Ellipses of centre $A_0$ with an axis along $(OA)$, axes in ratio $b(A,B,C)\approx1.318$, through $A$ and through $A'$, for the triangle $(\pi/6,23\pi/36,7\pi/36)$ and $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/fig_ellipses_compensation.ipynb}{open in Colab}.}
+\label{fig:ellipses-compensation}
+\end{center}
+
+\textbf{Nestedness.} With $e_1=A-O$, $e_2$ the perpendicular unit vector and
+$c_i=\langle O-A_0,e_i\rangle$, the semi-axis along
+$(OA)$ is $r(\lambda)$ with $r(\lambda)^2=(\lambda+c_1)^2+c_2^2/b^2$; since
+$c_1+1>0$, $r$ is increasing, and the ellipses are nested for every triangle.
+
+\textbf{Limit.} $r(\lambda)/\lambda\to1$, so $K_A(\lambda)/\lambda$ converges to
+the ellipse of centre~$O$ with semi-axes $1$ along $(OA)$ and~$b$, of area
+$\pi b(A,B,C)=\pi/(1+h(A,B,C))$. The symbolic areas depend on the triangle and on
+the vertex: for the triangle $(\pi/6,23\pi/36,7\pi/36)$, the ratios at $A$,
+$B$, $C$ are approximately $1.318$, $0.844$ and $0.988$. Nevertheless,
+\[
+\lvert\sin 2B\rvert\,h(A,B,C)+\lvert\sin 2C\rvert\,h(B,C,A)+\lvert\sin 2A\rvert\,h(C,A,B)
+=\varepsilon P\bigl[(A-B)+(B-C)+(C-A)\bigr]=0,
+\]
+with $P=\lvert\sin 2A\sin 2B\sin 2C\rvert$, so that
+\[
+\lim_{\lambda\to+\infty}\lambda\,\mathcal{F}
+=\frac{1}{2\pi}\bigl(\lvert\sin 2B\rvert(1+h(A,B,C))+\lvert\sin 2C\rvert(1+h(B,C,A))
++\lvert\sin 2A\rvert(1+h(C,A,B))\bigr)
+=\lim_{\lambda\to+\infty}\lambda\,\mathcal{S}.
+\]
+The limit is exactly that of the circular construction, although the symbolic
+areas are not constant: the deviations at the three vertices compensate.
+\end{qabox}
+
+\begin{qabox}{How is $b$ related to the elongation of the ellipses?}
+The ratio of the semi-axis perpendicular to $(OA)$ to the semi-axis along
+$(OA)$ is~$b$: the ellipse is elongated perpendicularly to $(OA)$ if $b>1$,
+along $(OA)$ if $b<1$, and is a disc if $b=1$. Since $1/b=1+h$, $b=1$ if and
+only if $h=0$, that is $A=B$ or a right angle at $A$ or at~$C$; otherwise
+$b>1$ if and only if $A<B$. The elongation $\max(b,1/b)$ is controlled
+by~$\lvert h\rvert$: in an acute triangle, $\lvert A-B\rvert<\pi/2$, hence
+$\lvert h\rvert<\varepsilon\pi/2$ and the elongation is less than
+$1/(1-\varepsilon\pi/2)\approx1.46$; in an obtuse triangle, only
+$\lvert h\rvert<\varepsilon\pi$ remains, which gives
+$1/(1-\varepsilon\pi)\approx2.69$. Numerically, on a grid of step $1^\circ$, the
+largest elongation is about $1.20$ for acute triangles ($B$ close to a right
+angle) and about $1.47$ for obtuse triangles (nearly flat triangles); this is
+why Figure~\ref{fig:ellipses-compensation} uses an obtuse triangle. For the
+acute scalene triangle $(2\pi/9,4\pi/9,\pi/3)$, $b\approx1.135$
+(Figure~\ref{fig:ellipses-compensation-acute}).
+
+\begin{center}
+\IfFileExists{figures/questions/fig_ellipses_compensation_acute.pdf}{%
+  \includegraphics[width=0.55\linewidth]{questions/fig_ellipses_compensation_acute.pdf}%
+}{%
+  \fbox{\parbox{0.55\linewidth}{\centering\small
+    Figure \texttt{fig\_ellipses\_compensation\_acute.pdf} not yet generated.}}%
+}
+\captionof{figure}{Same construction for the acute scalene triangle $(2\pi/9,4\pi/9,\pi/3)$, with $b(A,B,C)\approx1.135$ and $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/questions/fig_ellipses_compensation_acute.ipynb}{open in Colab}.}
+\label{fig:ellipses-compensation-acute}
+\end{center}
+\end{qabox}
+
+\begin{qabox}{How can the symbolic shapes be made more distinct at the three vertices?}
+For the triangle $(2\pi/9,4\pi/9,\pi/3)$, the ratios $b(B,C,A)$ and $b(C,A,B)$
+are close to~$1$: at~$B$ and at~$C$, the symbolic shapes can hardly be told
+apart from the unit disc (appendix). The compensation only uses the fact
+that the three differences $A-B$, $B-C$, $C-A$ add up to zero. It is therefore
+kept if $A-B$ is replaced by $g(A)-g(B)$, for any function~$g$ on $[0,\pi]$:
+\[
+h_g(A,B,C)=\varepsilon\,\lvert\sin 2A\,\sin 2C\rvert\,\bigl(g(A)-g(B)\bigr),\qquad
+b_g(A,B,C)=\frac{1}{1+h_g(A,B,C)},
+\]
+since
+$\lvert\sin 2B\rvert\,h_g(A,B,C)+\lvert\sin 2C\rvert\,h_g(B,C,A)+\lvert\sin 2A\rvert\,h_g(C,A,B)
+=\varepsilon P\bigl[(g(A)-g(B))+(g(B)-g(C))+(g(C)-g(A))\bigr]=0$.
+With $g(x)=x$, this is the ratio~$b$ above. A function that varies fast
+around~$\pi/3$, together with a larger~$\varepsilon$, moves the ratios further
+from~$1$; we take
+\[
+g(x)=\sin\Bigl(\tfrac32\bigl(x-\tfrac\pi3\bigr)\Bigr)=-\cos\tfrac{3x}{2},\qquad
+\varepsilon=0.6 .
+\]
+For the triangle $(2\pi/9,4\pi/9,\pi/3)$, $g(2\pi/9)=-\tfrac12$, $g(\pi/3)=0$,
+$g(4\pi/9)=\tfrac12$, hence
+\[
+b_g(A,B,C)=\frac{1}{1-\varepsilon\frac{\sqrt3}{2}\sin\frac{4\pi}{9}},\qquad
+b_g(B,C,A)=\frac{1}{1+\frac{\varepsilon}{2}\sin\frac{\pi}{9}\sin\frac{4\pi}{9}},\qquad
+b_g(C,A,B)=\frac{1}{1+\varepsilon\frac{\sqrt3}{4}\sin\frac{\pi}{9}}.
+\]
+
+\textbf{The ratio $b_g$ is defined.} We show $1+h_g(A,B,C)>0$; the other
+vertices follow by circular permutation. If $g(A)\ge g(B)$, then $h_g\ge0$.
+Otherwise, since $\lvert\sin 2C\rvert\le1$ and $g(B)\le1$,
+$g(B)-g(A)\le1+\cos\tfrac{3A}{2}=2\cos^2\tfrac{3A}{4}$, hence
+$h_g(A,B,C)\ge-\varepsilon f(A)$ with $f(A)=2\lvert\sin 2A\rvert\cos^2\tfrac{3A}{4}$.
+On $[0,\pi/4]$, $\sin 2A$ increases and $\cos^2\tfrac{3A}{4}$ decreases, so on an
+interval $[a,b]\subset[0,\pi/4]$, $f\le2\sin 2b\,\cos^2\tfrac{3a}{4}$; on
+$[\pi/4,\pi/2]$, $f\le2\cos^2\tfrac{3\pi}{16}$; on $[\pi/2,\pi]$,
+$\cos^2\tfrac{3A}{4}\le\tfrac12$, so $f\le1$:
+\begin{center}
+\begin{tabular}{lll}
+interval & bound & value\\\hline
+$[0,\,0.4]$ & $2\sin 0.8$ & $1.435$\\
+$[0.4,\,0.5]$ & $2\sin 1\,\cos^2 0.3$ & $1.536$\\
+$[0.5,\,0.6]$ & $2\sin 1.2\,\cos^2 0.375$ & $1.614$\\
+$[0.6,\,\pi/4]$ & $2\cos^2 0.45$ & $1.622$\\
+$[\pi/4,\,\pi/2]$ & $2\cos^2\frac{3\pi}{16}$ & $1.383$\\
+$[\pi/2,\,\pi]$ & $1$ & $1$
+\end{tabular}
+\end{center}
+Hence $f\le1.622$ and $h_g\ge-0.6\times1.622=-0.973>-1$. Numerically, the
+condition $1+h_g>0$ holds up to $\varepsilon\approx0.697$.
+
+This ratio $b_g$ is used for the figure and the animation of these ellipses in
+the appendix.
+\end{qabox}
+
+\begin{qabox}{How to solve (E)?~\cite{bibmath-eq3}}
+Write $t=(x,y,z)$ for $(A,B,C)$, $\sigma(x,y,z)=(y,z,x)$, $p(x,y,z)=\lvert\sin 2y\rvert$
+and $f=u$; equation~(E) reads
+\[
+p(t)\,f(t)+p(\sigma t)\,f(\sigma t)+p(\sigma^2 t)\,f(\sigma^2 t)=0 .
+\]
+For a fixed triangle~$t$, it only involves the triplet
+$\bigl(f(t),f(\sigma t),f(\sigma^2 t)\bigr)$, which must lie in the plane of
+$\mathbb{R}^3$ orthogonal to $\bigl(p(t),p(\sigma t),p(\sigma^2 t)\bigr)$; the formula
+of point~(2) of Theorem~\ref{thm:caracterisation} is the orthogonal projection of $\bigl(v(t),v(\sigma t),v(\sigma^2 t)\bigr)$
+onto this plane (Figure~\ref{fig:E-orbit}).
+
+\begin{center}
+\IfFileExists{figures/questions/fig_E_orbit.pdf}{%
+  \includegraphics[width=0.55\linewidth]{questions/fig_E_orbit.pdf}%
+}{%
+  \fbox{\parbox{0.55\linewidth}{\centering\small
+    Figure \texttt{fig\_E\_orbit.pdf} not yet generated.}}%
+}
+\captionof{figure}{For the triangle $t=(2\pi/9,4\pi/9,\pi/3)$: the plane of the triplets $(f(t),f(\sigma t),f(\sigma^2 t))$ satisfying (E), orthogonal to $(p(t),p(\sigma t),p(\sigma^2 t))$, and the projection $f$ of a triplet $v$ onto it. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/questions/fig_E_orbit.ipynb}{open in Colab}.}
+\label{fig:E-orbit}
+\end{center}
+\end{qabox}
+
+\begin{qabox}{How does the compensation phenomenon translate geometrically?}
+Since the area of the triangle $OCA$ is $\tfrac12\lvert\sin 2B\rvert$, (E) reads
+$\sum\operatorname{Area}(OCA)\,u(A,B,C)=0$, the sum being taken over the three
+circular permutations: at each vertex, the deviation $u=\pi/a-\rho$ of the symbolic
+area from the constant case is weighted by the area of the triangle formed
+by~$O$ and the side on which the radial area of that vertex is built. A
+compensation means that a symbolic shape smaller than $\pi/\rho$ at one vertex
+($u>0$) is balanced by larger ones at the others ($u<0$), in proportion to these
+areas. Two choices of~$v$ illustrate the formula. With
+$v=\varepsilon\,\lvert\sin 2x\,\sin 2z\rvert\,(x-y)$, $v$ already satisfies~(E), the
+fraction vanishes and $f=v$: this is the solution of the box following Theorem~\ref{thm:caracterisation}
+(Figure~\ref{fig:E-compensation}). It vanishes on the lines $x=y$, $x=\pi/2$ and
+$z=\pi/2$, but not on the line $y=\pi/2$, and takes its largest values near very
+obtuse triangles.
+
+\begin{center}
+\IfFileExists{figures/questions/fig_E_compensation.pdf}{%
+  \includegraphics[width=0.55\linewidth]{questions/fig_E_compensation.pdf}%
+}{%
+  \fbox{\parbox{0.55\linewidth}{\centering\small
+    Figure \texttt{fig\_E\_compensation.pdf} not yet generated.}}%
+}
+\captionof{figure}{The solution $f=\varepsilon\,|\sin 2x\sin 2z|\,(x-y)$, $\varepsilon=0.2$, as a function of $(x,y)$ with $z=\pi-x-y$; zero level in black, right triangles dashed, equilateral triangle marked. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/questions/fig_E_compensation.ipynb}{open in Colab}.}
+\label{fig:E-compensation}
+\end{center}
+
+
+With $v(x,y,z)=x$, the projection gives
+\[
+f=x-\lvert\sin 2y\rvert\,\frac{x\,\lvert\sin 2y\rvert+y\,\lvert\sin 2z\rvert+z\,\lvert\sin 2x\rvert}{\sin^2 2x+\sin^2 2y+\sin^2 2z}
+\]
+(Figure~\ref{fig:E-projection}). On the line $y=\pi/2$, where $p$ vanishes, $f=v=x$;
+at the equilateral triangle, $f=0$, as (E) requires; near the degenerate shapes
+where the three sines vanish together, such as $(\pi/2,\pi/2,0)$, the denominator
+becomes small and $f$ varies sharply. A generic~$v$ thus gives a solution much
+less regular than the one of the box following Theorem~\ref{thm:caracterisation}, which is a particularly simple
+choice since $v$ already satisfied~(E).
+
+\begin{center}
+\IfFileExists{figures/questions/fig_E_projection.pdf}{%
+  \includegraphics[width=0.95\linewidth]{questions/fig_E_projection.pdf}%
+}{%
+  \fbox{\parbox{0.95\linewidth}{\centering\small
+    Figure \texttt{fig\_E\_projection.pdf} not yet generated.}}%
+}
+\captionof{figure}{Left: $v(x,y,z)=x$. Right: the solution $f$ of (E) obtained from $v$ by projection; zero level in black, right triangles dashed, equilateral triangle marked. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/questions/fig_E_projection.ipynb}{open in Colab}.}
+\label{fig:E-projection}
+\end{center}
+\end{qabox}
+
+\begin{qabox}{What is the limit for ellipses of fixed shape?}
+The construction is defined in Subsection~\ref{sec:ellipses-fixes} (definition, figure and nestedness).
+
+\textbf{Limit.} $b(\lambda)^2=\lambda^2b_A^2+O(\lambda)$ with
+$b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$, and the symbolic shape is an ellipse of area
+$2\pi b_A^2$. The limit ratio to the circular construction is
+\[
+\rho(T)=\frac{\dfrac{\lvert\sin 2B\rvert}{2b_A^2}+\dfrac{\lvert\sin 2C\rvert}{2b_B^2}
++\dfrac{\lvert\sin 2A\rvert}{2b_C^2}}{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}.
+\]
+It equals $2$ for the equilateral triangle and
+$\frac{2}{3+\sqrt3}\bigl(\frac{76+52\sqrt3}{73}+\frac87\bigr)$ for
+$(5\pi/12,\pi/3,\pi/4)$; equality would mean $-417=147\sqrt3$. The limit is
+therefore not proportional to that of the circular construction, although the
+boundary is smooth.
+\end{qabox}
+
+\begin{remark}[(P) does not always hold]
+The constructions of the boxes on squares parallel to the opposite side
+(Subsection~\ref{sec:th-limite}) and on ellipses of fixed shape (Subsection~\ref{sec:th-caract}) satisfy~(H) but not~(P). Indeed,
+for each of them, the ratio $\lim\lambda\mathcal{F}/\lim\lambda\mathcal{S}$,
+computed exactly on the full sum, takes different values for the equilateral
+triangle and for the triangle $(5\pi/12,\pi/3,\pi/4)$, so it is not constant.
+\end{remark}
+\end{indraft}
+
+\subsection{Constant area}\label{sec:aire-constante}
+
+\begin{indraft}
+\begin{proposition}[Symbolic shape]
+Every construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$ (Subsection~\ref{sec:famille-K0}) satisfies~(H), with $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ and
+$a(A,B,C)=\operatorname{Area}\bigl(K_0(A,B,C)\bigr)$.
+\end{proposition}
+
+\begin{proof}
+The triangle being fixed, $K_0=K_0(A,B,C)$, $e$ and $g$ do not depend on~$\lambda$.
+The Minkowski functional~$g$ is continuous and positively homogeneous of degree~$1$. Since
+$(X'-X_0)/\lambda=(X-O)+(O-X_0)/\lambda\to X-O=\rho_X(e)$,
+\[
+\frac{r_X(\lambda)}{\lambda}=g\Bigl(\rho_X^{-1}\Bigl(\frac{X'-X_0}{\lambda}\Bigr)\Bigr)
+\longrightarrow g(e)=1 .
+\]
+Then $K_X(\lambda)/\lambda=X_0/\lambda+(r_X(\lambda)/\lambda)\,\rho_X(K_0)$, and
+for a compact set~$K$, a vector~$w$ and $s>0$, the Hausdorff distance between
+$w+sK$ and $K$ is at most $\lvert w\rvert+\lvert s-1\rvert\max_{z\in K}\lvert z\rvert$;
+hence $K_X(\lambda)/\lambda\to\rho_X(K_0)$, which is~(H), and
+$a(A,B,C)=\operatorname{Area}(K_0)$ since a rotation preserves areas.
+\end{proof}
+
+\begin{corollary}[Constant area]
+Every construction by a fixed convex set~$K_0$ oriented by
+$(OX)$ satisfies~(H) with $a\equiv\operatorname{Area}(K_0)$, and satisfies~(P)
+with $\rho=\pi/\operatorname{Area}(K_0)$.
+\end{corollary}
+
+\begin{proof}
+By the previous proposition, (H) holds with
+$a\equiv\operatorname{Area}(K_0)$, since $K_0$ does not depend on the angles. The
+corresponding $u$ is the constant $\pi/\operatorname{Area}(K_0)-\rho$; for a
+constant~$u$, the left-hand side of~(E) is
+$u\,(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert)$, which
+vanishes if and only if $u=0$, that is $\rho=\pi/\operatorname{Area}(K_0)$. We
+conclude by~(2).
+\end{proof}
+
+\begin{remark}
+Every construction by discs (whatever the rule~$f$) is a construction by the
+unit disc oriented by $(OX)$, with ratio~$1$. The elliptic construction is not
+of this form, since its ellipses change shape with~$\lambda$, but its symbolic
+shape is also the unit disc (see the appendix), so that~(1) gives the ratio~$1$ as
+well.
+\end{remark}
+
+\begin{qabox}{What is the limit for squares oriented by $(OA)$?}
+The construction is defined in Subsection~\ref{sec:carres-oa} (definition, figure and nestedness).
+
+\textbf{Limit.} $K_A(\lambda)/\lambda$ converges to the square of centre~$O$
+with a vertex at~$A$, of area~$2$ whatever the triangle; the limit is
+$\pi/2$ times that of the circular construction.
+\end{qabox}
+
+\begin{qabox}{What is the limit for ellipses oriented by $(OA)$ of fixed shape?}
+The construction is defined in Subsection~\ref{sec:ellipses-oa} (definition, figure and nestedness).
+
+\textbf{Limit.} By the proposition \emph{Symbolic shape}, $K_A(\lambda)/\lambda$
+converges to the ellipse of centre~$O$ with semi-axes $1$ along~$(OA)$ and $b$
+in the perpendicular direction, of area~$\pi b$ whatever the triangle; the limit
+is $1/b$ times that of the circular construction.
+\end{qabox}
+
+\textbf{Conclusion of the examples.} The limit may or may not be proportional
+to that of the circular construction, including with symbolic areas that vary
+(box following Theorem~\ref{thm:caracterisation} in Subsection~\ref{sec:th-caract}). By the theorems of Section~\ref{sec:theoremes}, only the areas of the symbolic
+shapes matter, through equation~(E).
+\end{indraft}
+%%% FIN 4-theoremes
+
+
+\section{Conclusion}
+
+%%% DEBUT 4-conclusion (Document 4, commit 25bbdf9)
+\begin{inprogress}
+As $\lambda\to+\infty$, the functional of every construction satisfying~(H)
+depends only on the areas of its symbolic shapes. The theorems of Section~\ref{sec:theoremes}
+lead to the following classification of the constructions.
+\begin{itemize}
+\item \textbf{(H) does not hold.} The construction is outside the scope of the
+theorems; the question remains open.
+\item \textbf{(H) holds.} The limit of $\lambda\mathcal{F}$ depends only on the
+symbolic areas (Theorem~\ref{thm:limite}).
+\begin{itemize}
+\item \emph{Constant symbolic area}, for instance a fixed shape oriented
+by~$(OX)$: the construction is proportional to~$\mathcal{S}$, with
+$\rho=\pi/\operatorname{Area}(K_0)$ (corollary).
+\item \emph{Varying symbolic area, solution of~(E)}: the construction is
+proportional to~$\mathcal{S}$ through compensation (Theorem~\ref{thm:caracterisation} and the box of
+the compensating ellipses).
+\item \emph{Varying symbolic area, not a solution of~(E)}: the construction
+is not proportional to~$\mathcal{S}$ (remark of Subsection~\ref{sec:th-caract}).
+\end{itemize}
+\end{itemize}
+Every construction proportional to~$\mathcal{S}$ inherits, in the limit, the
+properties of the circular functional, in particular the symmetry that
+exchanges acute and obtuse triangles: in the limit, it cannot distinguish an
+acute triangle from its obtuse counterpart.
+
+An exhaustive study of other constructions, comparable to the one that
+Documents~2 and~3 devote to the disc and the ellipse, is left for future
+work, including for the constructions given as examples in
+the present document. Constructions for which the area of the normalized
+transform does not converge, for instance because it oscillates, may also be
+studied.
+\end{inprogress}
+%%% FIN 4-conclusion
+
+%%% DEBUT 4-annexe (Document 4, commit 25bbdf9)
+\section*{Appendix: visualizations of the symbolic shapes}
+\addcontentsline{toc}{section}{Appendix: visualizations of the symbolic shapes}
+
+\begin{indraft}
+For each construction, an animation shows how the shapes $K_X(\lambda)$ and the
+symbolic shapes $K_X^\infty$ (Subsection~\ref{sec:prolegomenes}) change with the triangle.
+An animation cannot be shown in a PDF: to watch it, open the Colab link given
+in the caption of the figure of each construction. Each figure below shows,
+for the scalene acute triangle $(2\pi/9,4\pi/9,\pi/3)$, the same for all the
+constructions, the middle and right panels of the animation; this triangle is
+marked by the red dot in Figure~\ref{fig:path}.
+
+\textbf{Panels.} Each frame of an animation has three panels.
+\begin{itemize}
+\item Left: the study domain in the plane $(A,B)$, that is the two Weyl chambers
+$A\le B$, $A\le C$, a triangle with vertices $E=(\pi/3,\pi/3)$, $P_0=(0,0)$ and
+$P_1=(0,\pi)$; the dashed segments are the right triangles. The path is drawn,
+and a dot marks the current triangle.
+\item Middle: the construction for $\lambda=1.4$: circumcircle, centre~$O$,
+triangle $ABC$ and the shapes $K_A(\lambda)$, $K_B(\lambda)$, $K_C(\lambda)$.
+\item Right: the symbolic construction ($\lambda=\infty$): unit circle centred
+at~$O_\infty$, the triangle reported as a landmark, and the symbolic shapes
+$K_A^\infty$, $K_B^\infty$, $K_C^\infty$. Since the boundary of
+$K_X(\lambda)/\lambda$ passes through~$X$, the boundary of $K_X^\infty$ passes
+through the vertex~$X$ of the reported triangle. Each symbolic shape is drawn
+in the colour of its vertex: red at~$A$, green at~$B$, purple at~$C$.
+\end{itemize}
+
+\textbf{Path.} The path starts from the equilateral triangle~$E$:
+\[
+P(s)=E+s\,\bigl[(1-t)(P_0-E)+t\,(P_1-E)\bigr],\qquad
+t=\tfrac12\bigl(1-\cos(\pi N s)\bigr),\qquad s\in[0,1].
+\]
+For fixed~$s$, the point lies on the segment joining $E+s(P_0-E)$, on the
+isosceles line $A=B$, to $E+s(P_1-E)$, on the isosceles line $A=C$, and its
+first coordinate is $A=\tfrac{\pi}{3}(1-s)$. As $s$ increases, the point goes
+back and forth $N$ times between the two isosceles lines while $A$ decreases
+from $\pi/3$ to~$0$; the turning points are isosceles triangles. The path is
+smooth, so the triangle and the shapes change continuously
+(Figure~\ref{fig:path}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_path.pdf}{%
+  \includegraphics[width=0.4\textwidth]{fig_path.pdf}%
+}{%
+  \fbox{\parbox{0.4\textwidth}{\centering\small
+    Figure \texttt{fig\_path.pdf} not yet generated.}}%
+}
+\caption{Path of the animations in the study domain, with $N=24$ passes: start at~$E$ (black dot), turning points on the isosceles lines $A=B$ and $A=C$ (blue dots), arrows in the direction of travel; dashed: right triangles. The red dot is the triangle $(2\pi/9,4\pi/9,\pi/3)$ shown in the figures below. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/fig_path.ipynb}{open in Colab}.}
+\label{fig:path}
+\end{figure}
+
+\textbf{Parameters of the notebooks.} They are set in the first cell:
+\begin{itemize}
+\item \texttt{LAM} $=1.4$: value of~$\lambda$ in the middle panel;
+\item \texttt{N} $=24$: number of passes between the two isosceles lines;
+\item \texttt{STEP} $=1^\circ$: the path is resampled with this arc-length step,
+one frame per step; the degenerate end ($A<0.5^\circ$) is left out;
+\item \texttt{FPS} $=30$: frames per second of the video;
+\item \texttt{PAUSE} $=0.5$\,s: the video stops on the equilateral triangle and on
+each isosceles turning point;
+\item \texttt{COLORS}: colours of the symbolic shapes at the vertices $A$, $B$, $C$;
+\item \texttt{TRIANGLE} $=(40^\circ,80^\circ,60^\circ)$: the triangle of the
+figures below (figure notebooks only).
+\end{itemize}
+The frame of the middle panel is the same for the whole video.
+
+\textbf{Circular construction.} The shapes $K_A(\lambda)=K_B(\lambda)=K_C(\lambda)$
+are the disc of centre~$O$ and radius~$\lambda$. The symbolic shape is the unit
+disc, the same at the three vertices and for every triangle.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_circle.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_circle.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_circle.pdf} not yet generated.}}%
+}
+\caption{Circular construction, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_circle.ipynb}{open in Colab}.}
+\label{fig:sym-circle}
+\end{figure}
+
+\textbf{Elliptic construction.} $K_A(\lambda)$ is the ellipse of foci $B$ and
+$C$ whose boundary passes through~$A'$. As $\lambda$ increases, the ellipses
+become rounder, and the symbolic shape is the unit disc at the three vertices,
+for every triangle (the foci $B$, $C$ stay fixed while $\lvert A'B\rvert/\lambda$ and
+$\lvert A'C\rvert/\lambda$ tend to~$1$, so that both semi-axes divided by~$\lambda$ tend
+to~$1$).
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_elliptic.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_elliptic.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_elliptic.pdf} not yet generated.}}%
+}
+\caption{Elliptic construction, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_elliptic.ipynb}{open in Colab}.}
+\label{fig:sym-elliptic}
+\end{figure}
+
+\textbf{Squares parallel to the opposite side (Subsection~\ref{sec:carres-cote}).} The symbolic
+shape at~$A$ is the square of centre~$O_\infty$ with sides parallel and
+perpendicular to~$(BC)$ and half-side
+$s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)$. Along the
+path, the three squares turn with the sides of the triangle and their sizes
+change.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_squares_side.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_squares_side.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_squares\_side.pdf} not yet generated.}}%
+}
+\caption{Squares parallel to the opposite side, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_squares_side.ipynb}{open in Colab}.}
+\label{fig:sym-squares-side}
+\end{figure}
+
+\textbf{Squares oriented by $(OA)$ (Subsection~\ref{sec:carres-oa}).} The symbolic shape at~$A$
+is the square of centre~$O_\infty$ and half-diagonal~$1$ with a vertex at~$A$.
+Along the path, the three squares only turn with the vertices: the symbolic
+shape is the same for every triangle, up to rotation.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_squares_oa.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_squares_oa.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_squares\_oa.pdf} not yet generated.}}%
+}
+\caption{Squares oriented by $(OA)$, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_squares_oa.ipynb}{open in Colab}.}
+\label{fig:sym-squares-oa}
+\end{figure}
+
+\textbf{Ellipses oriented by $(OA)$ of fixed shape (Subsection~\ref{sec:ellipses-oa}).} The
+symbolic shape at~$A$ is the ellipse of centre~$O_\infty$ with semi-axes $1$
+along~$(OA)$ and $b$ in the perpendicular direction. Along the path, the three
+ellipses only rotate with the vertices: the symbolic shape is the same for every
+triangle, up to rotation.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_ellipses_oa.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_ellipses_oa.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_ellipses\_oa.pdf} not yet generated.}}%
+}
+\caption{Ellipses oriented by $(OA)$ of fixed shape, $b=0.5$, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_oa.ipynb}{open in Colab}.}
+\label{fig:sym-ellipses-oa}
+\end{figure}
+
+\textbf{Ellipses of fixed shape (Subsection~\ref{sec:ellipses-fixes}).} The symbolic shape at~$A$ is
+the ellipse of centre~$O_\infty$, with major axis perpendicular to~$(BC)$ and
+semi-axes $b_A$ and~$2b_A$, where
+$b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$. Along the path, the three ellipses turn
+with the sides of the triangle and their sizes change.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_ellipses_fixed.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_ellipses_fixed.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_ellipses\_fixed.pdf} not yet generated.}}%
+}
+\caption{Ellipses of fixed shape, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_fixed.ipynb}{open in Colab}.}
+\label{fig:sym-ellipses-fixed}
+\end{figure}
+
+\textbf{Ellipses oriented by $(OA)$ with compensating areas (the box following Theorem~\ref{thm:caracterisation}).}
+For this figure and its animation, the ratio~$b$ is replaced by the ratio~$b_g$
+of the question box following Theorem~\ref{thm:caracterisation}, with
+$g(x)=\sin\bigl(\tfrac32(x-\tfrac\pi3)\bigr)$ and $\varepsilon=0.6$, which makes the
+three symbolic shapes more distinct. The symbolic shape at~$A$ is the ellipse of
+centre~$O_\infty$ with semi-axes $1$ along~$(OA)$ and $b_g(A,B,C)$; the deviations
+from the unit disc still compensate in the limit of~$\lambda\mathcal{F}$.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_sym_ellipses_compensation.pdf}{%
+  \includegraphics[width=\textwidth]{fig_sym_ellipses_compensation.pdf}%
+}{%
+  \fbox{\parbox{0.9\textwidth}{\centering\small
+    Figure \texttt{fig\_sym\_ellipses\_compensation.pdf} not yet generated.}}%
+}
+\caption{Ellipses oriented by $(OA)$ with compensating areas, ratio~$b_g$ of the question box following Theorem~\ref{thm:caracterisation}, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_compensation.ipynb}{open in Colab}.}
+\label{fig:sym-ellipses-compensation}
+\end{figure}
+\end{indraft}
+%%% FIN 4-annexe
+
+%%% DEBUT 0-bibliographie (Document 0, commit 36cd8ea)
+\begin{thebibliography}{9}
+\bibitem{kochetkov}
+Y.~Kochetkov, \emph{Two dynamical systems in the space of triangles},
+arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
+\bibitem{lester}
+J.~A.~Lester, \emph{Triangles I: Shapes}, Aequationes Math.~52 (1996),
+30--54, \url{https://doi.org/10.1007/BF01818325}.
+\bibitem{ohara}
+J.~O'Hara, \emph{Pompeiu's theorem and the moduli space of triangles},
+arXiv:2002.07084 [math.HO], 2020, \url{https://arxiv.org/abs/2002.07084}.
+\bibitem{kimberling-etc}
+C.~Kimberling, \emph{Encyclopedia of Triangle Centers (ETC)},
+\url{https://faculty.evansville.edu/ck6/encyclopedia/ETC.html}.
+\bibitem{humphreys}
+J.~E.~Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge
+Studies in Advanced Mathematics~29, Cambridge University Press, 1990,
+\url{https://doi.org/10.1017/CBO9780511623646}.
+%%% FIN 0-bibliographie
+%%% DEBUT 4-bibliographie (Document 4, commit 25bbdf9)
+\bibitem{schneider}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
+Encyclopedia of Mathematics and its Applications~151, Cambridge University
+Press, 2014.
+\bibitem{bibmath-eq3}
+Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes} (in French), Bibm@th forum, December~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Solution in the general case $T^n=\mathrm{id}$, including when $p$ vanishes.
+%%% FIN 4-bibliographie
+\end{thebibliography}
+
+\printeditnotes
+
+\clearpage
+\tableofcontents
+
+\end{document}

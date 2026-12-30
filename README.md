@@ -7,6 +7,6 @@ théorèmes asymptotiques du document 4 avec leurs exemples. La version détaill
 
 - `mfc_5_arxiv_article.tex` : version de référence (anglais)
 - `mfc_5_arxiv_article_fr.tex` : version française
-- `outils/` : génération de la version à relire, `mfc_arxiv_article_relecture_fr.tex`, poussée sur GitHub pour qu'Overleaf la compile (voir `outils/relecture-arxiv-article.md`)
+- `outils/` : génération des versions à relire, `mfc_arxiv_article_relecture.tex` (anglais) et `mfc_arxiv_article_relecture_fr.tex` (français), poussées sur GitHub pour qu'Overleaf les compile (voir `outils/relecture-arxiv-article.md`)
 - `mfc_draft.tex` : marque « Brouillon », utilisée par la version à relire
 - `mfc_preamble.tex` : préambule commun à la série

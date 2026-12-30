@@ -12,4 +12,6 @@
 /mfc_*.pdf
 # old review version kept by outils/build_relecture.py
 /mfc_arxiv_article_relecture_fr_ancien.tex
+/mfc_arxiv_article_relecture_ancien.tex
 /outils/reference/
+/outils/reference_en/

@@ -1,4 +1,7 @@
-"""Remplit le fichier principal du projet avec les documents 0, 1 et 4 (français).
+"""Remplit le fichier principal du projet avec les documents 0, 1 et 4 (français, puis anglais).
+
+Après la version française, lance outils/build_relecture_en.py, qui produit la version
+anglaise mfc_arxiv_article_relecture.tex (passages de référence dans outils/reference_en/).
 
 Le fichier produit, mfc_arxiv_article_relecture_fr.tex, est poussé sur GitHub pour qu'Overleaf le compile. S'il
 existe déjà, l'ancien est gardé sous le nom mfc_arxiv_article_relecture_fr_ancien.tex.
@@ -286,3 +289,6 @@ for nom in sorted(set(re.findall(r'\\IfFileExists\{figures/([^}]*)\}', tex))):
     else:
         print('Figure absente :', nom)
 print('Écrit :', SORTIE, '-', len(blocs), 'passages copiés')
+
+# Version anglaise
+subprocess.run([sys.executable, os.path.join(ICI, 'build_relecture_en.py'), sys.argv[1]], check=True)
