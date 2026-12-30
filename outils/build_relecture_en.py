@@ -184,7 +184,7 @@ tex = changer(
      '\\section{Constructions and associated functional}\n\n' + socle + '\n' + fonctionnelle, 1),
     (attente('Asymptotic theorems') + '\n', '\n'.join([
         r'\section{Asymptotic theorems}\label{sec:theoremes}', '', prolegomenes]), 1),
-    (attente('Conclusion'), variante + '\n' + theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
+    (attente('Conclusion'), variante + '\n' + theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n' + biblio
      + '\n\\printeditnotes', 1))
 
 

@@ -73,7 +73,7 @@ sur les formes de triangles}
 % sont remplies par outils/build_relecture.py.
 
 \pagestyle{mfcpath}
-\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}% titre de la section de premier niveau (la première de la page) en bas à gauche
+\renewcommand{\sectionmark}[1]{\markright{#1}}% titre (sans numéro) de la section de premier niveau, la première de la page, en bas à gauche
 \renewcommand{\subsectionmark}[1]{}
 \section{Notations}
 
@@ -1340,6 +1340,7 @@ exemple parce qu'elle oscille.
 \end{inprogress}
 %%% FIN 4-conclusion
 
+\clearpage
 %%% DEBUT 4-annexe (document 4, commit 25bbdf9)
 \section*{Annexe~: visualisations des formes symboliques}
 \addcontentsline{toc}{section}{Annexe~: visualisations des formes symboliques}
