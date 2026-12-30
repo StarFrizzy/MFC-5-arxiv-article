@@ -120,8 +120,8 @@ variante = bloc('4-variante', changer(
      r'\subsubsection{Symmetry and common disc}\label{sec:disque-commun}', 1),
     (r'\subsection{Area of the union of the annuli}',
      r'\subsubsection{Area of the union of the annuli}\label{sec:reunion}', 1),
-    (r"\subsection{The functional $\mathcal{F}'$}",
-     r"\subsubsection{The functional $\mathcal{F}'$}\label{sec:fprime}", 1),
+    (r"\subsection{The functional \texorpdfstring{$\mathcal{F}'$}{F'}}",
+     r"\subsubsection{The functional \texorpdfstring{$\mathcal{F}'$}{F'}}\label{sec:fprime}", 1),
     ('Subsection~2.1', r'Subsection~\ref{sec:disque-commun}', 2),
     ('Subsection~2.2, the denominator', r'Subsection~\ref{sec:reunion}, the denominator', 1),
 ))

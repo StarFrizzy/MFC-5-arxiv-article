@@ -132,8 +132,8 @@ variante = bloc('4-variante', changer(
      r'\subsubsection{Symétrie et disque commun}\label{sec:disque-commun}', 1),
     (r'\subsection{Aire de la réunion des couronnes}',
      r'\subsubsection{Aire de la réunion des couronnes}\label{sec:reunion}', 1),
-    (r"\subsection{La fonctionnelle $\mathcal{F}'$}",
-     r"\subsubsection{La fonctionnelle $\mathcal{F}'$}\label{sec:fprime}", 1),
+    (r"\subsection{La fonctionnelle \texorpdfstring{$\mathcal{F}'$}{F'}}",
+     r"\subsubsection{La fonctionnelle \texorpdfstring{$\mathcal{F}'$}{F'}}\label{sec:fprime}", 1),
     ('sous-section~2.1', r'sous-section~\ref{sec:disque-commun}', 2),
     ('sous-section~2.2, le dénominateur', r'sous-section~\ref{sec:reunion}, le dénominateur', 1),
 ))
