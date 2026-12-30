@@ -201,7 +201,7 @@ tex = changer(
     (attente('Théorèmes asymptotiques') + '\n', '\n'.join([
         r'\section{Théorèmes asymptotiques}\label{sec:theoremes}', '', prolegomenes]), 1),
     (attente('Conclusion'), variante + '\n' + theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
-     + '\n\\printeditnotes\n\n\\clearpage\n\\renewcommand{\\contentsname}{Table des matières}\n\\tableofcontents', 1))
+     + '\n\\printeditnotes\n\n\\clearpage\n\\tableofcontents', 1))
 
 for motif in (r'documents?~[0-9]', r'sections?~[0-9]', r'théorème~[0-9]'):
     for m in re.finditer(motif, tex):
