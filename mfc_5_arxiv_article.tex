@@ -5,9 +5,21 @@
 % abstracts turned into transitions, a conclusion and a global abstract.
 % Built at the end of the project; this file is only an initialization.
 
+% ---------- Running header (specific to the arXiv article) ----------
+% Page header from Section 2 on: section on the left, subsection on the right.
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\fancypagestyle{mfcpath}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape\leftmark}%
+  \fancyhead[R]{\small\itshape\rightmark}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+
 \mfgsubtitle{Asymptotic Behaviour and Symbolic Shapes}
 
 \begin{document}
+\renewcommand{\sectionmark}[1]{}\renewcommand{\subsectionmark}[1]{}% no running header before Section 2
 
 \maketitle
 
@@ -23,6 +35,9 @@ To be written once Documents 0 to 4 are complete.
 
 \section{Notation}
 
+\pagestyle{mfcpath}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}
 \section{Constructions and associated functional}
 
 \section{Two reference constructions}

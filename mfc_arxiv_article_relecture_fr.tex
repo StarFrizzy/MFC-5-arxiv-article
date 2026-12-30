@@ -20,6 +20,17 @@ sur les formes de triangles}
 % résumés transformés en transitions, une conclusion et un résumé global.
 % Construit à la fin du projet ; ce fichier n'est qu'une initialisation.
 
+% ---------- Chemin de fer (propre à l'article arXiv) ----------
+% En-tête des pages à partir de la section 2 : section à gauche, sous-section à droite.
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\fancypagestyle{mfcpath}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape\leftmark}%
+  \fancyhead[R]{\small\itshape\rightmark}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+
 \mfgsubtitle{Comportement asymptotique et formes symboliques}
 
 % Environnements du document 4
@@ -35,6 +46,7 @@ sur les formes de triangles}
 \newtheorem*{lemme}{Lemme}
 
 \begin{document}
+\renewcommand{\sectionmark}[1]{}\renewcommand{\subsectionmark}[1]{}% pas de chemin de fer avant la section 2
 
 \maketitle
 
@@ -121,6 +133,9 @@ $\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, longueur du grand axe d
 \end{center}
 
 
+\pagestyle{mfcpath}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}
 \section{Constructions et fonctionnelle associée}
 
 %%% DEBUT 0-socle (document 0, commit 36cd8ea)
