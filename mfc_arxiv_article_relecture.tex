@@ -598,7 +598,7 @@ $K_B^\infty$, $K_C^\infty$.}
 
 \begin{indraft}
 Constructions by a convex set~$K_0$ oriented by~$(OX)$ are defined in
-Subsection~\ref{sec:famille-K0}.
+Document~0, Subsection~2.6.
 
 \begin{lemma}
 Let $K$ be a compact convex set containing a disc $c+rD$, where $D$ is the
@@ -647,187 +647,7 @@ understood for every triangle.
 The symbolic shapes of the constructions studied in this document are shown in the appendix.
 %%% FIN 4-prolegomenes
 
-\subsection{Examples and counterexamples of the theorem}\label{sec:exemples}
-
-%%% DEBUT 0-repere (Document 0, commit 36cd8ea)
-Throughout this subsection, $O$ is taken as origin, so that
-$\lvert A\rvert=\lvert B\rvert=\lvert C\rvert=1$. Except for the circular
-construction (Subsection~\ref{sec:circulaire}), $A_0$ is the midpoint of~$[BC]$; we write $u$ a unit vector along $(BC)$ and $v$ the unit vector
-perpendicular to $(BC)$ pointing towards~$A$. In the frame $(A_0;u,v)$:
-\begin{itemize}
-\item the point $O$ lies on the perpendicular bisector of $[BC]$, at signed
-distance $\cos A$ from $(BC)$, so that $O-A_0=(\cos A)\,v$;
-\item the height of the triangle from~$A$ is
-$h=\langle A-A_0,v\rangle=2\sin B\sin C$, hence
-$\langle A-O,v\rangle=2\sin B\sin C-\cos A=\cos(B-C)$, using
-$\cos A=-\cos(B+C)=\sin B\sin C-\cos B\cos C$; since $\lvert A-O\rvert=1$, we
-get $\langle A-O,u\rangle=\pm\sin(B-C)$.
-\end{itemize}
-Since $A'=\lambda A$, the point $A'-A_0=\lambda(A-O)+(O-A_0)$ has coordinates
-\begin{equation}\label{eq:coords}
-x(\lambda)=\pm\lambda\sin(B-C),\qquad y(\lambda)=\cos A+\lambda\cos(B-C).
-\end{equation}
-%%% FIN 0-repere
-
-%%% DEBUT 0-carres-cote (Document 0, commit 36cd8ea)
-\subsubsection{Squares parallel to the opposite side}\label{sec:carres-cote}
-
-\textbf{Construction.} $K_A(\lambda)$ is the square of centre~$A_0$, with sides
-parallel and perpendicular to $(BC)$, whose boundary passes through~$A'$
-(Figure~\ref{fig:squares-side}); $K_B$ and $K_C$ are defined in the same way
-from $[CA]$ and $[AB]$. These squares are defined from $A_0$, $(BC)$ and $A'$
-only, hence compatible with similarities. Their half-side is
-$s(\lambda)=\max\bigl(\lvert x(\lambda)\rvert,\lvert y(\lambda)\rvert\bigr)$.
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_squares_side.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_squares_side.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_squares\_side.pdf} not yet generated.}}%
-}
-\caption{Squares of centre $A_0$ with sides parallel and perpendicular to $(BC)$, through $A$ ($K_A(1)$) and through $A'$ ($K_A(\lambda)$), for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_squares_side.ipynb}{open in Colab}.}
-\label{fig:squares-side}
-\end{figure}
-
-\textbf{Nestedness.} $\lvert x(\lambda)\rvert$ is non-decreasing. If
-$\cos(B-C)\ge0$, then $y(\lambda)$ is non-decreasing with $y(1)=h>0$, so
-$s$ is non-decreasing. If $\cos(B-C)<0$, set $\delta=\lvert B-C\rvert\in
-\left]\pi/2,\pi\right[$; then
-$\lvert x(1)\rvert-y(1)=\sin\delta-\cos\delta-\cos A
-=\sqrt2\sin(\delta-\pi/4)-\cos A\ge 1-\cos A\ge0$. On the interval where
-$\lvert y\rvert$ decreases, $\lvert x\rvert$ increases from a value at least
-$\lvert y\rvert$, so $s=\lvert x\rvert$ is non-decreasing there; afterwards both
-are non-decreasing. Hence the squares are nested for every triangle.
-%%% FIN 0-carres-cote
-
-%%% DEBUT 0-ellipses-fixes (Document 0, commit 36cd8ea)
-\subsubsection{Ellipses of fixed shape}\label{sec:ellipses-fixes}
-
-\textbf{Construction.} $K_A(\lambda)$ is the ellipse of centre~$A_0$, with
-axes in ratio~$2$, major axis perpendicular to $(BC)$, whose boundary passes
-through~$A'$ (Figure~\ref{fig:ellipses-fixed}). Its half minor axis~$b(\lambda)$
-satisfies $b(\lambda)^2=x(\lambda)^2+\tfrac14y(\lambda)^2$. Its boundary is
-smooth.
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_ellipses_fixed.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_ellipses_fixed.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_ellipses\_fixed.pdf} not yet generated.}}%
-}
-\caption{Ellipses of centre $A_0$, axes in ratio~$2$, major axis perpendicular to $(BC)$, through $A$ and through $A'$, for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_ellipses_fixed.ipynb}{open in Colab}.}
-\label{fig:ellipses-fixed}
-\end{figure}
-
-\textbf{Nestedness.} With $\delta=B-C$,
-\[
-\frac{\mathrm{d}}{\mathrm{d}\lambda}\,b(\lambda)^2
-=\tfrac12\bigl(\lambda(1+3\sin^2\delta)+\cos A\cos\delta\bigr)
-\ge\tfrac12\bigl(1-\lvert\cos A\cos\delta\rvert\bigr)\ge0
-\qquad(\lambda\ge1),
-\]
-so the ellipses are nested for every triangle. (With the major axis parallel
-to $(BC)$ instead, nestedness fails for some obtuse triangles.)
-%%% FIN 0-ellipses-fixes
-
-%%% DEBUT 0-carres-oa (Document 0, commit 36cd8ea)
-\subsubsection{Squares oriented by \texorpdfstring{$(OA)$}{(OA)}}\label{sec:carres-oa}
-
-\textbf{Construction.} $K_A(\lambda)$ is the square of centre~$A_0$, with
-diagonals parallel and perpendicular to $(OA)$, whose boundary passes
-through~$A'$ (Figure~\ref{fig:squares-oa}). With $e_1=A-O$ and $e_2$ the
-perpendicular unit vector, its half-diagonal is
-\[
-s(\lambda)=\lvert\langle A'-A_0,e_1\rangle\rvert+\lvert\langle A'-A_0,e_2\rangle\rvert
-=\lvert c_1+\lambda\rvert+\lvert c_2\rvert,
-\qquad c_i=\langle O-A_0,e_i\rangle .
-\]
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_squares_oa.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_squares_oa.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_squares\_oa.pdf} not yet generated.}}%
-}
-\caption{Squares of centre $A_0$ with diagonals parallel and perpendicular to $(OA)$, through $A$ and through $A'$, for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_squares_oa.ipynb}{open in Colab}.}
-\label{fig:squares-oa}
-\end{figure}
-
-\textbf{Nestedness.} Since $\langle A,B\rangle=\cos 2C$ and
-$\langle A,C\rangle=\cos 2B$,
-$c_1+1=\langle A-A_0,A\rangle=1-\tfrac12(\cos 2B+\cos 2C)>0$; hence
-$s(\lambda)=c_1+\lambda+\lvert c_2\rvert$ is increasing, and the squares are
-nested for every triangle.
-%%% FIN 0-carres-oa
-
-%%% DEBUT 0-famille-K0 (Document 0, commit 36cd8ea)
-\subsubsection{Constructions by a convex set \texorpdfstring{$K_0$}{K0} oriented by \texorpdfstring{$(OX)$}{(OX)}}\label{sec:famille-K0}
-
-\begin{mfgdef}
-Let $K_0$ be a compact convex set with non-empty interior, symmetric with
-respect to the origin and to a line $\mathbb{R}e$, where $e$ is a unit vector
-on the boundary of~$K_0$; let $g$ be its Minkowski functional,
-$g(z)=\inf\{t>0\mid z\in tK_0\}$, that is, the factor by which $K_0$ must be
-dilated for its boundary to pass through~$z$. Given a rule~$f$, the \emph{construction by
-$K_0$ oriented by $(OX)$} is defined, for a vertex~$X$ followed by $Y$ and~$Z$,
-by
-\[
-K_X(\lambda)=X_0+r_X(\lambda)\,\rho_X(K_0),\qquad
-X_0=f(Y,Z,O),\qquad r_X(\lambda)=g\bigl(\rho_X^{-1}(X'-X_0)\bigr),
-\]
-where $\rho_X$ is the rotation that maps $e$ to $X-O$; we assume these shapes
-nested in~$\lambda$.
-The convex set~$K_0$ may depend on the angles of the triangle, taken from the
-vertex under consideration: we write $K_0(A,B,C)$ for that of vertex~$A$, and
-use $K_0(B,C,A)$ at~$B$ and $K_0(C,A,B)$ at~$C$; $e$ and $g$ then depend on them
-in the same way. The case of a fixed convex set~$K_0$ is the one where
-$K_0(A,B,C)$ does not depend on the angles.
-\end{mfgdef}
-
-The squares oriented by~$(OA)$ of Subsection~\ref{sec:carres-oa} are the case where $K_0$
-is a square and $f$ is the midpoint rule.
-%%% FIN 0-famille-K0
-
-%%% DEBUT 0-ellipses-oa (Document 0, commit 36cd8ea)
-\subsubsection{Ellipses oriented by \texorpdfstring{$(OA)$}{(OA)} of fixed shape}\label{sec:ellipses-oa}
-
-\textbf{Construction.} Let $b>0$ be a fixed real number. $K_A(\lambda)$ is the
-ellipse of centre~$A_0$, with axes parallel and perpendicular to $(OA)$, with
-semi-axes in the ratio~$b$ (the second perpendicular to $(OA)$), whose boundary
-passes through~$A'$ (Figure~\ref{fig:ellipses-oa}). With $e_1=A-O$, $e_2$ the
-perpendicular unit vector and $c_i=\langle O-A_0,e_i\rangle$, the semi-axis
-along $(OA)$ is $r(\lambda)$, with
-\[
-r(\lambda)^2=(\lambda+c_1)^2+\frac{c_2^2}{b^2}.
-\]
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_ellipses_oa.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_ellipses_oa.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_ellipses\_oa.pdf} not yet generated.}}%
-}
-\caption{Ellipses of centre $A_0$, with axis along $(OA)$, semi-axes in the ratio $b=0.5$, passing through $A$ and through $A'$, for $\lambda=1.4$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_ellipses_oa.ipynb}{open in Colab}.}
-\label{fig:ellipses-oa}
-\end{figure}
-
-\textbf{Nestedness.} As for the squares oriented by $(OA)$ (Subsection~\ref{sec:carres-oa}),
-$c_1+1>0$, so $\lambda+c_1>0$ for $\lambda\ge1$ and $r$ is increasing. Two
-ellipses with the same centre, the same axes and the same ratio~$b$, with
-different semi-axes, are nested: the ellipses are nested for every triangle.
-
-This is the construction of Subsection~\ref{sec:famille-K0} in which $K_0$ is the ellipse with
-semi-axes $1$ along~$e$ and $b$ in the perpendicular direction, and $f$ is the
-midpoint rule.
-%%% FIN 0-ellipses-oa
+\subsection{Examples and counterexamples of the theorem}
 
 %%% DEBUT 4-variante (Document 4, commit 25bbdf9)
 \subsection{Variant with a single denominator}\label{sec:variante}
@@ -959,8 +779,8 @@ limit equals~$\rho$ for every triangle.
 
 %%% DEBUT 4-theoremes (Document 4, commit 25bbdf9)
 \begin{indraft}
-Squares parallel to the opposite side and ellipses of fixed shape are defined in
-Subsection~\ref{sec:exemples}, with the frame $(A_0;u,v)$ and the
+The three constructions of the boxes of this section are defined in Document~0, Section~2
+(\emph{Examples of constructions}), with the frame $(A_0;u,v)$ and the
 coordinates $x(\lambda)$, $y(\lambda)$ of $A'-A_0$ introduced there; $O$ is
 taken as origin. For every construction, the radial area is
 $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$: its
@@ -1001,7 +821,7 @@ $\mathcal{C}_A(\lambda)=\lambda^2\bigl(a(A,B,C)+o(1)\bigr)$, hence
 \end{proof}
 
 \begin{qabox}{What is the limit for squares parallel to the opposite side?}
-The construction is defined in Subsection~\ref{sec:carres-cote} (definition, figure and nestedness).
+The construction is defined in Document~0, Subsection~2.3 (definition, figure and nestedness).
 
 \textbf{Limit.} $s(\lambda)=\lambda\,s_A+O(1)$ with
 $s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)\ge1/\sqrt2$,
@@ -1129,7 +949,7 @@ with semi-axes $1$ along $(OA)$ and $b$, whose area is $\pi b=a$.
 \end{proof}
 
 \begin{qabox}{Can (P) hold with symbolic areas that are not constant?}
-Yes. The following construction realizes Theorem~\ref{thm:caracterisation} with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of Subsection~\ref{sec:exemples}.
+Yes. The following construction realizes Theorem~\ref{thm:caracterisation} with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of Document~0, Section~2.
 
 \textbf{Construction.} Let $\varepsilon=0.2$ and
 \[
@@ -1145,7 +965,7 @@ $1/(1+\varepsilon\pi)\approx0.61$ and $1/(1-\varepsilon\pi)\approx2.69$. The
 ellipses are symmetric with respect to $(OA)$ and $b$ depends only on the
 angles, so the construction is compatible with similarities.
 This is a construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$
-(Subsection~\ref{sec:famille-K0}), with $K_0(A,B,C)$ the ellipse with semi-axes $1$
+(Document~0, Subsection~2.6), with $K_0(A,B,C)$ the ellipse with semi-axes $1$
 and $b(A,B,C)$, and $f$ the midpoint rule; since $b$ changes from one vertex to
 another, $K_0$ depends on the vertex, and the proposition \emph{Symbolic shape}
 (Subsection~\ref{sec:aire-constante}) directly gives the limit obtained below.
@@ -1345,7 +1165,7 @@ choice since $v$ already satisfied~(E).
 \end{qabox}
 
 \begin{qabox}{What is the limit for ellipses of fixed shape?}
-The construction is defined in Subsection~\ref{sec:ellipses-fixes} (definition, figure and nestedness).
+The construction is defined in Document~0, Subsection~2.4 (definition, figure and nestedness).
 
 \textbf{Limit.} $b(\lambda)^2=\lambda^2b_A^2+O(\lambda)$ with
 $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$, and the symbolic shape is an ellipse of area
@@ -1374,7 +1194,8 @@ triangle and for the triangle $(5\pi/12,\pi/3,\pi/4)$, so it is not constant.
 
 \begin{indraft}
 \begin{proposition}[Symbolic shape]
-Every construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$ (Subsection~\ref{sec:famille-K0}) satisfies~(H), with $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ and
+Every construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$ (Document~0,
+Subsection~2.6) satisfies~(H), with $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ and
 $a(A,B,C)=\operatorname{Area}\bigl(K_0(A,B,C)\bigr)$.
 \end{proposition}
 
@@ -1418,7 +1239,7 @@ well.
 \end{remark}
 
 \begin{qabox}{What is the limit for squares oriented by $(OA)$?}
-The construction is defined in Subsection~\ref{sec:carres-oa} (definition, figure and nestedness).
+The construction is defined in Document~0, Subsection~2.5 (definition, figure and nestedness).
 
 \textbf{Limit.} $K_A(\lambda)/\lambda$ converges to the square of centre~$O$
 with a vertex at~$A$, of area~$2$ whatever the triangle; the limit is
@@ -1426,7 +1247,7 @@ $\pi/2$ times that of the circular construction.
 \end{qabox}
 
 \begin{qabox}{What is the limit for ellipses oriented by $(OA)$ of fixed shape?}
-The construction is defined in Subsection~\ref{sec:ellipses-oa} (definition, figure and nestedness).
+The construction is defined in Document~0, Subsection~2.7 (definition, figure and nestedness).
 
 \textbf{Limit.} By the proposition \emph{Symbolic shape}, $K_A(\lambda)/\lambda$
 converges to the ellipse of centre~$O$ with semi-axes $1$ along~$(OA)$ and $b$
@@ -1440,7 +1261,6 @@ to that of the circular construction, including with symbolic areas that vary
 shapes matter, through equation~(E).
 \end{indraft}
 %%% FIN 4-theoremes
-
 
 \section{Conclusion}
 
@@ -1581,7 +1401,7 @@ to~$1$).
 \label{fig:sym-elliptic}
 \end{figure}
 
-\textbf{Squares parallel to the opposite side (Subsection~\ref{sec:carres-cote}).} The symbolic
+\textbf{Squares parallel to the opposite side (Subsection~\ref{sec:th-limite}).} The symbolic
 shape at~$A$ is the square of centre~$O_\infty$ with sides parallel and
 perpendicular to~$(BC)$ and half-side
 $s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)$. Along the
@@ -1599,7 +1419,7 @@ change.
 \label{fig:sym-squares-side}
 \end{figure}
 
-\textbf{Squares oriented by $(OA)$ (Subsection~\ref{sec:carres-oa}).} The symbolic shape at~$A$
+\textbf{Squares oriented by $(OA)$ (Subsection~\ref{sec:aire-constante}).} The symbolic shape at~$A$
 is the square of centre~$O_\infty$ and half-diagonal~$1$ with a vertex at~$A$.
 Along the path, the three squares only turn with the vertices: the symbolic
 shape is the same for every triangle, up to rotation.
@@ -1615,7 +1435,7 @@ shape is the same for every triangle, up to rotation.
 \label{fig:sym-squares-oa}
 \end{figure}
 
-\textbf{Ellipses oriented by $(OA)$ of fixed shape (Subsection~\ref{sec:ellipses-oa}).} The
+\textbf{Ellipses oriented by $(OA)$ of fixed shape (Subsection~\ref{sec:aire-constante}).} The
 symbolic shape at~$A$ is the ellipse of centre~$O_\infty$ with semi-axes $1$
 along~$(OA)$ and $b$ in the perpendicular direction. Along the path, the three
 ellipses only rotate with the vertices: the symbolic shape is the same for every
@@ -1632,7 +1452,7 @@ triangle, up to rotation.
 \label{fig:sym-ellipses-oa}
 \end{figure}
 
-\textbf{Ellipses of fixed shape (Subsection~\ref{sec:ellipses-fixes}).} The symbolic shape at~$A$ is
+\textbf{Ellipses of fixed shape (Subsection~\ref{sec:th-caract}).} The symbolic shape at~$A$ is
 the ellipse of centre~$O_\infty$, with major axis perpendicular to~$(BC)$ and
 semi-axes $b_A$ and~$2b_A$, where
 $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$. Along the path, the three ellipses turn

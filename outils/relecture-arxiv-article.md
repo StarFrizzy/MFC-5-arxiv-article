@@ -12,9 +12,9 @@ Copie de `mfc_5_arxiv_article_fr.tex`, dont les sections vides sont remplies :
 - 1 Notations : document 1, et un tableau pour la construction elliptique ;
 - 2 Constructions et fonctionnelle associée : document 0, sections 1 et 3 ;
 - 3 Deux constructions de référence : texte du fichier principal, inchangé ;
-- 4 Théorèmes asymptotiques : document 4 (sections 1 et 2), et les exemples du document 0
-  (section 2, sous-sections 2.3 à 2.7), réunis en 4.2 « Exemples et contre-exemples du
-  théorème » ;
+- 4 Théorèmes asymptotiques : document 4 (sections 1 à 3) ; la sous-section 4.2 « Exemples
+  et contre-exemples du théorème » est écrite dans le fichier principal par l'auteur, le
+  programme n'y touche pas ;
 - 5 Conclusion, annexe et bibliographie : documents 0 et 4.
 
 Laissés de côté :

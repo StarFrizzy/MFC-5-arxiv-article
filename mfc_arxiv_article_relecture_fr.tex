@@ -615,8 +615,8 @@ $K_A(1)$, $K_B(1)$, $K_C(1)$ et les formes symboliques $K_A^\infty$, $K_B^\infty
 \end{indraft}
 
 \begin{indraft}
-Les constructions par un convexe~$K_0$ orientées par~$(OX)$ sont définies dans la
-sous-section~\ref{sec:famille-K0}.
+Les constructions par un convexe~$K_0$ orientées par~$(OX)$ sont définies dans le
+document~0, sous-section~2.6.
 
 \begin{lemme}
 Soit $K$ un convexe compact contenant un disque $c+rD$, où $D$ est le disque
@@ -667,187 +667,7 @@ pour tout triangle.
 Les formes symboliques des constructions étudiées dans ce document sont représentées en annexe.
 %%% FIN 4-prolegomenes
 
-\subsection{Exemples et contre-exemples du théorème}\label{sec:exemples}
-
-%%% DEBUT 0-repere (document 0, commit 36cd8ea)
-Dans toute cette sous-section, on prend $O$ comme origine, de sorte que
-$\lvert A\rvert=\lvert B\rvert=\lvert C\rvert=1$. Sauf pour la construction
-circulaire (sous-section~\ref{sec:circulaire}), $A_0$ est le milieu de~$[BC]$~; on note $u$ un vecteur unitaire de $(BC)$ et $v$ le vecteur unitaire
-perpendiculaire à $(BC)$ dirigé vers~$A$. Dans le repère $(A_0;u,v)$~:
-\begin{itemize}
-\item le point $O$ est sur la médiatrice de $[BC]$, à la distance signée
-$\cos A$ de $(BC)$, donc $O-A_0=(\cos A)\,v$~;
-\item la hauteur du triangle issue de~$A$ vaut
-$h=\langle A-A_0,v\rangle=2\sin B\sin C$, d'où
-$\langle A-O,v\rangle=2\sin B\sin C-\cos A=\cos(B-C)$, puisque
-$\cos A=-\cos(B+C)=\sin B\sin C-\cos B\cos C$~; comme $\lvert A-O\rvert=1$, on
-obtient $\langle A-O,u\rangle=\pm\sin(B-C)$.
-\end{itemize}
-Comme $A'=\lambda A$, le point $A'-A_0=\lambda(A-O)+(O-A_0)$ a pour coordonnées
-\begin{equation}\label{eq:coords}
-x(\lambda)=\pm\lambda\sin(B-C),\qquad y(\lambda)=\cos A+\lambda\cos(B-C).
-\end{equation}
-%%% FIN 0-repere
-
-%%% DEBUT 0-carres-cote (document 0, commit 36cd8ea)
-\subsubsection{Carrés parallèles au côté opposé}\label{sec:carres-cote}
-
-\textbf{Construction.} $K_A(\lambda)$ est le carré de centre~$A_0$, de côtés
-parallèles et perpendiculaires à $(BC)$, dont le bord passe par~$A'$
-(figure~\ref{fig:squares-side})~; $K_B$ et $K_C$ sont définis de même à partir
-de $[CA]$ et $[AB]$. Ces carrés ne sont définis qu'à partir de $A_0$, de $(BC)$
-et de $A'$, donc compatibles avec les similitudes. Leur demi-côté vaut
-$s(\lambda)=\max\bigl(\lvert x(\lambda)\rvert,\lvert y(\lambda)\rvert\bigr)$.
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_squares_side.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_squares_side.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_squares\_side.pdf} non encore générée.}}%
-}
-\caption{Carrés de centre $A_0$, de côtés parallèles et perpendiculaires à $(BC)$, passant par $A$ ($K_A(1)$) et par $A'$ ($K_A(\lambda)$), pour $\lambda=1{,}4$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_squares_side.ipynb}{ouvrir dans Colab}.}
-\label{fig:squares-side}
-\end{figure}
-
-\textbf{Emboîtement.} $\lvert x(\lambda)\rvert$ est croissant. Si
-$\cos(B-C)\ge0$, $y(\lambda)$ est croissant avec $y(1)=h>0$, donc $s$ est
-croissant. Si $\cos(B-C)<0$, on pose $\delta=\lvert B-C\rvert\in
-\left]\pi/2,\pi\right[$~; alors
-$\lvert x(1)\rvert-y(1)=\sin\delta-\cos\delta-\cos A
-=\sqrt2\sin(\delta-\pi/4)-\cos A\ge 1-\cos A\ge0$. Sur l'intervalle où
-$\lvert y\rvert$ décroît, $\lvert x\rvert$ croît à partir d'une valeur au moins
-égale à $\lvert y\rvert$, donc $s=\lvert x\rvert$ y est croissant~; ensuite, les
-deux sont croissants. Les carrés sont donc emboîtés pour tout triangle.
-%%% FIN 0-carres-cote
-
-%%% DEBUT 0-ellipses-fixes (document 0, commit 36cd8ea)
-\subsubsection{Ellipses de forme fixe}\label{sec:ellipses-fixes}
-
-\textbf{Construction.} $K_A(\lambda)$ est l'ellipse de centre~$A_0$, d'axes
-dans le rapport~$2$, de grand axe perpendiculaire à $(BC)$, dont le bord passe
-par~$A'$ (figure~\ref{fig:ellipses-fixed}). Son demi-petit axe~$b(\lambda)$
-vérifie $b(\lambda)^2=x(\lambda)^2+\tfrac14y(\lambda)^2$. Son bord est lisse.
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_ellipses_fixed.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_ellipses_fixed.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_ellipses\_fixed.pdf} non encore générée.}}%
-}
-\caption{Ellipses de centre $A_0$, d'axes dans le rapport~$2$, de grand axe perpendiculaire à $(BC)$, passant par $A$ et par $A'$, pour $\lambda=1{,}4$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_ellipses_fixed.ipynb}{ouvrir dans Colab}.}
-\label{fig:ellipses-fixed}
-\end{figure}
-
-\textbf{Emboîtement.} Avec $\delta=B-C$,
-\[
-\frac{\mathrm{d}}{\mathrm{d}\lambda}\,b(\lambda)^2
-=\tfrac12\bigl(\lambda(1+3\sin^2\delta)+\cos A\cos\delta\bigr)
-\ge\tfrac12\bigl(1-\lvert\cos A\cos\delta\rvert\bigr)\ge0
-\qquad(\lambda\ge1),
-\]
-donc les ellipses sont emboîtées pour tout triangle. (Avec le grand axe
-parallèle à $(BC)$, l'emboîtement échoue pour certains triangles obtus.)
-%%% FIN 0-ellipses-fixes
-
-%%% DEBUT 0-carres-oa (document 0, commit 36cd8ea)
-\subsubsection{Carrés orientés par \texorpdfstring{$(OA)$}{(OA)}}\label{sec:carres-oa}
-
-\textbf{Construction.} $K_A(\lambda)$ est le carré de centre~$A_0$, de
-diagonales parallèle et perpendiculaire à $(OA)$, dont le bord passe par~$A'$
-(figure~\ref{fig:squares-oa}). Avec $e_1=A-O$ et $e_2$ le vecteur unitaire
-perpendiculaire, sa demi-diagonale vaut
-\[
-s(\lambda)=\lvert\langle A'-A_0,e_1\rangle\rvert+\lvert\langle A'-A_0,e_2\rangle\rvert
-=\lvert c_1+\lambda\rvert+\lvert c_2\rvert,
-\qquad c_i=\langle O-A_0,e_i\rangle .
-\]
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_squares_oa.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_squares_oa.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_squares\_oa.pdf} non encore générée.}}%
-}
-\caption{Carrés de centre $A_0$, de diagonales parallèle et perpendiculaire à $(OA)$, passant par $A$ et par $A'$, pour $\lambda=1{,}4$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_squares_oa.ipynb}{ouvrir dans Colab}.}
-\label{fig:squares-oa}
-\end{figure}
-
-\textbf{Emboîtement.} Comme $\langle A,B\rangle=\cos 2C$ et
-$\langle A,C\rangle=\cos 2B$,
-$c_1+1=\langle A-A_0,A\rangle=1-\tfrac12(\cos 2B+\cos 2C)>0$~; donc
-$s(\lambda)=c_1+\lambda+\lvert c_2\rvert$ est croissant, et les carrés sont
-emboîtés pour tout triangle.
-%%% FIN 0-carres-oa
-
-%%% DEBUT 0-famille-K0 (document 0, commit 36cd8ea)
-\subsubsection{Constructions par un convexe \texorpdfstring{$K_0$}{K0} orientées par \texorpdfstring{$(OX)$}{(OX)}}\label{sec:famille-K0}
-
-\begin{mfgdef}
-Soit $K_0$ un convexe compact d'intérieur non vide, symétrique par rapport à
-l'origine et par rapport à une droite $\mathbb{R}e$, où $e$ est un vecteur
-unitaire situé sur le bord de~$K_0$~; soit $g$ sa fonctionnelle de Minkowski,
-$g(z)=\inf\{t>0\mid z\in tK_0\}$, c'est-à-dire le facteur dont il faut dilater~$K_0$
-pour que son bord passe par~$z$. Étant donnée une règle~$f$, la
-\emph{construction par $K_0$ orientée par $(OX)$} est définie, pour un
-sommet~$X$ suivi de $Y$ et~$Z$, par
-\[
-K_X(\lambda)=X_0+r_X(\lambda)\,\rho_X(K_0),\qquad
-X_0=f(Y,Z,O),\qquad r_X(\lambda)=g\bigl(\rho_X^{-1}(X'-X_0)\bigr),
-\]
-où $\rho_X$ est la rotation qui envoie $e$ sur $X-O$~; on suppose ces formes
-emboîtées en~$\lambda$.
-Le convexe~$K_0$ peut dépendre des angles du triangle, pris à partir du sommet
-considéré~: on note $K_0(A,B,C)$ celui du sommet~$A$, et l'on utilise
-$K_0(B,C,A)$ en~$B$ et $K_0(C,A,B)$ en~$C$~; $e$ et $g$ en dépendent alors de
-même. Le cas d'un convexe~$K_0$ fixe est celui où $K_0(A,B,C)$ ne dépend pas
-des angles.
-\end{mfgdef}
-
-Les carrés orientés par~$(OA)$ de la sous-section~\ref{sec:carres-oa} en sont le cas où $K_0$
-est un carré et $f$ la règle du milieu.
-%%% FIN 0-famille-K0
-
-%%% DEBUT 0-ellipses-oa (document 0, commit 36cd8ea)
-\subsubsection{Ellipses orientées par \texorpdfstring{$(OA)$}{(OA)} de forme fixe}\label{sec:ellipses-oa}
-
-\textbf{Construction.} Soit $b>0$ un réel fixé. $K_A(\lambda)$ est l'ellipse de
-centre~$A_0$, d'axes parallèle et perpendiculaire à $(OA)$, de demi-axes dans le
-rapport~$b$ (le second perpendiculaire à $(OA)$), dont le bord passe par~$A'$
-(figure~\ref{fig:ellipses-oa}). Avec $e_1=A-O$, $e_2$ le vecteur unitaire
-perpendiculaire et $c_i=\langle O-A_0,e_i\rangle$, le demi-axe porté par $(OA)$
-vaut $r(\lambda)$, avec
-\[
-r(\lambda)^2=(\lambda+c_1)^2+\frac{c_2^2}{b^2}.
-\]
-
-\begin{figure}[H]
-\centering
-\IfFileExists{figures/fig_ellipses_oa.pdf}{%
-  \includegraphics[width=0.55\textwidth]{fig_ellipses_oa.pdf}%
-}{%
-  \fbox{\parbox{0.55\textwidth}{\centering\small
-    Figure \texttt{fig\_ellipses\_oa.pdf} non encore générée.}}%
-}
-\caption{Ellipses de centre $A_0$, d'axe porté par $(OA)$, de demi-axes dans le rapport $b=0{,}5$, passant par $A$ et par $A'$, pour $\lambda=1{,}4$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/0-geometric-framework/notebooks/fig_ellipses_oa.ipynb}{ouvrir dans Colab}.}
-\label{fig:ellipses-oa}
-\end{figure}
-
-\textbf{Emboîtement.} Comme pour les carrés orientés par $(OA)$
-(sous-section~\ref{sec:carres-oa}), $c_1+1>0$, donc $\lambda+c_1>0$ pour $\lambda\ge1$ et
-$r$ est croissant. Deux ellipses de même centre, de mêmes axes et de même
-rapport~$b$, de demi-axes différents, sont emboîtées~: les ellipses sont
-emboîtées pour tout triangle.
-
-C'est la construction de la sous-section~\ref{sec:famille-K0} dans laquelle $K_0$ est l'ellipse
-de demi-axes $1$ selon~$e$ et $b$ selon la direction perpendiculaire, et $f$ la
-règle du milieu.
-%%% FIN 0-ellipses-oa
+\subsection{Exemples et contre-exemples du théorème}
 
 %%% DEBUT 4-variante (document 4, commit 25bbdf9)
 \subsection{Variante à dénominateur unique}\label{sec:variante}
@@ -980,8 +800,8 @@ signifie que cette limite vaut~$\rho$ pour tout triangle.
 
 %%% DEBUT 4-theoremes (document 4, commit 25bbdf9)
 \begin{indraft}
-Les carrés parallèles au côté opposé et les ellipses de forme fixe sont définis dans la
-sous-section~\ref{sec:exemples}, avec le repère $(A_0;u,v)$ et les
+Les trois constructions des encadrés de cette section sont définies dans le document~0,
+section~2 (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
 coordonnées $x(\lambda)$, $y(\lambda)$ de $A'-A_0$ qui y sont introduits~; $O$
 est pris pour origine. Pour toute construction, l'aire radiale vaut
 $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$~: son calcul
@@ -1023,7 +843,7 @@ $\mathcal{C}_A(\lambda)=\lambda^2\bigl(a(A,B,C)+o(1)\bigr)$, d'où
 \end{proof}
 
 \begin{qabox}{Que vaut la limite pour les carrés parallèles au côté opposé~?}
-La construction est définie dans la sous-section~\ref{sec:carres-cote} (définition, figure et emboîtement).
+La construction est définie dans le document~0, sous-section~2.3 (définition, figure et emboîtement).
 
 \textbf{Limite.} $s(\lambda)=\lambda\,s_A+O(1)$ avec
 $s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)\ge1/\sqrt2$,
@@ -1152,7 +972,7 @@ centre~$O$ de demi-axes $1$ selon $(OA)$ et $b$, d'aire $\pi b=a$.
 \end{proof}
 
 \begin{qabox}{(P) peut-elle être vérifiée avec des aires symboliques non constantes~?}
-Oui. La construction suivante réalise le théorème~\ref{thm:caracterisation} avec une aire symbolique qui dépend du triangle et du sommet~; $O$ est pris pour origine, avec le repère $(A_0;u,v)$ de la sous-section~\ref{sec:exemples}.
+Oui. La construction suivante réalise le théorème~\ref{thm:caracterisation} avec une aire symbolique qui dépend du triangle et du sommet~; $O$ est pris pour origine, avec le repère $(A_0;u,v)$ du document~0, section~2.
 
 \textbf{Construction.} Soient $\varepsilon=0{,}2$ et
 \[
@@ -1167,7 +987,8 @@ $\lvert h\rvert\le\varepsilon\pi<1$, le rapport $b$ est compris entre
 $1/(1+\varepsilon\pi)\approx0{,}61$ et $1/(1-\varepsilon\pi)\approx2{,}69$. Les
 ellipses sont symétriques par rapport à $(OA)$ et $b$ ne dépend que des
 angles, donc la construction est compatible avec les similitudes.
-C'est une construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (sous-section~\ref{sec:famille-K0}), avec pour $K_0(A,B,C)$ l'ellipse de demi-axes $1$ et
+C'est une construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (document~0,
+sous-section~2.6), avec pour $K_0(A,B,C)$ l'ellipse de demi-axes $1$ et
 $b(A,B,C)$, et pour~$f$ la règle du milieu~; comme $b$ change d'un sommet à
 l'autre, $K_0$ dépend du sommet, et la proposition «~Forme symbolique~»
 (sous-section~\ref{sec:aire-constante}) donne directement la limite obtenue ci-dessous.
@@ -1371,7 +1192,7 @@ choix particulièrement simple puisque $v$ y vérifiait déjà~(E).
 \end{qabox}
 
 \begin{qabox}{Que vaut la limite pour les ellipses de forme fixe~?}
-La construction est définie dans la sous-section~\ref{sec:ellipses-fixes} (définition, figure et emboîtement).
+La construction est définie dans le document~0, sous-section~2.4 (définition, figure et emboîtement).
 
 \textbf{Limite.} $b(\lambda)^2=\lambda^2b_A^2+O(\lambda)$ avec
 $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$, et la forme symbolique est une ellipse d'aire
@@ -1401,7 +1222,8 @@ donc pas constant.
 
 \begin{indraft}
 \begin{proposition}[Forme symbolique]
-Toute construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (sous-section~\ref{sec:famille-K0}) vérifie~(H), avec $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ et
+Toute construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (document~0,
+sous-section~2.6) vérifie~(H), avec $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ et
 $a(A,B,C)=\operatorname{Aire}\bigl(K_0(A,B,C)\bigr)$.
 \end{proposition}
 
@@ -1446,7 +1268,7 @@ forme avec~$\lambda$, mais sa forme symbolique est aussi le disque unité
 \end{remarque}
 
 \begin{qabox}{Que vaut la limite pour les carrés orientés par $(OA)$~?}
-La construction est définie dans la sous-section~\ref{sec:carres-oa} (définition, figure et emboîtement).
+La construction est définie dans le document~0, sous-section~2.5 (définition, figure et emboîtement).
 
 \textbf{Limite.} $K_A(\lambda)/\lambda$ converge vers le carré de centre~$O$
 ayant un sommet en~$A$, d'aire~$2$ quel que soit le triangle~; la limite vaut
@@ -1454,7 +1276,7 @@ $\pi/2$ fois celle de la construction circulaire.
 \end{qabox}
 
 \begin{qabox}{Que vaut la limite pour les ellipses orientées par $(OA)$ de forme fixe~?}
-La construction est définie dans la sous-section~\ref{sec:ellipses-oa} (définition, figure et emboîtement).
+La construction est définie dans le document~0, sous-section~2.7 (définition, figure et emboîtement).
 
 \textbf{Limite.} D'après la proposition «~Forme symbolique~», $K_A(\lambda)/\lambda$
 converge vers l'ellipse de centre~$O$, de demi-axes $1$ selon~$(OA)$ et $b$
@@ -1468,7 +1290,6 @@ variables (encadré qui suit le théorème~\ref{thm:caracterisation}, sous-secti
 comptent les aires des formes symboliques, à travers l'équation~(E).
 \end{indraft}
 %%% FIN 4-theoremes
-
 
 \section{Conclusion}
 
@@ -1612,7 +1433,7 @@ divisés par~$\lambda$ tendent donc vers~$1$).
 \label{fig:sym-elliptic}
 \end{figure}
 
-\textbf{Carrés parallèles au côté opposé (sous-section~\ref{sec:carres-cote}).} La forme
+\textbf{Carrés parallèles au côté opposé (sous-section~\ref{sec:th-limite}).} La forme
 symbolique en~$A$ est le carré de centre~$O_\infty$, de côtés parallèles et
 perpendiculaires à~$(BC)$ et de demi-côté
 $s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)$. Le long du
@@ -1630,7 +1451,7 @@ varient.
 \label{fig:sym-squares-side}
 \end{figure}
 
-\textbf{Carrés orientés par $(OA)$ (sous-section~\ref{sec:carres-oa}).} La forme symbolique
+\textbf{Carrés orientés par $(OA)$ (sous-section~\ref{sec:aire-constante}).} La forme symbolique
 en~$A$ est le carré de centre~$O_\infty$ et de demi-diagonale~$1$ ayant un
 sommet en~$A$. Le long du parcours, les trois carrés ne font que tourner avec les
 sommets~: la forme symbolique est la même pour tout triangle, à rotation près.
@@ -1646,7 +1467,7 @@ sommets~: la forme symbolique est la même pour tout triangle, à rotation près
 \label{fig:sym-squares-oa}
 \end{figure}
 
-\textbf{Ellipses orientées par $(OA)$ de forme fixe (sous-section~\ref{sec:ellipses-oa}).} La
+\textbf{Ellipses orientées par $(OA)$ de forme fixe (sous-section~\ref{sec:aire-constante}).} La
 forme symbolique en~$A$ est l'ellipse de centre~$O_\infty$, de demi-axes $1$
 selon~$(OA)$ et $b$ selon la direction perpendiculaire. Le long du parcours, les
 trois ellipses ne font que tourner avec les sommets~: la forme symbolique est la
@@ -1663,7 +1484,7 @@ même pour tout triangle, à rotation près.
 \label{fig:sym-ellipses-oa}
 \end{figure}
 
-\textbf{Ellipses de forme fixe (sous-section~\ref{sec:ellipses-fixes}).} La forme symbolique en~$A$
+\textbf{Ellipses de forme fixe (sous-section~\ref{sec:th-caract}).} La forme symbolique en~$A$
 est l'ellipse de centre~$O_\infty$, de grand axe perpendiculaire à~$(BC)$ et de
 demi-axes $b_A$ et~$2b_A$, où $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$. Le long
 du parcours, les trois ellipses tournent avec les côtés du triangle et leurs

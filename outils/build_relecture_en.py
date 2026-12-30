@@ -85,33 +85,6 @@ fonctionnelle = bloc('0-fonctionnelle', changer(
     (r'\section{Functional associated with a construction}',
      r'\subsection{Functional associated with a construction}\label{sec:fonctionnelle}', 1)))
 
-repere = bloc('0-repere', changer(
-    entre(d0, 'Throughout this section, $O$ is taken as origin', r'\subsection{Circular construction}'),
-    ('Throughout this section', 'Throughout this subsection', 1),
-    ('(Subsection~2.1)', r'(Subsection~\ref{sec:circulaire})', 1)))
-carres = bloc('0-carres-cote', changer(
-    entre(d0, r'\subsection{Squares parallel to the opposite side}', r'\subsection{Ellipses of fixed shape}'),
-    (r'\subsection{Squares parallel to the opposite side}',
-     r'\subsubsection{Squares parallel to the opposite side}\label{sec:carres-cote}', 1)))
-ellipses = bloc('0-ellipses-fixes', changer(
-    entre(d0, r'\subsection{Ellipses of fixed shape}', r'\subsection{Squares oriented by'),
-    (r'\subsection{Ellipses of fixed shape}',
-     r'\subsubsection{Ellipses of fixed shape}\label{sec:ellipses-fixes}', 1)))
-carres_oa = bloc('0-carres-oa', changer(
-    entre(d0, r'\subsection{Squares oriented by', r'\subsection{Constructions by a convex set'),
-    (r'\subsection{Squares oriented by', r'\subsubsection{Squares oriented by', 1),
-    ('{(OA)}}\n', '{(OA)}}\\label{sec:carres-oa}\n', 1)))
-famille = bloc('0-famille-K0', changer(
-    entre(d0, r'\subsection{Constructions by a convex set', r'\subsection{Ellipses oriented by'),
-    (r'\subsection{Constructions by a convex set', r'\subsubsection{Constructions by a convex set', 1),
-    ('{(OX)}}\n', '{(OX)}}\\label{sec:famille-K0}\n', 1),
-    ('of Subsection~2.5 are', r'of Subsection~\ref{sec:carres-oa} are', 1)))
-ellipses_oa = bloc('0-ellipses-oa', changer(
-    entre(d0, r'\subsection{Ellipses oriented by', r'\section{Functional associated with a construction}'),
-    (r'\subsection{Ellipses oriented by', r'\subsubsection{Ellipses oriented by', 1),
-    ('of fixed shape}\n', 'of fixed shape}\\label{sec:ellipses-oa}\n', 1),
-    ('(Subsection~2.5)', r'(Subsection~\ref{sec:carres-oa})', 1),
-    ('construction of Subsection~2.6 in', r'construction of Subsection~\ref{sec:famille-K0} in', 1)))
 
 # ---------- Document 4 ----------
 TH = [(r'Theorem~1', r'Theorem~\ref{thm:limite}'), (r'Theorem~2', r'Theorem~\ref{thm:caracterisation}')]
@@ -129,7 +102,7 @@ prolegomenes = bloc('4-prolegomenes', changer(
      r'\subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}', 1),
     ('(Document~2)', r'(Subsection~\ref{sec:circulaire})', 1),
     ('(Document~3)', r'(Subsection~\ref{sec:elliptique})', 1),
-    ('defined in\nDocument~0, Subsection~2.6.', 'defined in\nSubsection~\\ref{sec:famille-K0}.', 1)))
+))
 
 variante = bloc('4-variante', changer(
     th(entre(d4, r'\section{Variant with a single denominator}', r'\section{Asymptotic theorems}')),
@@ -155,23 +128,12 @@ theoremes = changer(
     (r'\subsection{Constant area}', r'\subsection{Constant area}\label{sec:aire-constante}', 1),
     (r'\begin{theorem}[Limit]', r'\begin{theorem}[Limit]\label{thm:limite}', 1),
     (r'\begin{theorem}[Characterization]', r'\begin{theorem}[Characterization]\label{thm:caracterisation}', 1),
-    ('The three constructions of the boxes of this section are defined in Document~0, Section~2\n'
-     '(\\emph{Examples of constructions}), with the frame',
-     'Squares parallel to the opposite side and ellipses of fixed shape are defined in\n'
-     'Subsection~\\ref{sec:exemples}, with the frame', 1),
     ('computation in Document~2 involves', r'computation in Section~\ref{sec:reference} involves', 1),
-    ('in Document~0, Subsection~2.3 (', r'in Subsection~\ref{sec:carres-cote} (', 1),
-    ('in Document~0, Subsection~2.4 (', r'in Subsection~\ref{sec:ellipses-fixes} (', 1),
-    ('in Document~0, Subsection~2.5 (', r'in Subsection~\ref{sec:carres-oa} (', 1),
-    ('in Document~0, Subsection~2.7 (', r'in Subsection~\ref{sec:ellipses-oa} (', 1),
-    ('of Document~0, Section~2.', r'of Subsection~\ref{sec:exemples}.', 1),
     ('By Document~2', r'By Subsection~\ref{sec:limite-commune}', 1),
     ('(Document~3)', '(see the appendix)', 1),
     ('(Subsection~3.1)', r'(Subsection~\ref{sec:th-limite})', 1),
     ('Subsection~3.2)', r'Subsection~\ref{sec:th-caract})', 3),
     ('By the theorems of Section~3,', r'By the theorems of Section~\ref{sec:theoremes},', 1),
-    ('(Document~0, Subsection~2.6)', r'(Subsection~\ref{sec:famille-K0})', 1),
-    ('(Document~0,\nSubsection~2.6)', r'(Subsection~\ref{sec:famille-K0})', 1),
     ('(Subsection~3.3) directly gives', r'(Subsection~\ref{sec:aire-constante}) directly gives', 1))
 theoremes = bloc('4-theoremes', theoremes)
 
@@ -185,10 +147,10 @@ conclusion = bloc('4-conclusion', changer(
 annexe = changer(
     th(entre(d4, r'\section*{Appendix: visualizations', r'\begin{thebibliography}')),
     ('(Section~1)', r'(Subsection~\ref{sec:prolegomenes})', 1),
-    (r'opposite side (Subsection~3.1)', r'opposite side (Subsection~\ref{sec:carres-cote})', 1),
-    (r'Ellipses of fixed shape (Subsection~3.2)', r'Ellipses of fixed shape (Subsection~\ref{sec:ellipses-fixes})', 1),
-    (r'$(OA)$ (Subsection~3.3)', r'$(OA)$ (Subsection~\ref{sec:carres-oa})', 1),
-    (r'of fixed shape (Subsection~3.3)', r'of fixed shape (Subsection~\ref{sec:ellipses-oa})', 1)
+    (r'opposite side (Subsection~3.1)', r'opposite side (Subsection~\ref{sec:th-limite})', 1),
+    (r'Ellipses of fixed shape (Subsection~3.2)', r'Ellipses of fixed shape (Subsection~\ref{sec:th-caract})', 1),
+    (r'$(OA)$ (Subsection~3.3)', r'$(OA)$ (Subsection~\ref{sec:aire-constante})', 1),
+    (r'of fixed shape (Subsection~3.3)', r'of fixed shape (Subsection~\ref{sec:aire-constante})', 1)
     )
 annexe = bloc('4-annexe', annexe)
 
@@ -222,11 +184,9 @@ tex = changer(
     (attente('Notation'), '\\section{Notation}\n\n' + notations, 1),
     (attente('Constructions and associated functional'),
      '\\section{Constructions and associated functional}\n\n' + socle + '\n' + fonctionnelle, 1),
-    (attente('Asymptotic theorems'), '\n'.join([
-        r'\section{Asymptotic theorems}\label{sec:theoremes}', '', prolegomenes,
-        r'\subsection{Examples and counterexamples of the theorem}\label{sec:exemples}', '',
-        repere, carres, ellipses, carres_oa, famille, ellipses_oa, variante, theoremes]), 1),
-    (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
+    (attente('Asymptotic theorems') + '\n', '\n'.join([
+        r'\section{Asymptotic theorems}\label{sec:theoremes}', '', prolegomenes]), 1),
+    (attente('Conclusion'), variante + '\n' + theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n' + annexe + '\n' + biblio
      + '\n\\printeditnotes\n\n\\clearpage\n\\tableofcontents', 1))
 
 for motif in (r'Documents?~[0-9]', r'Sections?~[0-9]', r'Theorem~[0-9]'):
