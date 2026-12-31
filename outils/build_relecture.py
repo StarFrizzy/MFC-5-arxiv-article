@@ -156,7 +156,12 @@ annexe = bloc('4-annexe', annexe)
 
 b0 = entre(d0, r'\begin{thebibliography}', r'\end{thebibliography}')
 b4 = entre(d4, r'\begin{thebibliography}{9}', r'\end{thebibliography}').replace(r'\begin{thebibliography}{9}' + '\n', '')
-biblio = bloc('0-bibliographie', b0) + bloc('4-bibliographie', b4) + r'\end{thebibliography}' + '\n'
+# Entrées propres au fichier principal : retirées de sa fin et ajoutées après celles des documents 0 et 4.
+m = re.search(r'\n(%[^\n]*\n)*\\begin\{thebibliography\}\{9\}\n(.*?)\\end\{thebibliography\}\n', principal, re.S)
+propres = m.group(2) if m else ''
+if m:
+    principal = principal[:m.start()] + '\n' + principal[m.end():]
+biblio = bloc('0-bibliographie', b0) + bloc('4-bibliographie', b4) + propres + r'\end{thebibliography}' + '\n'
 
 
 # ---------- Remplissage du fichier principal ----------
