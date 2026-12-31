@@ -119,24 +119,11 @@ def th(t):
 
 
 prolegomenes = bloc('4-prolegomenes', changer(
-    th(entre(d4, r'\section{Prolégomènes~: Formes symboliques}', r'\section{Variante à dénominateur unique}')),
+    th(entre(d4, r'\section{Prolégomènes~: Formes symboliques}', r'\section{Théorèmes asymptotiques}')),
     (r'\section{Prolégomènes~: Formes symboliques}',
      r'\subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}', 1),
 ))
 
-variante = bloc('4-variante', changer(
-    th(entre(d4, r'\section{Variante à dénominateur unique}', r'\section{Théorèmes asymptotiques}')),
-    (r'\section{Variante à dénominateur unique}',
-     r'\subsection{Variante à dénominateur unique}\label{sec:variante}', 1),
-    (r'\subsection{Symétrie et disque commun}',
-     r'\subsubsection{Symétrie et disque commun}\label{sec:disque-commun}', 1),
-    (r'\subsection{Aire de la réunion des couronnes}',
-     r'\subsubsection{Aire de la réunion des couronnes}\label{sec:reunion}', 1),
-    (r"\subsection{La fonctionnelle \texorpdfstring{$\mathcal{F}'$}{F'}}",
-     r"\subsubsection{La fonctionnelle \texorpdfstring{$\mathcal{F}'$}{F'}}\label{sec:fprime}", 1),
-    ('sous-section~2.1', r'sous-section~\ref{sec:disque-commun}', 2),
-    ('sous-section~2.2, le dénominateur', r'sous-section~\ref{sec:reunion}, le dénominateur', 1),
-))
 
 theoremes = changer(
     th(entre(d4, r'\section{Théorèmes asymptotiques}', r'\section{Conclusion}')),
@@ -146,24 +133,24 @@ theoremes = changer(
     (r'\subsection{Aire constante}', r'\subsection{Aire constante}\label{sec:aire-constante}', 1),
     (r'\begin{theorem}[Limite]', r'\begin{theorem}[Limite]\label{thm:limite}', 1),
     (r'\begin{theorem}[Caractérisation]', r'\begin{theorem}[Caractérisation]\label{thm:caracterisation}', 1),
-    ('(sous-section~3.1)', r'(sous-section~\ref{sec:th-limite})', 1),
-    ('sous-section~3.2)', r'sous-section~\ref{sec:th-caract})', 3),
-    ("D'après les théorèmes de la section~3,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),
-    ('(sous-section~3.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
+    ('(sous-section~2.1)', r'(sous-section~\ref{sec:th-limite})', 1),
+    ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 3),
+    ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),
+    ('(sous-section~2.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
 theoremes = bloc('4-theoremes', theoremes)
 
 conclusion = bloc('4-conclusion', changer(
     th(entre(d4, r'\section{Conclusion}', r'\section*{Annexe~: visualisations')),
     (r'\section{Conclusion}' + '\n', '', 1),
-    ('section~3 conduisent', r'section~\ref{sec:theoremes} conduisent', 1),
+    ('section~2 conduisent', r'section~\ref{sec:theoremes} conduisent', 1),
 ))
 
 annexe = changer(
     th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
-    (r'opposé (sous-section~3.1)', r'opposé (sous-section~\ref{sec:th-limite})', 1),
-    (r'fixe (sous-section~3.2)', r'fixe (sous-section~\ref{sec:th-caract})', 1),
-    (r'$(OA)$ (sous-section~3.3)', r'$(OA)$ (sous-section~\ref{sec:aire-constante})', 1),
-    (r'$(OA)$ de forme fixe (sous-section~3.3)', r'$(OA)$ de forme fixe (sous-section~\ref{sec:aire-constante})', 1)
+    (r'opposé (sous-section~2.1)', r'opposé (sous-section~\ref{sec:th-limite})', 1),
+    (r'fixe (sous-section~2.2)', r'fixe (sous-section~\ref{sec:th-caract})', 1),
+    (r'$(OA)$ (sous-section~2.3)', r'$(OA)$ (sous-section~\ref{sec:aire-constante})', 1),
+    (r'$(OA)$ de forme fixe (sous-section~2.3)', r'$(OA)$ de forme fixe (sous-section~\ref{sec:aire-constante})', 1)
     )
 annexe = bloc('4-annexe', annexe)
 
@@ -196,7 +183,7 @@ tex = changer(
      '\\section{Constructions et fonctionnelle associée}\n\n' + socle + '\n' + fonctionnelle, 1),
     (attente('Théorèmes asymptotiques') + '\n', '\n'.join([
         r'\section{Théorèmes asymptotiques}\label{sec:theoremes}', '', prolegomenes]), 1),
-    (attente('Conclusion'), variante + '\n' + theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
+    (attente('Conclusion'), theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
      + '\n\\printeditnotes', 1))
 
 
