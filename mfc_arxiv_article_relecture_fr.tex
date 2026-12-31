@@ -43,7 +43,7 @@ sur les formes de triangles}
 
 \renewcommand{\mfgdraftlabel}{Brouillon}
 \theoremstyle{plain}
-\newtheorem{theorem}{Théorème}
+\newtheorem*{theorem}{Théorème}
 \newtheorem*{corollary}{Corollaire}
 \theoremstyle{definition}
 \newtheorem*{mfgdef}{Définition}
@@ -581,7 +581,7 @@ détermine quelles constructions le partagent.
 
 \section{Théorèmes asymptotiques}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (document 4, commit e33da0a)
+%%% DEBUT 4-prolegomenes (document 4, commit 2831bc2)
 \subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -621,7 +621,7 @@ $K_X^\infty$ a pour centre~$O_\infty$, son bord passe par~$X$, et ses directions
 sont celles que donne la règle de la construction (par exemple, pour les carrés
 orientés par~$(OA)$, des diagonales parallèle et perpendiculaire à~$(OA)$). Le
 «~à rotation près~» ci-dessus porte seulement sur ce que l'aire détermine.
-L'orientation n'intervient pas dans le théorème~\ref{thm:limite}, qui n'utilise que l'aire.
+L'orientation n'intervient pas dans la proposition de la sous-section~\ref{sec:th-limite}, qui n'utilise que l'aire.
 \editnote{Piste à étudier, intérêt non établi~: un opérateur entre les formes de départ
 $K_A(1)$, $K_B(1)$, $K_C(1)$ et les formes symboliques $K_A^\infty$, $K_B^\infty$, $K_C^\infty$.}
 
@@ -648,7 +648,7 @@ Les formes symboliques des constructions étudiées dans ce document sont repré
 
 \subsection{Exemples et contre-exemples du théorème}
 
-%%% DEBUT 4-theoremes (document 4, commit e33da0a)
+%%% DEBUT 4-theoremes (document 4, commit 2831bc2)
 \begin{indraft}
 Les trois constructions des encadrés de cette section sont définies dans le \colorbox{yellow}{document~0},
 \colorbox{yellow}{section~2} (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
@@ -674,25 +674,6 @@ pour tout triangle,
 \]
 \end{itemize}
 
-\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
-\begin{theorem}[Théorème principal]\label{thm:caracterisation}
-Pour une construction vérifiant~(H)~:
-\begin{enumerate}
-\item Pour une construction vérifiant~(H), la
-condition~(P) est satisfaite avec la constante~$\rho$ si et seulement si~(E)
-l'est avec cette constante.
-\item Les fonctions $a>0$ vérifiant~(E) sont
-exactement les fonctions $a=\pi/(\rho+u)$ telles que $\rho+u>0$, où
-\[
-u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
-\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
-+\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
-\]
-et $v$ est une fonction quelconque des angles. Chacune de ces fonctions~$a$
-est l'aire symbolique d'au moins une construction.
-\end{enumerate}
-\end{theorem}
-\end{tcolorbox}
 \end{indraft}
 
 \subsection{Limite}\label{sec:th-limite}
@@ -732,7 +713,7 @@ Une homothétie de rapport~$s$ multiplie les aires par~$s^2$, d'où les deux
 inégalités.
 \end{proof}
 
-\begin{theorem}[Limite]\label{thm:limite}
+\begin{proposition}\label{thm:limite}
 Pour toute construction vérifiant~(H) et tout
 triangle~$T$,
 \[
@@ -740,7 +721,7 @@ triangle~$T$,
 =\frac{\lvert\sin 2B\rvert}{2a(A,B,C)}+\frac{\lvert\sin 2C\rvert}{2a(B,C,A)}
 +\frac{\lvert\sin 2A\rvert}{2a(C,A,B)} .
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 On traite le sommet~$A$~; $B$ et $C$ s'en déduisent par permutation
@@ -817,7 +798,27 @@ $0{,}414$ selon le nommage des sommets.
 \subsection{Caractérisation}\label{sec:th-caract}
 
 \begin{indraft}
-\begin{proof}[Démonstration du théorème~\ref{thm:caracterisation}]
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
+\begin{theorem}\label{thm:caracterisation}
+Pour une construction vérifiant~(H)~:
+\begin{enumerate}
+\item Pour une construction vérifiant~(H), la
+condition~(P) est satisfaite avec la constante~$\rho$ si et seulement si~(E)
+l'est avec cette constante.
+\item Les fonctions $a>0$ vérifiant~(E) sont
+exactement les fonctions $a=\pi/(\rho+u)$ telles que $\rho+u>0$, où
+\[
+u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
+\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
++\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
+\]
+et $v$ est une fonction quelconque des angles. Chacune de ces fonctions~$a$
+est l'aire symbolique d'au moins une construction.
+\end{enumerate}
+\end{theorem}
+\end{tcolorbox}
+
+\begin{proof}[Démonstration du théorème]
 (1) D'après le \colorbox{yellow}{document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$~;
 cette limite est strictement positive, car les trois sinus ne peuvent pas
@@ -825,7 +826,7 @@ s'annuler ensemble pour un triangle. Donc
 $\mathcal{F}/\mathcal{S}=\lambda\mathcal{F}/\lambda\mathcal{S}$ tend vers
 $\lim\lambda\mathcal{F}/\lim\lambda\mathcal{S}$, et (P) est satisfaite avec la
 constante~$\rho$ si et seulement si, pour tout triangle,
-$\lim\lambda\mathcal{F}=\rho\lim\lambda\mathcal{S}$. D'après le théorème~\ref{thm:limite}, cela s'écrit
+$\lim\lambda\mathcal{F}=\rho\lim\lambda\mathcal{S}$. D'après la proposition de la sous-section~\ref{sec:th-limite}, cela s'écrit
 \[
 \frac{\lvert\sin 2B\rvert}{a(A,B,C)}+\frac{\lvert\sin 2C\rvert}{a(B,C,A)}
 +\frac{\lvert\sin 2A\rvert}{a(C,A,B)}
@@ -860,7 +861,7 @@ centre~$O$ de demi-axes $1$ selon $(OA)$ et $b$, d'aire $\pi b=a$.
 \end{proof}
 
 \begin{qabox}{(P) peut-elle être vérifiée avec des aires symboliques non constantes~?}
-Oui. La construction suivante réalise le théorème~\ref{thm:caracterisation} avec une aire symbolique qui dépend du triangle et du sommet~; $O$ est pris pour origine, avec le repère $(A_0;u,v)$ du \colorbox{yellow}{document~0}, \colorbox{yellow}{section~2}.
+Oui. La construction suivante réalise le théorème avec une aire symbolique qui dépend du triangle et du sommet~; $O$ est pris pour origine, avec le repère $(A_0;u,v)$ du \colorbox{yellow}{document~0}, \colorbox{yellow}{section~2}.
 
 \textbf{Construction.} Soient $\varepsilon=0{,}2$ et
 \[
@@ -1013,7 +1014,7 @@ p(t)\,f(t)+p(\sigma t)\,f(\sigma t)+p(\sigma^2 t)\,f(\sigma^2 t)=0 .
 Pour un triangle~$t$ fixé, elle ne porte que sur le triplet
 $\bigl(f(t),f(\sigma t),f(\sigma^2 t)\bigr)$, qui doit appartenir au plan de
 $\mathbb{R}^3$ orthogonal à $\bigl(p(t),p(\sigma t),p(\sigma^2 t)\bigr)$~; la formule
-du point~(2) du théorème~\ref{thm:caracterisation} est la projection orthogonale de
+du point~(2) du théorème est la projection orthogonale de
 $\bigl(v(t),v(\sigma t),v(\sigma^2 t)\bigr)$ sur ce plan
 (figure~\ref{fig:E-orbit}).
 
@@ -1039,7 +1040,7 @@ signifie qu'une forme symbolique plus petite que $\pi/\rho$ en un sommet ($u>0$)
 équilibrée par des formes plus grandes aux autres ($u<0$), en proportion de ces
 aires. Deux choix de~$v$ illustrent la formule. Avec
 $v=\varepsilon\,\lvert\sin 2x\,\sin 2z\rvert\,(x-y)$, $v$ vérifie déjà~(E), la
-fraction est nulle et $f=v$~: c'est la solution de l'encadré qui suit le théorème~\ref{thm:caracterisation}
+fraction est nulle et $f=v$~: c'est la solution de l'encadré qui suit le théorème
 (figure~\ref{fig:E-compensation}). Elle s'annule sur les droites $x=y$,
 $x=\pi/2$ et $z=\pi/2$, mais pas sur la droite $y=\pi/2$, et prend ses plus
 grandes valeurs près des triangles très obtus.
@@ -1064,7 +1065,7 @@ f=x-\lvert\sin 2y\rvert\,\frac{x\,\lvert\sin 2y\rvert+y\,\lvert\sin 2z\rvert+z\,
 $f=v=x$~; au triangle équilatéral, $f=0$, comme l'impose~(E)~; près des formes
 dégénérées où les trois sinus s'annulent ensemble, comme $(\pi/2,\pi/2,0)$, le
 dénominateur devient petit et $f$ varie brutalement. Un $v$ quelconque donne donc
-une solution bien moins régulière que celle de l'encadré qui suit le théorème~\ref{thm:caracterisation}, qui est un
+une solution bien moins régulière que celle de l'encadré qui suit le théorème, qui est un
 choix particulièrement simple puisque $v$ y vérifiait déjà~(E).
 
 \begin{center}
@@ -1144,7 +1145,7 @@ $\pi/\operatorname{Aire}(K_0)-\rho$~; pour une constante~$u$, le membre de
 gauche de~(E) vaut
 $u\,(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert)$, qui
 s'annule si et seulement si $u=0$, c'est-à-dire
-$\rho=\pi/\operatorname{Aire}(K_0)$. On conclut par le théorème~\ref{thm:caracterisation}.
+$\rho=\pi/\operatorname{Aire}(K_0)$. On conclut par le théorème.
 \end{proof}
 
 \begin{remarque}
@@ -1174,14 +1175,14 @@ la limite vaut $1/b$ fois celle de la construction circulaire.
 
 \textbf{Conclusion des exemples.} La limite peut être proportionnelle ou non
 à celle de la construction circulaire, y compris avec des aires symboliques
-variables (encadré qui suit le théorème~\ref{thm:caracterisation}, sous-section~\ref{sec:th-caract}). D'après les théorèmes de la section~\ref{sec:theoremes}, seules
+variables (encadré qui suit le théorème, sous-section~\ref{sec:th-caract}). D'après les théorèmes de la section~\ref{sec:theoremes}, seules
 comptent les aires des formes symboliques, à travers l'équation~(E).
 \end{indraft}
 %%% FIN 4-theoremes
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (document 4, commit e33da0a)
+%%% DEBUT 4-conclusion (document 4, commit 2831bc2)
 \begin{inprogress}
 Quand $\lambda\to+\infty$, la fonctionnelle de toute construction vérifiant~(H)
 ne dépend plus que des aires de ses formes symboliques. Les théorèmes de la
@@ -1190,13 +1191,13 @@ section~\ref{sec:theoremes} conduisent à la classification suivante des constru
 \item \textbf{(H) n'est pas vérifiée.} La construction sort du cadre des
 théorèmes~; la question reste ouverte.
 \item \textbf{(H) est vérifiée.} La limite de $\lambda\mathcal{F}$ ne dépend que
-des aires symboliques (théorème~\ref{thm:limite}).
+des aires symboliques (proposition de la sous-section~\ref{sec:th-limite}).
 \begin{itemize}
 \item \emph{Aire symbolique constante}, par exemple une forme fixe orientée
 par~$(OX)$~: la construction est proportionnelle à~$\mathcal{S}$, avec
 $\rho=\pi/\operatorname{Aire}(K_0)$ (corollaire).
 \item \emph{Aire symbolique variable, solution de~(E)}~: la construction est
-proportionnelle à~$\mathcal{S}$ par compensation (théorème~\ref{thm:caracterisation} et encadré des
+proportionnelle à~$\mathcal{S}$ par compensation (théorème et encadré des
 ellipses à aires compensées).
 \item \emph{Aire symbolique variable, non solution de~(E)}~: la construction
 n'est pas proportionnelle à~$\mathcal{S}$ (remarque, \colorbox{yellow}{sous-sections~2.1} et~2.2).
@@ -1217,7 +1218,7 @@ exemple parce qu'elle oscille.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (document 4, commit e33da0a)
+%%% DEBUT 4-annexe (document 4, commit 2831bc2)
 \section*{Annexe~: visualisations des formes symboliques}
 \addcontentsline{toc}{section}{Annexe~: visualisations des formes symboliques}
 
@@ -1390,9 +1391,9 @@ tailles varient.
 \label{fig:sym-ellipses-fixed}
 \end{figure}
 
-\textbf{Ellipses orientées par $(OA)$ à aires compensées (l'encadré qui suit le théorème~\ref{thm:caracterisation}).}
+\textbf{Ellipses orientées par $(OA)$ à aires compensées (l'encadré qui suit le théorème).}
 Pour cette figure et son animation, le rapport~$b$ est remplacé par le
-rapport~$b_g$ de l'encadré qui suit le théorème~\ref{thm:caracterisation}, avec
+rapport~$b_g$ de l'encadré qui suit le théorème, avec
 $g(x)=\sin\bigl(\tfrac32(x-\tfrac\pi3)\bigr)$ et $\varepsilon=0{,}6$, ce qui rend les
 trois formes symboliques plus distinctes. La forme symbolique en~$A$ est
 l'ellipse de centre~$O_\infty$ de demi-axes $1$ sur~$(OA)$ et $b_g(A,B,C)$~; les
@@ -1406,7 +1407,7 @@ de~$\lambda\mathcal{F}$.
   \fbox{\parbox{0.9\textwidth}{\centering\small
     Figure \texttt{fig\_sym\_ellipses\_compensation.pdf} not yet generated.}}%
 }
-\caption{Ellipses orientées par $(OA)$ à aires compensées, rapport~$b_g$ de l'encadré qui suit le théorème~\ref{thm:caracterisation}, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_compensation.ipynb}{open in Colab}.}
+\caption{Ellipses orientées par $(OA)$ à aires compensées, rapport~$b_g$ de l'encadré qui suit le théorème, triangle $(2\pi/9,4\pi/9,\pi/3)$~: $\lambda=1{,}4$ (à gauche), formes symboliques (à droite). Notebook (animation)~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_compensation.ipynb}{open in Colab}.}
 \label{fig:sym-ellipses-compensation}
 \end{figure}
 \end{indraft}
@@ -1444,13 +1445,13 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{Une famille de fonctionnelles à un paramètre sur les formes de
 triangles~: deux constructions de référence, étude complète}, Zenodo, 2026
 (DOI à compléter).
-%%% DEBUT 4-bib-schneider (document 4, commit e33da0a)
+%%% DEBUT 4-bib-schneider (document 4, commit 2831bc2)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit e33da0a)
+%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit 2831bc2)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes}, forum Bibm@th, décembre~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Résolution dans le cas général $T^n=\mathrm{id}$, y compris lorsque $p$ s'annule.
 %%% FIN 4-bib-bibmath-eq3

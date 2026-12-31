@@ -27,7 +27,7 @@
 \mfgsubtitle{Asymptotic Behaviour and Symbolic Shapes}
 
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
+\newtheorem*{theorem}{Theorem}
 \newtheorem*{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem*{mfgdef}{Definition}
@@ -560,7 +560,7 @@ constructions share it.
 
 \section{Asymptotic theorems}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (Document 4, commit e33da0a)
+%%% DEBUT 4-prolegomenes (Document 4, commit 2831bc2)
 \subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -599,7 +599,7 @@ $K_X^\infty$ has centre~$O_\infty$, its boundary passes through~$X$, and its
 directions are those given by the rule of the construction (for instance, for
 the squares oriented by~$(OA)$, diagonals parallel and perpendicular
 to~$(OA)$). The ``up to rotation'' above refers only to what the area
-determines. The orientation plays no role in Theorem~\ref{thm:limite}, which uses only the
+determines. The orientation plays no role in the proposition of Subsection~\ref{sec:th-limite}, which uses only the
 area.
 \editnote{Direction to study, interest not established: an operator between the
 initial shapes $K_A(1)$, $K_B(1)$, $K_C(1)$ and the symbolic shapes $K_A^\infty$,
@@ -627,7 +627,7 @@ The symbolic shapes of the constructions studied in this document are shown in t
 
 \subsection{Examples and counterexamples of the theorem}
 
-%%% DEBUT 4-theoremes (Document 4, commit e33da0a)
+%%% DEBUT 4-theoremes (Document 4, commit 2831bc2)
 \begin{indraft}
 The three constructions of the boxes of this section are defined in \colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~2}
 (\emph{Examples of constructions}), with the frame $(A_0;u,v)$ and the
@@ -653,24 +653,6 @@ for every triangle,
 \]
 \end{itemize}
 
-\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
-\begin{theorem}[Main theorem]\label{thm:caracterisation}
-For a construction satisfying~(H):
-\begin{enumerate}
-\item For a construction satisfying~(H), condition~(P)
-holds with the constant~$\rho$ if and only if~(E) holds with this constant.
-\item The functions $a>0$ satisfying~(E) are exactly
-the functions $a=\pi/(\rho+u)$ with $\rho+u>0$, where
-\[
-u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
-\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
-+\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
-\]
-and $v$ is an arbitrary function of the angles. Each of these functions~$a$ is
-the symbolic area of at least one construction.
-\end{enumerate}
-\end{theorem}
-\end{tcolorbox}
 \end{indraft}
 
 \subsection{Limit}\label{sec:th-limite}
@@ -709,7 +691,7 @@ A homothety of ratio~$s$ multiplies areas by~$s^2$, which gives both
 inequalities.
 \end{proof}
 
-\begin{theorem}[Limit]\label{thm:limite}
+\begin{proposition}\label{thm:limite}
 For every construction satisfying~(H) and every
 triangle~$T$,
 \[
@@ -717,7 +699,7 @@ triangle~$T$,
 =\frac{\lvert\sin 2B\rvert}{2a(A,B,C)}+\frac{\lvert\sin 2C\rvert}{2a(B,C,A)}
 +\frac{\lvert\sin 2A\rvert}{2a(C,A,B)} .
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 We treat the vertex~$A$; $B$ and $C$ follow by circular permutation. The
@@ -793,14 +775,33 @@ depending on how the vertices are named.
 \subsection{Characterization}\label{sec:th-caract}
 
 \begin{indraft}
-\begin{proof}[Proof of Theorem~\ref{thm:caracterisation}]
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
+\begin{theorem}\label{thm:caracterisation}
+For a construction satisfying~(H):
+\begin{enumerate}
+\item For a construction satisfying~(H), condition~(P)
+holds with the constant~$\rho$ if and only if~(E) holds with this constant.
+\item The functions $a>0$ satisfying~(E) are exactly
+the functions $a=\pi/(\rho+u)$ with $\rho+u>0$, where
+\[
+u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
+\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
++\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
+\]
+and $v$ is an arbitrary function of the angles. Each of these functions~$a$ is
+the symbolic area of at least one construction.
+\end{enumerate}
+\end{theorem}
+\end{tcolorbox}
+
+\begin{proof}[Proof of the theorem]
 (1) By \colorbox{yellow}{Document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$; this
 limit is positive, since the three sines cannot vanish together for a
 triangle. Hence $\mathcal{F}/\mathcal{S}=\lambda\mathcal{F}/\lambda\mathcal{S}$
 tends to $\lim\lambda\mathcal{F}/\lim\lambda\mathcal{S}$, and (P) holds with
 the constant~$\rho$ if and only if, for every triangle,
-$\lim\lambda\mathcal{F}=\rho\lim\lambda\mathcal{S}$. By Theorem~\ref{thm:limite}, this reads
+$\lim\lambda\mathcal{F}=\rho\lim\lambda\mathcal{S}$. By the proposition of Subsection~\ref{sec:th-limite}, this reads
 \[
 \frac{\lvert\sin 2B\rvert}{a(A,B,C)}+\frac{\lvert\sin 2C\rvert}{a(B,C,A)}
 +\frac{\lvert\sin 2A\rvert}{a(C,A,B)}
@@ -836,7 +837,7 @@ with semi-axes $1$ along $(OA)$ and $b$, whose area is $\pi b=a$.
 \end{proof}
 
 \begin{qabox}{Can (P) hold with symbolic areas that are not constant?}
-Yes. The following construction realizes Theorem~\ref{thm:caracterisation} with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of \colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~2}.
+Yes. The following construction realizes the theorem with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of \colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~2}.
 
 \textbf{Construction.} Let $\varepsilon=0.2$ and
 \[
@@ -986,7 +987,7 @@ p(t)\,f(t)+p(\sigma t)\,f(\sigma t)+p(\sigma^2 t)\,f(\sigma^2 t)=0 .
 For a fixed triangle~$t$, it only involves the triplet
 $\bigl(f(t),f(\sigma t),f(\sigma^2 t)\bigr)$, which must lie in the plane of
 $\mathbb{R}^3$ orthogonal to $\bigl(p(t),p(\sigma t),p(\sigma^2 t)\bigr)$; the formula
-of point~(2) of Theorem~\ref{thm:caracterisation} is the orthogonal projection of $\bigl(v(t),v(\sigma t),v(\sigma^2 t)\bigr)$
+of point~(2) of the theorem is the orthogonal projection of $\bigl(v(t),v(\sigma t),v(\sigma^2 t)\bigr)$
 onto this plane (Figure~\ref{fig:E-orbit}).
 
 \begin{center}
@@ -1011,7 +1012,7 @@ compensation means that a symbolic shape smaller than $\pi/\rho$ at one vertex
 ($u>0$) is balanced by larger ones at the others ($u<0$), in proportion to these
 areas. Two choices of~$v$ illustrate the formula. With
 $v=\varepsilon\,\lvert\sin 2x\,\sin 2z\rvert\,(x-y)$, $v$ already satisfies~(E), the
-fraction vanishes and $f=v$: this is the solution of the box following Theorem~\ref{thm:caracterisation}
+fraction vanishes and $f=v$: this is the solution of the box following the theorem
 (Figure~\ref{fig:E-compensation}). It vanishes on the lines $x=y$, $x=\pi/2$ and
 $z=\pi/2$, but not on the line $y=\pi/2$, and takes its largest values near very
 obtuse triangles.
@@ -1036,7 +1037,7 @@ f=x-\lvert\sin 2y\rvert\,\frac{x\,\lvert\sin 2y\rvert+y\,\lvert\sin 2z\rvert+z\,
 at the equilateral triangle, $f=0$, as (E) requires; near the degenerate shapes
 where the three sines vanish together, such as $(\pi/2,\pi/2,0)$, the denominator
 becomes small and $f$ varies sharply. A generic~$v$ thus gives a solution much
-less regular than the one of the box following Theorem~\ref{thm:caracterisation}, which is a particularly simple
+less regular than the one of the box following the theorem, which is a particularly simple
 choice since $v$ already satisfied~(E).
 
 \begin{center}
@@ -1144,14 +1145,14 @@ is $1/b$ times that of the circular construction.
 
 \textbf{Conclusion of the examples.} The limit may or may not be proportional
 to that of the circular construction, including with symbolic areas that vary
-(box following Theorem~\ref{thm:caracterisation} in Subsection~\ref{sec:th-caract}). By the theorems of Section~\ref{sec:theoremes}, only the areas of the symbolic
+(box following the theorem in Subsection~\ref{sec:th-caract}). By the theorems of Section~\ref{sec:theoremes}, only the areas of the symbolic
 shapes matter, through equation~(E).
 \end{indraft}
 %%% FIN 4-theoremes
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (Document 4, commit e33da0a)
+%%% DEBUT 4-conclusion (Document 4, commit 2831bc2)
 \begin{inprogress}
 As $\lambda\to+\infty$, the functional of every construction satisfying~(H)
 depends only on the areas of its symbolic shapes. The theorems of Section~\ref{sec:theoremes}
@@ -1160,13 +1161,13 @@ lead to the following classification of the constructions.
 \item \textbf{(H) does not hold.} The construction is outside the scope of the
 theorems; the question remains open.
 \item \textbf{(H) holds.} The limit of $\lambda\mathcal{F}$ depends only on the
-symbolic areas (Theorem~\ref{thm:limite}).
+symbolic areas (proposition of Subsection~\ref{sec:th-limite}).
 \begin{itemize}
 \item \emph{Constant symbolic area}, for instance a fixed shape oriented
 by~$(OX)$: the construction is proportional to~$\mathcal{S}$, with
 $\rho=\pi/\operatorname{Area}(K_0)$ (corollary).
 \item \emph{Varying symbolic area, solution of~(E)}: the construction is
-proportional to~$\mathcal{S}$ through compensation (Theorem~\ref{thm:caracterisation} and the box of
+proportional to~$\mathcal{S}$ through compensation (the theorem and the box of
 the compensating ellipses).
 \item \emph{Varying symbolic area, not a solution of~(E)}: the construction
 is not proportional to~$\mathcal{S}$ (remark, \colorbox{yellow}{Subsections~2.1} and~2.2).
@@ -1187,7 +1188,7 @@ studied.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (Document 4, commit e33da0a)
+%%% DEBUT 4-annexe (Document 4, commit 2831bc2)
 \section*{Appendix: visualizations of the symbolic shapes}
 \addcontentsline{toc}{section}{Appendix: visualizations of the symbolic shapes}
 
@@ -1357,9 +1358,9 @@ with the sides of the triangle and their sizes change.
 \label{fig:sym-ellipses-fixed}
 \end{figure}
 
-\textbf{Ellipses oriented by $(OA)$ with compensating areas (the box following Theorem~\ref{thm:caracterisation}).}
+\textbf{Ellipses oriented by $(OA)$ with compensating areas (the box following the theorem).}
 For this figure and its animation, the ratio~$b$ is replaced by the ratio~$b_g$
-of the question box following Theorem~\ref{thm:caracterisation}, with
+of the question box following the theorem, with
 $g(x)=\sin\bigl(\tfrac32(x-\tfrac\pi3)\bigr)$ and $\varepsilon=0.6$, which makes the
 three symbolic shapes more distinct. The symbolic shape at~$A$ is the ellipse of
 centre~$O_\infty$ with semi-axes $1$ along~$(OA)$ and $b_g(A,B,C)$; the deviations
@@ -1372,7 +1373,7 @@ from the unit disc still compensate in the limit of~$\lambda\mathcal{F}$.
   \fbox{\parbox{0.9\textwidth}{\centering\small
     Figure \texttt{fig\_sym\_ellipses\_compensation.pdf} not yet generated.}}%
 }
-\caption{Ellipses oriented by $(OA)$ with compensating areas, ratio~$b_g$ of the question box following Theorem~\ref{thm:caracterisation}, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_compensation.ipynb}{open in Colab}.}
+\caption{Ellipses oriented by $(OA)$ with compensating areas, ratio~$b_g$ of the question box following the theorem, triangle $(2\pi/9,4\pi/9,\pi/3)$: $\lambda=1.4$ (left), symbolic shapes (right). Notebook (animation): \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/4-asymptotic-theorem/notebooks/animations/anim_sym_ellipses_compensation.ipynb}{open in Colab}.}
 \label{fig:sym-ellipses-compensation}
 \end{figure}
 \end{indraft}
@@ -1410,13 +1411,13 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{A One-Parameter Family of Functionals on Triangle Shapes:
 Two Reference Constructions, Complete Study}, Zenodo, 2026 (DOI to be
 added).
-%%% DEBUT 4-bib-schneider (Document 4, commit e33da0a)
+%%% DEBUT 4-bib-schneider (Document 4, commit 2831bc2)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (Document 4, commit e33da0a)
+%%% DEBUT 4-bib-bibmath-eq3 (Document 4, commit 2831bc2)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes} (in French), Bibm@th forum, December~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Solution in the general case $T^n=\mathrm{id}$, including when $p$ vanishes.
 %%% FIN 4-bib-bibmath-eq3

@@ -109,7 +109,7 @@ fonctionnelle = bloc('0-fonctionnelle', changer(
 
 
 # ---------- Document 4 ----------
-TH = [(r'théorème~1', r'théorème~\ref{thm:caracterisation}'), (r'théorème~2', r'théorème~\ref{thm:limite}')]
+TH = [(r'proposition de la sous-section~2.1', r'proposition de la sous-section~\ref{sec:th-limite}')]
 
 
 def th(t):
@@ -131,8 +131,8 @@ theoremes = changer(
     (r'\subsection{Limite}', r'\subsection{Limite}\label{sec:th-limite}', 1),
     (r'\subsection{Caractérisation}', r'\subsection{Caractérisation}\label{sec:th-caract}', 1),
     (r'\subsection{Aire constante}', r'\subsection{Aire constante}\label{sec:aire-constante}', 1),
-    (r'\begin{theorem}[Limite]', r'\begin{theorem}[Limite]\label{thm:limite}', 1),
-    (r'\begin{theorem}[Théorème principal]', r'\begin{theorem}[Théorème principal]\label{thm:caracterisation}', 1),
+    (r'\begin{proposition}' + '\n' + r'Pour toute construction', r'\begin{proposition}\label{thm:limite}' + '\n' + r'Pour toute construction', 1),
+    (r'\begin{theorem}' + '\n', r'\begin{theorem}\label{thm:caracterisation}' + '\n', 1),
     ('(sous-section~2.1)', r'(sous-section~\ref{sec:th-limite})', 1),
     ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 3),
     ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),

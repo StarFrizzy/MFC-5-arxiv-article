@@ -97,7 +97,7 @@ fonctionnelle = bloc('0-fonctionnelle', changer(
 
 
 # ---------- Document 4 ----------
-TH = [(r'Theorem~1', r'Theorem~\ref{thm:caracterisation}'), (r'Theorem~2', r'Theorem~\ref{thm:limite}')]
+TH = [(r'proposition of Subsection~2.1', r'proposition of Subsection~\ref{sec:th-limite}')]
 
 
 def th(t):
@@ -119,8 +119,8 @@ theoremes = changer(
     (r'\subsection{Limit}', r'\subsection{Limit}\label{sec:th-limite}', 1),
     (r'\subsection{Characterization}', r'\subsection{Characterization}\label{sec:th-caract}', 1),
     (r'\subsection{Constant area}', r'\subsection{Constant area}\label{sec:aire-constante}', 1),
-    (r'\begin{theorem}[Limit]', r'\begin{theorem}[Limit]\label{thm:limite}', 1),
-    (r'\begin{theorem}[Main theorem]', r'\begin{theorem}[Main theorem]\label{thm:caracterisation}', 1),
+    (r'\begin{proposition}' + '\n' + r'For every construction', r'\begin{proposition}\label{thm:limite}' + '\n' + r'For every construction', 1),
+    (r'\begin{theorem}' + '\n', r'\begin{theorem}\label{thm:caracterisation}' + '\n', 1),
     ('(Subsection~2.1)', r'(Subsection~\ref{sec:th-limite})', 1),
     ('Subsection~2.2)', r'Subsection~\ref{sec:th-caract})', 3),
     ('By the theorems of Section~2,', r'By the theorems of Section~\ref{sec:theoremes},', 1),
