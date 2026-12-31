@@ -149,7 +149,27 @@ m = re.search(r'\n(%[^\n]*\n)*\\begin\{thebibliography\}\{9\}\n(.*?)\\end\{thebi
 propres = m.group(2) if m else ''
 if m:
     principal = principal[:m.start()] + '\n' + principal[m.end():]
-biblio = bloc('0-bibliographie', b0) + bloc('4-bibliographie', b4) + propres + r'\end{thebibliography}' + '\n'
+biblio = '@@BIBLIO@@\n'  # remplie après l'assemblage, dans l'ordre des citations
+
+
+def entrees(t, src):
+    """Entrées \\bibitem de t : liste de (clé, source, texte de l'entrée)."""
+    t = re.sub(r'\\begin\{thebibliography\}\{[^}]*\}\n?', '', t)
+    morceaux = re.split(r'(?=\\bibitem\{)', t)
+    return [(re.match(r'\\bibitem\{([^}]*)\}', m).group(1), src, m.rstrip('\n') + '\n')
+            for m in morceaux if m.startswith('\\bibitem')]
+
+
+def ordonner(tex, liste):
+    """Range les entrées dans l'ordre de leur première citation dans tex ; les autres à la fin."""
+    ordre = []
+    for m in re.finditer(r'\\cite(?:\[[^\]]*\])?\{([^}]*)\}', tex[:tex.index('@@BIBLIO@@')]):
+        for k in m.group(1).split(','):
+            k = k.strip()
+            if k not in ordre:
+                ordre.append(k)
+    rang = {k: i for i, k in enumerate(ordre)}
+    return sorted(liste, key=lambda e: rang.get(e[0], len(ordre)))
 
 
 # ---------- Remplissage du fichier principal ----------
@@ -179,6 +199,14 @@ tex = changer(
     (attente('Conclusion'), theoremes + '\n\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
      + '\n\\printeditnotes', 1))
 
+
+# Bibliographie dans l'ordre des citations ; chaque entrée recopiée d'un document forme un passage contrôlé.
+liste = ordonner(tex, entrees(b0, '0') + entrees(b4, '4') + entrees(propres, 'p'))
+biblio = '\\begin{thebibliography}{9}\n'
+for cle, src, texte in liste:
+    biblio += texte if src == 'p' else bloc(src + '-bib-' + cle, texte)
+biblio += '\\end{thebibliography}\n'
+tex = tex.replace('@@BIBLIO@@\n', biblio, 1)
 
 shutil.rmtree(REF, ignore_errors=True)  # retire les passages de références périmés
 os.makedirs(REF)
