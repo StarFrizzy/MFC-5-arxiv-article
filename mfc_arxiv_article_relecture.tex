@@ -54,6 +54,9 @@ To be written once Documents 0 to 4 are complete.
 \pagestyle{mfcpath}
 \renewcommand{\sectionmark}[1]{\markright{#1}}% first-level section title (without number), the first one on the page, at bottom left
 \renewcommand{\subsectionmark}[1]{}
+% unnumbered sections (appendix, references) also put their title at bottom left
+\NewCommandCopy\mfcsection\section
+\RenewDocumentCommand\section{s o m}{\IfBooleanTF{#1}{\mfcsection*{#3}\markright{#3}}{\IfNoValueTF{#2}{\mfcsection{#3}}{\mfcsection[#2]{#3}}}}
 \section{Notation}
 
 %%% DEBUT 1-notations (Document 1, commit 7b08f81)

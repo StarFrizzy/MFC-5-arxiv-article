@@ -75,6 +75,9 @@ sur les formes de triangles}
 \pagestyle{mfcpath}
 \renewcommand{\sectionmark}[1]{\markright{#1}}% titre (sans numéro) de la section de premier niveau, la première de la page, en bas à gauche
 \renewcommand{\subsectionmark}[1]{}
+% les sections sans numéro (annexe, références) mettent aussi leur titre en bas à gauche
+\NewCommandCopy\mfcsection\section
+\RenewDocumentCommand\section{s o m}{\IfBooleanTF{#1}{\mfcsection*{#3}\markright{#3}}{\IfNoValueTF{#2}{\mfcsection{#3}}{\mfcsection[#2]{#3}}}}
 \section{Notations}
 
 %%% DEBUT 1-notations (document 1, commit 7b08f81)
