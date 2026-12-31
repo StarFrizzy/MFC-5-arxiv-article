@@ -581,7 +581,7 @@ détermine quelles constructions le partagent.
 
 \section{Théorèmes asymptotiques}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (document 4, commit fbbcce8)
+%%% DEBUT 4-prolegomenes (document 4, commit eee6828)
 \subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -631,6 +631,71 @@ $K_A(1)$, $K_B(1)$, $K_C(1)$ et les formes symboliques $K_A^\infty$, $K_B^\infty
 Les constructions par un convexe~$K_0$ orientées par~$(OX)$ sont définies dans le
 \colorbox{yellow}{document~0}, \colorbox{yellow}{sous-section~2.6}.
 
+Pour une construction et un triangle $T$, on considère la condition
+suivante.
+\begin{itemize}
+\item[(H)] Pour chaque sommet~$X$, $K_X(\lambda)/\lambda$ converge au sens de
+la distance de Hausdorff, quand $\lambda\to+\infty$, vers un convexe
+compact~$K_X^\infty$ d'intérieur non vide, la forme symbolique en~$X$.
+\end{itemize}
+On note $a(A,B,C)=\operatorname{Aire}(K_A^\infty)$. Par compatibilité avec les permutations circulaires, l'aire symbolique en~$B$ est
+$a(B,C,A)$ et l'aire symbolique en~$C$ est $a(C,A,B)$~; (H) s'entend
+pour tout triangle.
+\end{indraft}
+
+Les formes symboliques des constructions étudiées dans ce document sont représentées en annexe.
+%%% FIN 4-prolegomenes
+
+\subsection{Exemples et contre-exemples du théorème}
+
+%%% DEBUT 4-theoremes (document 4, commit eee6828)
+\begin{indraft}
+Les trois constructions des encadrés de cette section sont définies dans le \colorbox{yellow}{document~0},
+\colorbox{yellow}{section~2} (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
+coordonnées $x(\lambda)$, $y(\lambda)$ de $A'-A_0$ qui y sont introduits~; $O$
+est pris pour origine. Pour toute construction, l'aire radiale vaut
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$~: son calcul
+dans le \colorbox{yellow}{document~2} ne fait intervenir que $O$, $A$, $A'$ et~$C$, et non les
+formes~$K$. Il en va de même en $B$ et $C$ par permutation circulaire.
+\end{indraft}
+
+\begin{indraft}
+Pour une construction vérifiant~(H) et un triangle $T$, on considère les
+conditions suivantes.
+\begin{itemize}
+\item[(P)] Il existe une constante $\rho>0$, la même pour tous les triangles,
+telle que $\mathcal{F}(T,\lambda)/\mathcal{S}(T,\lambda)\to\rho$ quand
+$\lambda\to+\infty$.
+\item[(E)] Avec $u=\pi/a-\rho$,
+pour tout triangle,
+\[
+\lvert\sin 2B\rvert\,u(A,B,C)+\lvert\sin 2C\rvert\,u(B,C,A)
++\lvert\sin 2A\rvert\,u(C,A,B)=0 .
+\]
+\end{itemize}
+
+\begin{theorem}[Théorème principal]\label{thm:caracterisation}
+Pour une construction vérifiant~(H)~:
+\begin{enumerate}
+\item Pour une construction vérifiant~(H), la
+condition~(P) est satisfaite avec la constante~$\rho$ si et seulement si~(E)
+l'est avec cette constante.
+\item Les fonctions $a>0$ vérifiant~(E) sont
+exactement les fonctions $a=\pi/(\rho+u)$ telles que $\rho+u>0$, où
+\[
+u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
+\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
++\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
+\]
+et $v$ est une fonction quelconque des angles. Chacune de ces fonctions~$a$
+est l'aire symbolique d'au moins une construction.
+\end{enumerate}
+\end{theorem}
+\end{indraft}
+
+\subsection{Limite}\label{sec:th-limite}
+
+\begin{indraft}
 \begin{lemme}
 Soit $K$ un convexe compact contenant un disque $c+rD$, où $D$ est le disque
 unité fermé et $r>0$, et soit $L$ un convexe compact tel que
@@ -665,37 +730,6 @@ Une homothétie de rapport~$s$ multiplie les aires par~$s^2$, d'où les deux
 inégalités.
 \end{proof}
 
-Pour une construction et un triangle $T$, on considère la condition
-suivante.
-\begin{itemize}
-\item[(H)] Pour chaque sommet~$X$, $K_X(\lambda)/\lambda$ converge au sens de
-la distance de Hausdorff, quand $\lambda\to+\infty$, vers un convexe
-compact~$K_X^\infty$ d'intérieur non vide, la forme symbolique en~$X$.
-\end{itemize}
-On note $a(A,B,C)=\operatorname{Aire}(K_A^\infty)$. Par compatibilité avec les permutations circulaires, l'aire symbolique en~$B$ est
-$a(B,C,A)$ et l'aire symbolique en~$C$ est $a(C,A,B)$~; (H) s'entend
-pour tout triangle.
-\end{indraft}
-
-Les formes symboliques des constructions étudiées dans ce document sont représentées en annexe.
-%%% FIN 4-prolegomenes
-
-\subsection{Exemples et contre-exemples du théorème}
-
-%%% DEBUT 4-theoremes (document 4, commit fbbcce8)
-\begin{indraft}
-Les trois constructions des encadrés de cette section sont définies dans le \colorbox{yellow}{document~0},
-\colorbox{yellow}{section~2} (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
-coordonnées $x(\lambda)$, $y(\lambda)$ de $A'-A_0$ qui y sont introduits~; $O$
-est pris pour origine. Pour toute construction, l'aire radiale vaut
-$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$~: son calcul
-dans le \colorbox{yellow}{document~2} ne fait intervenir que $O$, $A$, $A'$ et~$C$, et non les
-formes~$K$. Il en va de même en $B$ et $C$ par permutation circulaire.
-\end{indraft}
-
-\subsection{Limite}\label{sec:th-limite}
-
-\begin{indraft}
 \begin{theorem}[Limite]\label{thm:limite}
 Pour toute construction vérifiant~(H) et tout
 triangle~$T$,
@@ -781,39 +815,7 @@ $0{,}414$ selon le nommage des sommets.
 \subsection{Caractérisation}\label{sec:th-caract}
 
 \begin{indraft}
-Pour une construction vérifiant~(H) et un triangle $T$, on considère les
-conditions suivantes.
-\begin{itemize}
-\item[(P)] Il existe une constante $\rho>0$, la même pour tous les triangles,
-telle que $\mathcal{F}(T,\lambda)/\mathcal{S}(T,\lambda)\to\rho$ quand
-$\lambda\to+\infty$.
-\item[(E)] Avec $u=\pi/a-\rho$,
-pour tout triangle,
-\[
-\lvert\sin 2B\rvert\,u(A,B,C)+\lvert\sin 2C\rvert\,u(B,C,A)
-+\lvert\sin 2A\rvert\,u(C,A,B)=0 .
-\]
-\end{itemize}
-
-\begin{theorem}[Caractérisation]\label{thm:caracterisation}
-Pour une construction vérifiant~(H)~:
-\begin{enumerate}
-\item Pour une construction vérifiant~(H), la
-condition~(P) est satisfaite avec la constante~$\rho$ si et seulement si~(E)
-l'est avec cette constante.
-\item Les fonctions $a>0$ vérifiant~(E) sont
-exactement les fonctions $a=\pi/(\rho+u)$ telles que $\rho+u>0$, où
-\[
-u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
-\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
-+\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
-\]
-et $v$ est une fonction quelconque des angles. Chacune de ces fonctions~$a$
-est l'aire symbolique d'au moins une construction.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
+\begin{proof}[Démonstration du théorème~\ref{thm:caracterisation}]
 (1) D'après le \colorbox{yellow}{document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$~;
 cette limite est strictement positive, car les trois sinus ne peuvent pas
@@ -1177,7 +1179,7 @@ comptent les aires des formes symboliques, à travers l'équation~(E).
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (document 4, commit fbbcce8)
+%%% DEBUT 4-conclusion (document 4, commit eee6828)
 \begin{inprogress}
 Quand $\lambda\to+\infty$, la fonctionnelle de toute construction vérifiant~(H)
 ne dépend plus que des aires de ses formes symboliques. Les théorèmes de la
@@ -1213,7 +1215,7 @@ exemple parce qu'elle oscille.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (document 4, commit fbbcce8)
+%%% DEBUT 4-annexe (document 4, commit eee6828)
 \section*{Annexe~: visualisations des formes symboliques}
 \addcontentsline{toc}{section}{Annexe~: visualisations des formes symboliques}
 
@@ -1440,13 +1442,13 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{Une famille de fonctionnelles à un paramètre sur les formes de
 triangles~: deux constructions de référence, étude complète}, Zenodo, 2026
 (DOI à compléter).
-%%% DEBUT 4-bib-schneider (document 4, commit fbbcce8)
+%%% DEBUT 4-bib-schneider (document 4, commit eee6828)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit fbbcce8)
+%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit eee6828)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes}, forum Bibm@th, décembre~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Résolution dans le cas général $T^n=\mathrm{id}$, y compris lorsque $p$ s'annule.
 %%% FIN 4-bib-bibmath-eq3

@@ -109,7 +109,7 @@ fonctionnelle = bloc('0-fonctionnelle', changer(
 
 
 # ---------- Document 4 ----------
-TH = [(r'théorème~1', r'théorème~\ref{thm:limite}'), (r'théorème~2', r'théorème~\ref{thm:caracterisation}')]
+TH = [(r'théorème~1', r'théorème~\ref{thm:caracterisation}'), (r'théorème~2', r'théorème~\ref{thm:limite}')]
 
 
 def th(t):
@@ -132,7 +132,7 @@ theoremes = changer(
     (r'\subsection{Caractérisation}', r'\subsection{Caractérisation}\label{sec:th-caract}', 1),
     (r'\subsection{Aire constante}', r'\subsection{Aire constante}\label{sec:aire-constante}', 1),
     (r'\begin{theorem}[Limite]', r'\begin{theorem}[Limite]\label{thm:limite}', 1),
-    (r'\begin{theorem}[Caractérisation]', r'\begin{theorem}[Caractérisation]\label{thm:caracterisation}', 1),
+    (r'\begin{theorem}[Théorème principal]', r'\begin{theorem}[Théorème principal]\label{thm:caracterisation}', 1),
     ('(sous-section~2.1)', r'(sous-section~\ref{sec:th-limite})', 1),
     ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 3),
     ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),

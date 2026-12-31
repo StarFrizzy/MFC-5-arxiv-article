@@ -560,7 +560,7 @@ constructions share it.
 
 \section{Asymptotic theorems}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (Document 4, commit fbbcce8)
+%%% DEBUT 4-prolegomenes (Document 4, commit eee6828)
 \subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -611,6 +611,69 @@ $K_B^\infty$, $K_C^\infty$.}
 Constructions by a convex set~$K_0$ oriented by~$(OX)$ are defined in
 \colorbox{yellow}{Document~0}, \colorbox{yellow}{Subsection~2.6}.
 
+For a construction and a triangle $T$, we consider the following condition.
+\begin{itemize}
+\item[(H)] For each vertex~$X$, $K_X(\lambda)/\lambda$ converges in Hausdorff
+distance, as $\lambda\to+\infty$, to a compact convex set~$K_X^\infty$ with
+non-empty interior, the symbolic shape at~$X$.
+\end{itemize}
+We write $a(A,B,C)=\operatorname{Area}(K_A^\infty)$. By compatibility with circular permutations, the symbolic area at~$B$ is
+$a(B,C,A)$ and the symbolic area at~$C$ is $a(C,A,B)$; (H) is
+understood for every triangle.
+\end{indraft}
+
+The symbolic shapes of the constructions studied in this document are shown in the appendix.
+%%% FIN 4-prolegomenes
+
+\subsection{Examples and counterexamples of the theorem}
+
+%%% DEBUT 4-theoremes (Document 4, commit eee6828)
+\begin{indraft}
+The three constructions of the boxes of this section are defined in \colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~2}
+(\emph{Examples of constructions}), with the frame $(A_0;u,v)$ and the
+coordinates $x(\lambda)$, $y(\lambda)$ of $A'-A_0$ introduced there; $O$ is
+taken as origin. For every construction, the radial area is
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$: its
+computation in \colorbox{yellow}{Document~2} involves only $O$, $A$, $A'$ and~$C$, not the
+shapes~$K$. The same holds at $B$ and $C$ by circular permutation.
+\end{indraft}
+
+\begin{indraft}
+For a construction satisfying~(H) and a triangle $T$, we consider the
+following conditions.
+\begin{itemize}
+\item[(P)] There exists a constant $\rho>0$, the same for all triangles, such
+that $\mathcal{F}(T,\lambda)/\mathcal{S}(T,\lambda)\to\rho$ as
+$\lambda\to+\infty$.
+\item[(E)] With $u=\pi/a-\rho$,
+for every triangle,
+\[
+\lvert\sin 2B\rvert\,u(A,B,C)+\lvert\sin 2C\rvert\,u(B,C,A)
++\lvert\sin 2A\rvert\,u(C,A,B)=0 .
+\]
+\end{itemize}
+
+\begin{theorem}[Main theorem]\label{thm:caracterisation}
+For a construction satisfying~(H):
+\begin{enumerate}
+\item For a construction satisfying~(H), condition~(P)
+holds with the constant~$\rho$ if and only if~(E) holds with this constant.
+\item The functions $a>0$ satisfying~(E) are exactly
+the functions $a=\pi/(\rho+u)$ with $\rho+u>0$, where
+\[
+u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
+\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
++\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
+\]
+and $v$ is an arbitrary function of the angles. Each of these functions~$a$ is
+the symbolic area of at least one construction.
+\end{enumerate}
+\end{theorem}
+\end{indraft}
+
+\subsection{Limit}\label{sec:th-limite}
+
+\begin{indraft}
 \begin{lemma}
 Let $K$ be a compact convex set containing a disc $c+rD$, where $D$ is the
 closed unit disc and $r>0$, and let $L$ be a compact convex set with
@@ -644,36 +707,6 @@ A homothety of ratio~$s$ multiplies areas by~$s^2$, which gives both
 inequalities.
 \end{proof}
 
-For a construction and a triangle $T$, we consider the following condition.
-\begin{itemize}
-\item[(H)] For each vertex~$X$, $K_X(\lambda)/\lambda$ converges in Hausdorff
-distance, as $\lambda\to+\infty$, to a compact convex set~$K_X^\infty$ with
-non-empty interior, the symbolic shape at~$X$.
-\end{itemize}
-We write $a(A,B,C)=\operatorname{Area}(K_A^\infty)$. By compatibility with circular permutations, the symbolic area at~$B$ is
-$a(B,C,A)$ and the symbolic area at~$C$ is $a(C,A,B)$; (H) is
-understood for every triangle.
-\end{indraft}
-
-The symbolic shapes of the constructions studied in this document are shown in the appendix.
-%%% FIN 4-prolegomenes
-
-\subsection{Examples and counterexamples of the theorem}
-
-%%% DEBUT 4-theoremes (Document 4, commit fbbcce8)
-\begin{indraft}
-The three constructions of the boxes of this section are defined in \colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~2}
-(\emph{Examples of constructions}), with the frame $(A_0;u,v)$ and the
-coordinates $x(\lambda)$, $y(\lambda)$ of $A'-A_0$ introduced there; $O$ is
-taken as origin. For every construction, the radial area is
-$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$: its
-computation in \colorbox{yellow}{Document~2} involves only $O$, $A$, $A'$ and~$C$, not the
-shapes~$K$. The same holds at $B$ and $C$ by circular permutation.
-\end{indraft}
-
-\subsection{Limit}\label{sec:th-limite}
-
-\begin{indraft}
 \begin{theorem}[Limit]\label{thm:limite}
 For every construction satisfying~(H) and every
 triangle~$T$,
@@ -758,38 +791,7 @@ depending on how the vertices are named.
 \subsection{Characterization}\label{sec:th-caract}
 
 \begin{indraft}
-For a construction satisfying~(H) and a triangle $T$, we consider the
-following conditions.
-\begin{itemize}
-\item[(P)] There exists a constant $\rho>0$, the same for all triangles, such
-that $\mathcal{F}(T,\lambda)/\mathcal{S}(T,\lambda)\to\rho$ as
-$\lambda\to+\infty$.
-\item[(E)] With $u=\pi/a-\rho$,
-for every triangle,
-\[
-\lvert\sin 2B\rvert\,u(A,B,C)+\lvert\sin 2C\rvert\,u(B,C,A)
-+\lvert\sin 2A\rvert\,u(C,A,B)=0 .
-\]
-\end{itemize}
-
-\begin{theorem}[Characterization]\label{thm:caracterisation}
-For a construction satisfying~(H):
-\begin{enumerate}
-\item For a construction satisfying~(H), condition~(P)
-holds with the constant~$\rho$ if and only if~(E) holds with this constant.
-\item The functions $a>0$ satisfying~(E) are exactly
-the functions $a=\pi/(\rho+u)$ with $\rho+u>0$, where
-\[
-u(A,B,C)=v(A,B,C)-\lvert\sin 2B\rvert\,
-\frac{\lvert\sin 2B\rvert\,v(A,B,C)+\lvert\sin 2C\rvert\,v(B,C,A)
-+\lvert\sin 2A\rvert\,v(C,A,B)}{\sin^2 2A+\sin^2 2B+\sin^2 2C}
-\]
-and $v$ is an arbitrary function of the angles. Each of these functions~$a$ is
-the symbolic area of at least one construction.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:caracterisation}]
 (1) By \colorbox{yellow}{Document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$; this
 limit is positive, since the three sines cannot vanish together for a
@@ -1147,7 +1149,7 @@ shapes matter, through equation~(E).
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (Document 4, commit fbbcce8)
+%%% DEBUT 4-conclusion (Document 4, commit eee6828)
 \begin{inprogress}
 As $\lambda\to+\infty$, the functional of every construction satisfying~(H)
 depends only on the areas of its symbolic shapes. The theorems of Section~\ref{sec:theoremes}
@@ -1183,7 +1185,7 @@ studied.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (Document 4, commit fbbcce8)
+%%% DEBUT 4-annexe (Document 4, commit eee6828)
 \section*{Appendix: visualizations of the symbolic shapes}
 \addcontentsline{toc}{section}{Appendix: visualizations of the symbolic shapes}
 
@@ -1406,13 +1408,13 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{A One-Parameter Family of Functionals on Triangle Shapes:
 Two Reference Constructions, Complete Study}, Zenodo, 2026 (DOI to be
 added).
-%%% DEBUT 4-bib-schneider (Document 4, commit fbbcce8)
+%%% DEBUT 4-bib-schneider (Document 4, commit eee6828)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (Document 4, commit fbbcce8)
+%%% DEBUT 4-bib-bibmath-eq3 (Document 4, commit eee6828)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes} (in French), Bibm@th forum, December~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Solution in the general case $T^n=\mathrm{id}$, including when $p$ vanishes.
 %%% FIN 4-bib-bibmath-eq3
