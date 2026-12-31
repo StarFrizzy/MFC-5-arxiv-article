@@ -107,24 +107,22 @@ def th(t):
 
 
 prolegomenes = bloc('4-prolegomenes', changer(
-    th(entre(d4, r'\section{Prolegomena: Symbolic shapes}', r'\section{Asymptotic theorems}')),
+    th(entre(d4, r'\section{Prolegomena: Symbolic shapes}', r'\section{Characterization}')),
     (r'\section{Prolegomena: Symbolic shapes}',
      r'\subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}', 1),
 ))
 
 
 theoremes = changer(
-    th(entre(d4, r'\section{Asymptotic theorems}', r'\section{Conclusion}')),
-    (r'\section{Asymptotic theorems}' + '\n', '', 1),
+    th(entre(d4, r'\section{Characterization}', r'\section{Conclusion}')),
+    (r'\section{Characterization}' + '\n', '', 1),
     (r'\subsection{Limit}', r'\subsection{Limit}\label{sec:th-limite}', 1),
-    (r'\subsection{Characterization}', r'\subsection{Characterization}\label{sec:th-caract}', 1),
-    (r'\subsection{Constant area}', r'\subsection{Constant area}\label{sec:aire-constante}', 1),
+    (r'\subsection{The characterization theorem}', r'\subsection{The characterization theorem}\label{sec:th-caract}', 1),
     (r'\begin{proposition}' + '\n' + r'For every construction', r'\begin{proposition}\label{thm:limite}' + '\n' + r'For every construction', 1),
     (r'\begin{theorem}' + '\n', r'\begin{theorem}\label{thm:caracterisation}' + '\n', 1),
     ('(Subsection~2.1)', r'(Subsection~\ref{sec:th-limite})', 1),
-    ('Subsection~2.2)', r'Subsection~\ref{sec:th-caract})', 3),
-    ('By the theorems of Section~2,', r'By the theorems of Section~\ref{sec:theoremes},', 1),
-    ('(Subsection~2.3) directly gives', r'(Subsection~\ref{sec:aire-constante}) directly gives', 1))
+    ('Subsection~2.2)', r'Subsection~\ref{sec:th-caract})', 4),
+    ('By the theorems of Section~2,', r'By the theorems of Section~\ref{sec:theoremes},', 1))
 theoremes = bloc('4-theoremes', theoremes)
 
 conclusion = bloc('4-conclusion', changer(
@@ -137,8 +135,7 @@ annexe = changer(
     th(entre(d4, r'\section*{Appendix: visualizations', r'\begin{thebibliography}')),
     (r'opposite side (Subsection~2.1)', r'opposite side (Subsection~\ref{sec:th-limite})', 1),
     (r'Ellipses of fixed shape (Subsection~2.2)', r'Ellipses of fixed shape (Subsection~\ref{sec:th-caract})', 1),
-    (r'$(OA)$ (Subsection~2.3)', r'$(OA)$ (Subsection~\ref{sec:aire-constante})', 1),
-    (r'of fixed shape (Subsection~2.3)', r'of fixed shape (Subsection~\ref{sec:aire-constante})', 1)
+    (r'area, Subsection~2.2)', r'area, Subsection~\ref{sec:th-caract})', 2)
     )
 annexe = bloc('4-annexe', annexe)
 
@@ -194,8 +191,8 @@ tex = changer(
     (attente('Notation'), '\\section{Notation}\n\n' + notations, 1),
     (attente('Constructions and associated functional'),
      '\\section{Constructions and associated functional}\n\n' + socle + '\n' + fonctionnelle, 1),
-    (attente('Asymptotic theorems') + '\n', '\n'.join([
-        r'\section{Asymptotic theorems}\label{sec:theoremes}', '', prolegomenes, theoremes]), 1),
+    (attente('Characterization') + '\n', '\n'.join([
+        r'\section{Characterization}\label{sec:theoremes}', '', prolegomenes, theoremes]), 1),
     (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
      + '\n\\printeditnotes', 1))
 

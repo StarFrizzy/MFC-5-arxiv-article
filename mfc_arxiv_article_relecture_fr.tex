@@ -43,7 +43,7 @@ sur les formes de triangles}
 
 \renewcommand{\mfgdraftlabel}{Brouillon}
 \theoremstyle{plain}
-\newtheorem*{theorem}{Théorème}
+\newtheorem*{theorem}{Théorème de caractérisation}
 \newtheorem*{corollary}{Corollaire}
 \theoremstyle{definition}
 \newtheorem*{mfgdef}{Définition}
@@ -579,9 +579,9 @@ fonctionnelles ont la même limite. La section suivante explique ce fait et
 détermine quelles constructions le partagent.
 \end{inprogress}
 
-\section{Théorèmes asymptotiques}\label{sec:theoremes}
+\section{Caractérisation}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (document 4, commit 2831bc2)
+%%% DEBUT 4-prolegomenes (document 4, commit 98520d0)
 \subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -646,7 +646,7 @@ pour tout triangle.
 Les formes symboliques des constructions étudiées dans ce document sont représentées en annexe.
 %%% FIN 4-prolegomenes
 
-%%% DEBUT 4-theoremes (document 4, commit 2831bc2)
+%%% DEBUT 4-theoremes (document 4, commit 98520d0)
 \begin{indraft}
 Les trois constructions des encadrés de cette section sont définies dans le \colorbox{yellow}{document~0},
 \colorbox{yellow}{section~2} (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
@@ -793,7 +793,7 @@ que pour $HBC=(110^\circ,40^\circ,30^\circ)$ elle vaut environ $0{,}391$ ou
 $0{,}414$ selon le nommage des sommets.
 \end{qabox}
 
-\subsection{Caractérisation}\label{sec:th-caract}
+\subsection{Le théorème de caractérisation}\label{sec:th-caract}
 
 \begin{indraft}
 \begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
@@ -878,7 +878,7 @@ C'est une construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (\colorb
 \colorbox{yellow}{sous-section~2.6}), avec pour $K_0(A,B,C)$ l'ellipse de demi-axes $1$ et
 $b(A,B,C)$, et pour~$f$ la règle du milieu~; comme $b$ change d'un sommet à
 l'autre, $K_0$ dépend du sommet, et la proposition «~Forme symbolique~»
-(sous-section~\ref{sec:aire-constante}) donne directement la limite obtenue ci-dessous.
+(encart sur l'aire constante, sous-section~\ref{sec:th-caract}) donne directement la limite obtenue ci-dessous.
 
 \begin{center}
 \IfFileExists{figures/fig_ellipses_compensation.pdf}{%
@@ -1103,11 +1103,8 @@ calculé exactement sur la somme complète, prend des valeurs différentes pour 
 triangle équilatéral et pour le triangle $(5\pi/12,\pi/3,\pi/4)$~; il n'est
 donc pas constant.
 \end{remarque}
-\end{indraft}
 
-\subsection{Aire constante}\label{sec:aire-constante}
-
-\begin{indraft}
+\begin{qabox}{Que se passe-t-il quand l'aire symbolique est constante~?}
 \begin{proposition}[Forme symbolique]
 Toute construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (\colorbox{yellow}{document~0},
 \colorbox{yellow}{sous-section~2.6}) vérifie~(H), avec $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ et
@@ -1154,6 +1151,12 @@ forme avec~$\lambda$, mais sa forme symbolique est aussi le disque unité
 (\colorbox{yellow}{document~3}), de sorte que~(1) donne aussi le rapport~$1$.
 \end{remarque}
 
+\textbf{Conclusion des exemples.} La limite peut être proportionnelle ou non
+à celle de la construction circulaire, y compris avec des aires symboliques
+variables (encadré qui suit le théorème, sous-section~\ref{sec:th-caract}). D'après les théorèmes de la section~\ref{sec:theoremes}, seules
+comptent les aires des formes symboliques, à travers l'équation~(E).
+\end{qabox}
+
 \begin{qabox}{Que vaut la limite pour les carrés orientés par $(OA)$~?}
 La construction est définie dans le \colorbox{yellow}{document~0}, \colorbox{yellow}{sous-section~2.5} (définition, figure et emboîtement).
 
@@ -1170,19 +1173,14 @@ converge vers l'ellipse de centre~$O$, de demi-axes $1$ selon~$(OA)$ et $b$
 selon la direction perpendiculaire, d'aire~$\pi b$ quel que soit le triangle~;
 la limite vaut $1/b$ fois celle de la construction circulaire.
 \end{qabox}
-
-\textbf{Conclusion des exemples.} La limite peut être proportionnelle ou non
-à celle de la construction circulaire, y compris avec des aires symboliques
-variables (encadré qui suit le théorème, sous-section~\ref{sec:th-caract}). D'après les théorèmes de la section~\ref{sec:theoremes}, seules
-comptent les aires des formes symboliques, à travers l'équation~(E).
 \end{indraft}
 %%% FIN 4-theoremes
 
-\subsection{Exemples et contre-exemples du théorème}
+\subsubsection{Exemples et contre-exemples du théorème}
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (document 4, commit 2831bc2)
+%%% DEBUT 4-conclusion (document 4, commit 98520d0)
 \begin{inprogress}
 Quand $\lambda\to+\infty$, la fonctionnelle de toute construction vérifiant~(H)
 ne dépend plus que des aires de ses formes symboliques. Les théorèmes de la
@@ -1218,7 +1216,7 @@ exemple parce qu'elle oscille.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (document 4, commit 2831bc2)
+%%% DEBUT 4-annexe (document 4, commit 98520d0)
 \section*{Annexe~: visualisations des formes symboliques}
 \addcontentsline{toc}{section}{Annexe~: visualisations des formes symboliques}
 
@@ -1341,7 +1339,7 @@ varient.
 \label{fig:sym-squares-side}
 \end{figure}
 
-\textbf{Carrés orientés par $(OA)$ (sous-section~\ref{sec:aire-constante}).} La forme symbolique
+\textbf{Carrés orientés par $(OA)$ (encart sur l'aire constante, sous-section~\ref{sec:th-caract}).} La forme symbolique
 en~$A$ est le carré de centre~$O_\infty$ et de demi-diagonale~$1$ ayant un
 sommet en~$A$. Le long du parcours, les trois carrés ne font que tourner avec les
 sommets~: la forme symbolique est la même pour tout triangle, à rotation près.
@@ -1357,7 +1355,7 @@ sommets~: la forme symbolique est la même pour tout triangle, à rotation près
 \label{fig:sym-squares-oa}
 \end{figure}
 
-\textbf{Ellipses orientées par $(OA)$ de forme fixe (sous-section~\ref{sec:aire-constante}).} La
+\textbf{Ellipses orientées par $(OA)$ de forme fixe (encart sur l'aire constante, sous-section~\ref{sec:th-caract}).} La
 forme symbolique en~$A$ est l'ellipse de centre~$O_\infty$, de demi-axes $1$
 selon~$(OA)$ et $b$ selon la direction perpendiculaire. Le long du parcours, les
 trois ellipses ne font que tourner avec les sommets~: la forme symbolique est la
@@ -1445,13 +1443,13 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{Une famille de fonctionnelles à un paramètre sur les formes de
 triangles~: deux constructions de référence, étude complète}, Zenodo, 2026
 (DOI à compléter).
-%%% DEBUT 4-bib-schneider (document 4, commit 2831bc2)
+%%% DEBUT 4-bib-schneider (document 4, commit 98520d0)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit 2831bc2)
+%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit 98520d0)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes}, forum Bibm@th, décembre~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Résolution dans le cas général $T^n=\mathrm{id}$, y compris lorsque $p$ s'annule.
 %%% FIN 4-bib-bibmath-eq3

@@ -27,7 +27,7 @@
 \mfgsubtitle{Asymptotic Behaviour and Symbolic Shapes}
 
 \theoremstyle{plain}
-\newtheorem*{theorem}{Theorem}
+\newtheorem*{theorem}{Characterization theorem}
 \newtheorem*{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem*{mfgdef}{Definition}
@@ -558,9 +558,9 @@ same limit. The next section explains this fact and determines which
 constructions share it.
 \end{inprogress}
 
-\section{Asymptotic theorems}\label{sec:theoremes}
+\section{Characterization}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (Document 4, commit 2831bc2)
+%%% DEBUT 4-prolegomenes (Document 4, commit 98520d0)
 \subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -625,7 +625,7 @@ understood for every triangle.
 The symbolic shapes of the constructions studied in this document are shown in the appendix.
 %%% FIN 4-prolegomenes
 
-%%% DEBUT 4-theoremes (Document 4, commit 2831bc2)
+%%% DEBUT 4-theoremes (Document 4, commit 98520d0)
 \begin{indraft}
 The three constructions of the boxes of this section are defined in \colorbox{yellow}{Document~0}, \colorbox{yellow}{Section~2}
 (\emph{Examples of constructions}), with the frame $(A_0;u,v)$ and the
@@ -770,7 +770,7 @@ $HBC=(110^\circ,40^\circ,30^\circ)$ it is approximately $0.391$ or $0.414$,
 depending on how the vertices are named.
 \end{qabox}
 
-\subsection{Characterization}\label{sec:th-caract}
+\subsection{The characterization theorem}\label{sec:th-caract}
 
 \begin{indraft}
 \begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
@@ -854,7 +854,7 @@ This is a construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$
 (\colorbox{yellow}{Document~0}, \colorbox{yellow}{Subsection~2.6}), with $K_0(A,B,C)$ the ellipse with semi-axes $1$
 and $b(A,B,C)$, and $f$ the midpoint rule; since $b$ changes from one vertex to
 another, $K_0$ depends on the vertex, and the proposition \emph{Symbolic shape}
-(Subsection~\ref{sec:aire-constante}) directly gives the limit obtained below.
+(box on the constant area, Subsection~\ref{sec:th-caract}) directly gives the limit obtained below.
 
 \begin{center}
 \IfFileExists{figures/fig_ellipses_compensation.pdf}{%
@@ -1074,11 +1074,8 @@ for each of them, the ratio $\lim\lambda\mathcal{F}/\lim\lambda\mathcal{S}$,
 computed exactly on the full sum, takes different values for the equilateral
 triangle and for the triangle $(5\pi/12,\pi/3,\pi/4)$, so it is not constant.
 \end{remark}
-\end{indraft}
 
-\subsection{Constant area}\label{sec:aire-constante}
-
-\begin{indraft}
+\begin{qabox}{What happens when the symbolic area is constant?}
 \begin{proposition}[Symbolic shape]
 Every construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$ (\colorbox{yellow}{Document~0},
 \colorbox{yellow}{Subsection~2.6}) satisfies~(H), with $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ and
@@ -1124,6 +1121,12 @@ shape is also the unit disc (\colorbox{yellow}{Document~3}), so that~(1) gives t
 well.
 \end{remark}
 
+\textbf{Conclusion of the examples.} The limit may or may not be proportional
+to that of the circular construction, including with symbolic areas that vary
+(box following the theorem in Subsection~\ref{sec:th-caract}). By the theorems of Section~\ref{sec:theoremes}, only the areas of the symbolic
+shapes matter, through equation~(E).
+\end{qabox}
+
 \begin{qabox}{What is the limit for squares oriented by $(OA)$?}
 The construction is defined in \colorbox{yellow}{Document~0}, \colorbox{yellow}{Subsection~2.5} (definition, figure and nestedness).
 
@@ -1140,19 +1143,14 @@ converges to the ellipse of centre~$O$ with semi-axes $1$ along~$(OA)$ and $b$
 in the perpendicular direction, of area~$\pi b$ whatever the triangle; the limit
 is $1/b$ times that of the circular construction.
 \end{qabox}
-
-\textbf{Conclusion of the examples.} The limit may or may not be proportional
-to that of the circular construction, including with symbolic areas that vary
-(box following the theorem in Subsection~\ref{sec:th-caract}). By the theorems of Section~\ref{sec:theoremes}, only the areas of the symbolic
-shapes matter, through equation~(E).
 \end{indraft}
 %%% FIN 4-theoremes
 
-\subsection{Examples and counterexamples of the theorem}
+\subsubsection{Examples and counterexamples of the theorem}
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (Document 4, commit 2831bc2)
+%%% DEBUT 4-conclusion (Document 4, commit 98520d0)
 \begin{inprogress}
 As $\lambda\to+\infty$, the functional of every construction satisfying~(H)
 depends only on the areas of its symbolic shapes. The theorems of Section~\ref{sec:theoremes}
@@ -1188,7 +1186,7 @@ studied.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (Document 4, commit 2831bc2)
+%%% DEBUT 4-annexe (Document 4, commit 98520d0)
 \section*{Appendix: visualizations of the symbolic shapes}
 \addcontentsline{toc}{section}{Appendix: visualizations of the symbolic shapes}
 
@@ -1308,7 +1306,7 @@ change.
 \label{fig:sym-squares-side}
 \end{figure}
 
-\textbf{Squares oriented by $(OA)$ (Subsection~\ref{sec:aire-constante}).} The symbolic shape at~$A$
+\textbf{Squares oriented by $(OA)$ (box on the constant area, Subsection~\ref{sec:th-caract}).} The symbolic shape at~$A$
 is the square of centre~$O_\infty$ and half-diagonal~$1$ with a vertex at~$A$.
 Along the path, the three squares only turn with the vertices: the symbolic
 shape is the same for every triangle, up to rotation.
@@ -1324,7 +1322,7 @@ shape is the same for every triangle, up to rotation.
 \label{fig:sym-squares-oa}
 \end{figure}
 
-\textbf{Ellipses oriented by $(OA)$ of fixed shape (Subsection~\ref{sec:aire-constante}).} The
+\textbf{Ellipses oriented by $(OA)$ of fixed shape (box on the constant area, Subsection~\ref{sec:th-caract}).} The
 symbolic shape at~$A$ is the ellipse of centre~$O_\infty$ with semi-axes $1$
 along~$(OA)$ and $b$ in the perpendicular direction. Along the path, the three
 ellipses only rotate with the vertices: the symbolic shape is the same for every
@@ -1411,13 +1409,13 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{A One-Parameter Family of Functionals on Triangle Shapes:
 Two Reference Constructions, Complete Study}, Zenodo, 2026 (DOI to be
 added).
-%%% DEBUT 4-bib-schneider (Document 4, commit 2831bc2)
+%%% DEBUT 4-bib-schneider (Document 4, commit 98520d0)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (Document 4, commit 2831bc2)
+%%% DEBUT 4-bib-bibmath-eq3 (Document 4, commit 98520d0)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes} (in French), Bibm@th forum, December~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Solution in the general case $T^n=\mathrm{id}$, including when $p$ vanishes.
 %%% FIN 4-bib-bibmath-eq3

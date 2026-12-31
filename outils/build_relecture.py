@@ -119,24 +119,22 @@ def th(t):
 
 
 prolegomenes = bloc('4-prolegomenes', changer(
-    th(entre(d4, r'\section{Prolégomènes~: Formes symboliques}', r'\section{Théorèmes asymptotiques}')),
+    th(entre(d4, r'\section{Prolégomènes~: Formes symboliques}', r'\section{Caractérisation}')),
     (r'\section{Prolégomènes~: Formes symboliques}',
      r'\subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}', 1),
 ))
 
 
 theoremes = changer(
-    th(entre(d4, r'\section{Théorèmes asymptotiques}', r'\section{Conclusion}')),
-    (r'\section{Théorèmes asymptotiques}' + '\n', '', 1),
+    th(entre(d4, r'\section{Caractérisation}', r'\section{Conclusion}')),
+    (r'\section{Caractérisation}' + '\n', '', 1),
     (r'\subsection{Limite}', r'\subsection{Limite}\label{sec:th-limite}', 1),
-    (r'\subsection{Caractérisation}', r'\subsection{Caractérisation}\label{sec:th-caract}', 1),
-    (r'\subsection{Aire constante}', r'\subsection{Aire constante}\label{sec:aire-constante}', 1),
+    (r'\subsection{Le théorème de caractérisation}', r'\subsection{Le théorème de caractérisation}\label{sec:th-caract}', 1),
     (r'\begin{proposition}' + '\n' + r'Pour toute construction', r'\begin{proposition}\label{thm:limite}' + '\n' + r'Pour toute construction', 1),
     (r'\begin{theorem}' + '\n', r'\begin{theorem}\label{thm:caracterisation}' + '\n', 1),
     ('(sous-section~2.1)', r'(sous-section~\ref{sec:th-limite})', 1),
-    ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 3),
-    ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1),
-    ('(sous-section~2.3) donne directement', r'(sous-section~\ref{sec:aire-constante}) donne directement', 1))
+    ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 4),
+    ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1))
 theoremes = bloc('4-theoremes', theoremes)
 
 conclusion = bloc('4-conclusion', changer(
@@ -149,8 +147,7 @@ annexe = changer(
     th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
     (r'opposé (sous-section~2.1)', r'opposé (sous-section~\ref{sec:th-limite})', 1),
     (r'fixe (sous-section~2.2)', r'fixe (sous-section~\ref{sec:th-caract})', 1),
-    (r'$(OA)$ (sous-section~2.3)', r'$(OA)$ (sous-section~\ref{sec:aire-constante})', 1),
-    (r'$(OA)$ de forme fixe (sous-section~2.3)', r'$(OA)$ de forme fixe (sous-section~\ref{sec:aire-constante})', 1)
+    (r'constante, sous-section~2.2)', r'constante, sous-section~\ref{sec:th-caract})', 2)
     )
 annexe = bloc('4-annexe', annexe)
 
@@ -206,8 +203,8 @@ tex = changer(
     (attente('Notations'), '\\section{Notations}\n\n' + notations, 1),
     (attente('Constructions et fonctionnelle associée'),
      '\\section{Constructions et fonctionnelle associée}\n\n' + socle + '\n' + fonctionnelle, 1),
-    (attente('Théorèmes asymptotiques') + '\n', '\n'.join([
-        r'\section{Théorèmes asymptotiques}\label{sec:theoremes}', '', prolegomenes, theoremes]), 1),
+    (attente('Caractérisation') + '\n', '\n'.join([
+        r'\section{Caractérisation}\label{sec:theoremes}', '', prolegomenes, theoremes]), 1),
     (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
      + '\n\\printeditnotes', 1))
 
