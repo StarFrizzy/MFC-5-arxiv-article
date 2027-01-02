@@ -190,9 +190,16 @@ def attente(titre):
 
 preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
                       if l.startswith((r'\newtheorem', r'\theoremstyle', r'\renewcommand{\mfgdraftlabel}')))
+# Notes d'édition sans marque en marge : le texte reste dans la liste de fin.
+SANS_MARQUE_NOTE = (r'\makeatletter' '\n'
+    r'\renewcommand{\editnote}[1]{\stepcounter{mfgeditnote}%' '\n'
+    r'  \expandafter\g@addto@macro\expandafter\mfg@editnotes\expandafter{%' '\n'
+    r'    \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}' '\n'
+    r'\makeatother')
+
 tex = changer(
     principal,
-    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}\n\\renewenvironment{inprogress}{}{}\n\\renewenvironment{indraft}{}{}', 1),
+    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}\n\\renewenvironment{inprogress}{}{}\n\\renewenvironment{indraft}{}{}\n' + SANS_MARQUE_NOTE, 1),
     (r'\begin{document}', preambule + '\n\n\\begin{document}', 1),
     (r'\section{Deux constructions de référence}',
      r'\section{Deux constructions de référence}\label{sec:reference}', 1),

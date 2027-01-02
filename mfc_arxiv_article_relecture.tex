@@ -3,6 +3,11 @@
 \input{mfc_draft}
 \renewenvironment{inprogress}{}{}
 \renewenvironment{indraft}{}{}
+\makeatletter
+\renewcommand{\editnote}[1]{\stepcounter{mfgeditnote}%
+  \expandafter\g@addto@macro\expandafter\mfg@editnotes\expandafter{%
+    \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}
+\makeatother
 
 % Final document: concatenation of Documents 0, 1, 2, 3 and 4, with their
 % abstracts turned into transitions, a conclusion and a global abstract.

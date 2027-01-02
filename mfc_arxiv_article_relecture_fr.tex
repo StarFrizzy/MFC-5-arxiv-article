@@ -8,6 +8,11 @@
 \input{mfc_draft}
 \renewenvironment{inprogress}{}{}
 \renewenvironment{indraft}{}{}
+\makeatletter
+\renewcommand{\editnote}[1]{\stepcounter{mfgeditnote}%
+  \expandafter\g@addto@macro\expandafter\mfg@editnotes\expandafter{%
+    \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}
+\makeatother
 
 % ---------- Adaptations françaises (sans babel) ----------
 \renewcommand{\mfgtitle}{Une famille de fonctionnelles à un paramètre\\
