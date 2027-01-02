@@ -3,10 +3,16 @@
 % La version de référence est mfc_5_arxiv_article.tex (anglais) ;
 % ce fichier peut être désynchronisé.
 % ==========================================================
+% Marques de relecture : \mfcmarquestrue (avec) ou \mfcmarquesfalse (sans).
+\newif\ifmfcmarques
+\mfcmarquestrue
+
 \documentclass[10pt]{article}
 \input{mfc_preamble}
 \input{mfc_draft}
-\ifdefined\mfcsansmarques
+\ifmfcmarques
+\newcommand{\mfcrenvoi}[1]{\colorbox{yellow}{#1}}
+\else
 \renewenvironment{inprogress}{}{}
 \renewenvironment{indraft}{}{}
 \makeatletter
@@ -15,8 +21,6 @@
     \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}
 \makeatother
 \newcommand{\mfcrenvoi}[1]{#1}
-\else
-\newcommand{\mfcrenvoi}[1]{\colorbox{yellow}{#1}}
 \fi
 
 % ---------- Adaptations françaises (sans babel) ----------

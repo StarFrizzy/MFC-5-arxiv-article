@@ -190,7 +190,7 @@ def attente(titre):
 
 preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
                       if l.startswith((r'\newtheorem', r'\theoremstyle', r'\renewcommand{\mfgdraftlabel}')))
-# Fichier principal : avec marques. Fichier _sans_marques : définit \mfcsansmarques puis charge le principal.
+# Interrupteur en tête du fichier produit : \mfcmarquestrue (par défaut) ou \mfcmarquesfalse, à changer à la main.
 # Sans marques : pas de marge Brouillon / Travail en cours, notes d'édition sans marque (liste de fin gardée),
 # renvois en dur non surlignés.
 SANS_MARQUE_NOTE = (r'\makeatletter' '\n'
@@ -199,10 +199,9 @@ SANS_MARQUE_NOTE = (r'\makeatletter' '\n'
     r'    \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}' '\n'
     r'\makeatother')
 
-INTERRUPTEUR = ('\\ifdefined\\mfcsansmarques\n'
+INTERRUPTEUR = ('\\ifmfcmarques\n\\newcommand{\\mfcrenvoi}[1]{\\colorbox{yellow}{#1}}\n\\else\n'
     '\\renewenvironment{inprogress}{}{}\n\\renewenvironment{indraft}{}{}\n'
-    + SANS_MARQUE_NOTE + '\n\\newcommand{\\mfcrenvoi}[1]{#1}\n'
-    '\\else\n\\newcommand{\\mfcrenvoi}[1]{\\colorbox{yellow}{#1}}\n\\fi')
+    + SANS_MARQUE_NOTE + '\n\\newcommand{\\mfcrenvoi}[1]{#1}\n\\fi')
 
 tex = changer(
     principal,
@@ -237,10 +236,9 @@ for nom, texte in blocs.items():
         f.write(texte)
 if os.path.exists(SORTIE):
     os.replace(SORTIE, SORTIE.replace('.tex', '_ancien.tex'))
+tex = tex.replace('\\documentclass', '% Marques de relecture : \\mfcmarquestrue (avec) ou \\mfcmarquesfalse (sans).\n\\newif\\ifmfcmarques\n\\mfcmarquestrue\n\n\\documentclass', 1)
 with open(SORTIE, 'w', encoding='utf-8') as f:
     f.write(tex)
-with open(SORTIE.replace('.tex', '_sans_marques.tex'), 'w', encoding='utf-8') as f:
-    f.write('\\def\\mfcsansmarques{}\n\\input{' + os.path.basename(SORTIE)[:-4] + '}\n')
 shutil.copy(os.path.join(D4, 'mfc_draft.tex'), RACINE)
 
 # Figures citées par le document, copiées depuis les dépôts 0 et 4.
