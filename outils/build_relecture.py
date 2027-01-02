@@ -80,14 +80,13 @@ RENVOI = r'documents?~[0-9]|sous-sections?~[0-9][0-9.]*[0-9]|sections?~[0-9]|th�
 
 def bloc(nom, texte):
     texte = re.sub(r'\n(\\clearpage\n)+', '\n', '\n' + texte).strip('\n') + '\n'
-    # Renvois restés en toutes lettres : surlignés en jaune, et signalés dans la console.
+    # Renvois restés en toutes lettres : signalés dans la console (texte non surligné).
     lignes = texte.split('\n')
     for k, l in enumerate(lignes):
         if l.lstrip().startswith(('\\section', '\\subsection', '\\subsubsection', '%')):
             continue
         for m in re.finditer(RENVOI, l):
-            print('Renvoi en dur (surligné en jaune) :', nom, '-', m.group(0))
-        lignes[k] = re.sub(RENVOI, lambda m: r'\colorbox{yellow}{' + m.group(0) + '}', l)
+            print('Renvoi en dur :', nom, '-', m.group(0))
     texte = '\n'.join(lignes)
     blocs[nom] = texte
     return ('%%% DEBUT ' + nom + ' (' + source[nom[0]] + ')\n' + texte + '%%% FIN ' + nom + '\n')
