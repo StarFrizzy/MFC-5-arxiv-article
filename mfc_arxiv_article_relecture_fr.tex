@@ -162,7 +162,7 @@ $\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, longueur du grand axe d
 
 \section{Constructions et fonctionnelle associée}
 
-%%% DEBUT 0-socle (document 0, commit b0ede2d)
+%%% DEBUT 0-socle (document 0, commit 0f27b7e)
 \subsection{Constructions sur le socle géométrique}\label{sec:socle}
 
 \paragraph{Formes de triangles.}
@@ -239,12 +239,82 @@ de centres de symétrie $A_0$, $B_0$, $C_0$. Pour $\lambda = 1$, le bord de
 $K_A(1)$ passe par~$A$. Pour chaque sommet, les formes sont emboîtées~: pour
 $\lambda < \lambda'$, $K_A(\lambda)$ est contenue dans l'intérieur de
 $K_A(\lambda')$, et leurs bords ne se coupent pas. Elles ne sont pas en
-général homothétiques entre elles. La règle~$K$ est définie à partir de
-points, de droites et d'angles déterminés par le triangle~; elle est donc
-compatible avec les similitudes.
-Comme $O$ est un centre du triangle et $X_0=f(Y,Z,O)$, la forme ne dépend que
+général homothétiques entre elles. Comme $O$ est un centre du triangle et $X_0=f(Y,Z,O)$, la forme ne dépend que
 des sommets~; on note $K(X;Y,Z)(\lambda)=K_{O,f}(X;Y,Z)(\lambda)$ et on
 l'appelle la \emph{transformée du triangle au sommet~$X$}.
+
+On impose à la règle~$K$ d'être compatible avec les similitudes, réflexions
+comprises, c'est-à-dire
+$K\bigl(s(X);s(Y),s(Z)\bigr)(\lambda)=s\bigl(K(X;Y,Z)(\lambda)\bigr)$ pour toute
+similitude~$s$ du plan. Cela revient à demander que la règle n'utilise que des
+éléments attachés au triangle (son centre, ses sommets, ses côtés, ses angles)
+et aucun élément fixé dans le plan, comme une direction, une longueur ou un
+point donnés. En effet, toute similitude transporte les éléments du triangle,
+et avec eux les formes construites à partir d'eux, tandis qu'un élément fixé
+dans le plan n'est pas transporté. Le paragraphe suivant rend cette
+équivalence précise.
+
+\paragraph{Repère propre.}
+Soit $R$ le rayon du cercle circonscrit au triangle. Le \emph{repère propre}
+au sommet~$X$ est le repère orthonormé d'origine~$O$, d'unité~$R$, dont le
+premier axe est dirigé de~$Y$ vers~$Z$. On note $\sigma_X$ la similitude
+directe qui envoie le repère d'origine~$0$, d'unité~$1$ et de premier
+vecteur~$e_1$ sur le repère propre, et
+\[
+\widetilde K_X(\lambda)=\sigma_X^{-1}\bigl(K_X(\lambda)\bigr)
+\]
+la forme lue dans le repère propre.
+
+\begin{proposition}
+La règle~$K$ est compatible avec les similitudes directes si et seulement si,
+pour tout sommet~$X$ et tout $\lambda\ge1$, la forme $\widetilde K_X(\lambda)$
+ne dépend que de~$\lambda$, des angles pris dans l'ordre $X$, $Y$, $Z$ et du
+sens de parcours du triangle. Elle est de plus compatible avec les réflexions
+si et seulement si changer le sens de parcours, à angles fixés, remplace
+$\widetilde K_X(\lambda)$ par sa symétrique par rapport au premier axe.
+\end{proposition}
+
+\begin{proof}
+Deux triangles de sommets nommés ont les mêmes angles dans le même ordre et le
+même sens de parcours si et seulement si l'un est l'image de l'autre par une
+similitude directe. Soit $s$ une similitude directe de rapport~$k$. Comme $O$
+est un centre du triangle, $s$ envoie le centre de~$T$ sur celui de~$s(T)$~;
+elle multiplie le rayon du cercle circonscrit par~$k$ et envoie la direction
+de $Y$ vers $Z$ sur celle de $s(Y)$ vers $s(Z)$, en conservant l'orientation.
+Elle envoie donc le repère propre de~$X$ sur celui de~$s(X)$, d'où
+$\sigma_{s(X)}=s\circ\sigma_X$.
+
+Si $K$ est compatible, la forme lue pour $s(T)$ au sommet~$s(X)$ vaut
+\[
+\sigma_{s(X)}^{-1}\bigl(s(K_X(\lambda))\bigr)
+=\sigma_X^{-1}\bigl(K_X(\lambda)\bigr)=\widetilde K_X(\lambda),
+\]
+et ne dépend donc que des données de l'énoncé. Réciproquement, si la forme
+lue ne dépend que de ces données, elle est la même pour $T$ et pour $s(T)$,
+et la forme de $s(T)$ au sommet~$s(X)$ vaut
+$\sigma_{s(X)}\bigl(\widetilde K_X(\lambda)\bigr)=s\bigl(K_X(\lambda)\bigr)$.
+
+Soit enfin $\tau$ la réflexion par rapport au premier axe du repère de
+référence. Une réflexion~$r$ du plan conserve les angles, change le sens de
+parcours et envoie le repère propre de~$X$ sur celui de~$r(X)$ en renversant
+l'orientation, le premier axe étant conservé~; d'où
+$r\circ\sigma_X=\sigma_{r(X)}\circ\tau$. La forme de $r(T)$ au
+sommet~$r(X)$ est donc $r\bigl(K_X(\lambda)\bigr)$ si et seulement si sa forme
+lue est $\tau\bigl(\widetilde K_X(\lambda)\bigr)$. Comme toute similitude est
+la composée d'une similitude directe et d'au plus une réflexion, la
+proposition est démontrée.
+\end{proof}
+
+Pour vérifier qu'une règle donnée est compatible avec les similitudes, il
+suffit donc de l'écrire dans le repère propre, où les points $O$, $X$, $Y$,
+$Z$ ne dépendent que des angles et du sens de parcours, et de constater
+qu'elle ne fait intervenir que les angles, le sens de parcours et~$\lambda$.
+Une règle qui utilise une direction, une longueur ou un point fixés dans le
+plan ne convient pas. Par exemple, l'ellipse de centre~$X_0$ dont le bord
+passe par~$X'$ et dont le grand axe est horizontal n'est pas compatible~: dans
+le repère propre, son axe fait avec le premier axe un angle qui change quand
+on fait tourner le triangle, alors que les angles du triangle restent les
+mêmes.
 
 \paragraph{Définition d'une construction.}
 Une construction est la donnée de la définition du centre~$O$, de la
@@ -257,7 +327,7 @@ dépendre des angles de façon discontinue, et les formes $K_X(\lambda)$
 de~$\lambda$.
 %%% FIN 0-socle
 
-%%% DEBUT 0-fonctionnelle (document 0, commit b0ede2d)
+%%% DEBUT 0-fonctionnelle (document 0, commit 0f27b7e)
 \subsection{Fonctionnelle associée à une construction}\label{sec:fonctionnelle}
 
 \paragraph{Couronnes.}
@@ -1442,28 +1512,28 @@ de~$\lambda\mathcal{F}$.
 
 \clearpage
 \begin{thebibliography}{9}
-%%% DEBUT 0-bib-lester (document 0, commit b0ede2d)
+%%% DEBUT 0-bib-lester (document 0, commit 0f27b7e)
 \bibitem{lester}
 J.~A.~Lester, \emph{Triangles I: Shapes}, Aequationes Math.~52 (1996),
 30--54, \url{https://doi.org/10.1007/BF01818325}.
 %%% FIN 0-bib-lester
-%%% DEBUT 0-bib-ohara (document 0, commit b0ede2d)
+%%% DEBUT 0-bib-ohara (document 0, commit 0f27b7e)
 \bibitem{ohara}
 J.~O'Hara, \emph{Pompeiu's theorem and the moduli space of triangles},
 arXiv:2002.07084 [math.HO], 2020, \url{https://arxiv.org/abs/2002.07084}.
 %%% FIN 0-bib-ohara
-%%% DEBUT 0-bib-kimberling-etc (document 0, commit b0ede2d)
+%%% DEBUT 0-bib-kimberling-etc (document 0, commit 0f27b7e)
 \bibitem{kimberling-etc}
 C.~Kimberling, \emph{Encyclopedia of Triangle Centers (ETC)},
 \url{https://faculty.evansville.edu/ck6/encyclopedia/ETC.html}.
 %%% FIN 0-bib-kimberling-etc
-%%% DEBUT 0-bib-humphreys (document 0, commit b0ede2d)
+%%% DEBUT 0-bib-humphreys (document 0, commit 0f27b7e)
 \bibitem{humphreys}
 J.~E.~Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge
 Studies in Advanced Mathematics~29, Cambridge University Press, 1990,
 \url{https://doi.org/10.1017/CBO9780511623646}.
 %%% FIN 0-bib-humphreys
-%%% DEBUT 0-bib-kochetkov (document 0, commit b0ede2d)
+%%% DEBUT 0-bib-kochetkov (document 0, commit 0f27b7e)
 \bibitem{kochetkov}
 Y.~Kochetkov, \emph{Two dynamical systems in the space of triangles},
 arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.

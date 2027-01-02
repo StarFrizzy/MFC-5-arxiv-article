@@ -141,7 +141,7 @@ $\varphi_A(\lambda)$ & $\varphi_A(\lambda) = A'B + A'C$, length of the major axi
 
 \section{Constructions and associated functional}
 
-%%% DEBUT 0-socle (Document 0, commit b0ede2d)
+%%% DEBUT 0-socle (Document 0, commit 0f27b7e)
 \subsection{Constructions on the geometric framework}\label{sec:socle}
 
 \paragraph{Triangle shapes.}
@@ -218,12 +218,79 @@ with centres of symmetry $A_0$, $B_0$, $C_0$. For $\lambda = 1$, the
 boundary of $K_A(1)$ passes through~$A$. For each vertex, the shapes are
 nested: for $\lambda < \lambda'$, $K_A(\lambda)$ is contained in the
 interior of $K_A(\lambda')$, and their boundaries do not intersect. In
-general, they are not homothetic to one another. The rule~$K$ is defined
-only from points, lines and angles determined by the triangle; it is
-therefore compatible with similarities.
-Since $O$ is a centre of the triangle and $X_0=f(Y,Z,O)$, the shape depends
+general, they are not homothetic to one another. Since $O$ is a centre of the triangle and $X_0=f(Y,Z,O)$, the shape depends
 only on the vertices; we write $K(X;Y,Z)(\lambda)=K_{O,f}(X;Y,Z)(\lambda)$ and
 call it the \emph{transform of the triangle at the vertex~$X$}.
+
+The rule~$K$ is required to be compatible with similarities, reflections
+included, that is,
+$K\bigl(s(X);s(Y),s(Z)\bigr)(\lambda)=s\bigl(K(X;Y,Z)(\lambda)\bigr)$ for every
+similarity~$s$ of the plane. This amounts to requiring that the rule use only
+elements attached to the triangle (its centre, its vertices, its sides, its
+angles) and no element fixed in the plane, such as a given direction, length
+or point. Indeed, every similarity carries the elements of the triangle, and
+with them the shapes built from them, whereas an element fixed in the plane is
+not carried. The next paragraph makes this equivalence precise.
+
+\paragraph{Own frame.}
+Let $R$ be the circumradius of the triangle. The \emph{own frame} at the
+vertex~$X$ is the orthonormal frame with origin~$O$, unit~$R$, whose first
+axis is directed from~$Y$ to~$Z$. We denote by $\sigma_X$ the direct
+similarity that maps the frame with origin~$0$, unit~$1$ and first
+vector~$e_1$ onto the own frame, and by
+\[
+\widetilde K_X(\lambda)=\sigma_X^{-1}\bigl(K_X(\lambda)\bigr)
+\]
+the shape read in the own frame.
+
+\begin{proposition}
+The rule~$K$ is compatible with direct similarities if and only if, for every
+vertex~$X$ and every $\lambda\ge1$, the shape $\widetilde K_X(\lambda)$
+depends only on~$\lambda$, on the angles taken in the order $X$, $Y$, $Z$ and
+on the orientation of the triangle. It is moreover compatible with
+reflections if and only if reversing the orientation, the angles being fixed,
+replaces $\widetilde K_X(\lambda)$ by its mirror image in the first axis.
+\end{proposition}
+
+\begin{proof}
+Two triangles with named vertices have the same angles in the same order and
+the same orientation if and only if one is the image of the other under a
+direct similarity. Let $s$ be a direct similarity of ratio~$k$. Since $O$ is a
+centre of the triangle, $s$ maps the centre of~$T$ to that of~$s(T)$; it
+multiplies the circumradius by~$k$ and maps the direction from $Y$ to $Z$ to
+that from $s(Y)$ to $s(Z)$, preserving orientation. It therefore maps the own
+frame of~$X$ onto that of~$s(X)$, whence $\sigma_{s(X)}=s\circ\sigma_X$.
+
+If $K$ is compatible, the shape read for $s(T)$ at the vertex~$s(X)$ is
+\[
+\sigma_{s(X)}^{-1}\bigl(s(K_X(\lambda))\bigr)
+=\sigma_X^{-1}\bigl(K_X(\lambda)\bigr)=\widetilde K_X(\lambda),
+\]
+so it depends only on the data of the statement. Conversely, if the shape
+read depends only on these data, it is the same for $T$ and for $s(T)$, and
+the shape of $s(T)$ at the vertex~$s(X)$ is
+$\sigma_{s(X)}\bigl(\widetilde K_X(\lambda)\bigr)=s\bigl(K_X(\lambda)\bigr)$.
+
+Finally, let $\tau$ be the reflection in the first axis of the reference
+frame. A reflection~$r$ of the plane preserves the angles, reverses the
+orientation of the triangle and maps the own frame of~$X$ onto that
+of~$r(X)$, reversing orientation while keeping the first axis; whence
+$r\circ\sigma_X=\sigma_{r(X)}\circ\tau$. The shape of $r(T)$ at the
+vertex~$r(X)$ is therefore $r\bigl(K_X(\lambda)\bigr)$ if and only if its
+shape read is $\tau\bigl(\widetilde K_X(\lambda)\bigr)$. Since every
+similarity is the composition of a direct similarity and at most one
+reflection, the proposition follows.
+\end{proof}
+
+To check that a given rule is compatible with similarities, it is therefore
+enough to write it in the own frame, where the points $O$, $X$, $Y$, $Z$
+depend only on the angles and the orientation, and to observe that it
+involves only the angles, the orientation and~$\lambda$. A rule that uses a
+direction, a length or a point fixed in the plane does not qualify. For
+instance, the ellipse centred at~$X_0$ whose boundary passes through~$X'$ and
+whose major axis is horizontal is not compatible: in the own frame, its axis
+makes with the first axis an angle that changes when the triangle is rotated,
+whereas the angles of the triangle stay the same.
 
 \paragraph{Definition of a construction.}
 A construction is given by the definition of the centre~$O$, the rule~$f$
@@ -235,7 +302,7 @@ respect to~$\lambda$, beyond nesting: the rules $f$ and $K$ may depend on the
 angles discontinuously, and the shapes $K_X(\lambda)$ on~$\lambda$.
 %%% FIN 0-socle
 
-%%% DEBUT 0-fonctionnelle (Document 0, commit b0ede2d)
+%%% DEBUT 0-fonctionnelle (Document 0, commit 0f27b7e)
 \subsection{Functional associated with a construction}\label{sec:fonctionnelle}
 
 \paragraph{Crowns.}
@@ -1408,28 +1475,28 @@ from the unit disc still compensate in the limit of~$\lambda\mathcal{F}$.
 
 \clearpage
 \begin{thebibliography}{9}
-%%% DEBUT 0-bib-lester (Document 0, commit b0ede2d)
+%%% DEBUT 0-bib-lester (Document 0, commit 0f27b7e)
 \bibitem{lester}
 J.~A.~Lester, \emph{Triangles I: Shapes}, Aequationes Math.~52 (1996),
 30--54, \url{https://doi.org/10.1007/BF01818325}.
 %%% FIN 0-bib-lester
-%%% DEBUT 0-bib-ohara (Document 0, commit b0ede2d)
+%%% DEBUT 0-bib-ohara (Document 0, commit 0f27b7e)
 \bibitem{ohara}
 J.~O'Hara, \emph{Pompeiu's theorem and the moduli space of triangles},
 arXiv:2002.07084 [math.HO], 2020, \url{https://arxiv.org/abs/2002.07084}.
 %%% FIN 0-bib-ohara
-%%% DEBUT 0-bib-kimberling-etc (Document 0, commit b0ede2d)
+%%% DEBUT 0-bib-kimberling-etc (Document 0, commit 0f27b7e)
 \bibitem{kimberling-etc}
 C.~Kimberling, \emph{Encyclopedia of Triangle Centers (ETC)},
 \url{https://faculty.evansville.edu/ck6/encyclopedia/ETC.html}.
 %%% FIN 0-bib-kimberling-etc
-%%% DEBUT 0-bib-humphreys (Document 0, commit b0ede2d)
+%%% DEBUT 0-bib-humphreys (Document 0, commit 0f27b7e)
 \bibitem{humphreys}
 J.~E.~Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge
 Studies in Advanced Mathematics~29, Cambridge University Press, 1990,
 \url{https://doi.org/10.1017/CBO9780511623646}.
 %%% FIN 0-bib-humphreys
-%%% DEBUT 0-bib-kochetkov (Document 0, commit b0ede2d)
+%%% DEBUT 0-bib-kochetkov (Document 0, commit 0f27b7e)
 \bibitem{kochetkov}
 Y.~Kochetkov, \emph{Two dynamical systems in the space of triangles},
 arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
