@@ -158,6 +158,11 @@ m = re.search(r'\n(%[^\n]*\n)*\\begin\{thebibliography\}\{9\}\n(.*?)\\end\{thebi
 propres = m.group(2) if m else ''
 if m:
     principal = principal[:m.start()] + '\n' + principal[m.end():]
+# Texte du fichier principal sous la section Conclusion : placé après la conclusion recopiée.
+m = re.search(r'(\\section\{Conclusion\}\n)(.*?)(\\end\{document\})', principal, re.S)
+fin_conclusion = m.group(2).strip() if m else ''
+if fin_conclusion:
+    principal = principal[:m.start(2)] + '\n' + principal[m.end(2):]
 biblio = '@@BIBLIO@@\n'  # remplie après l'assemblage, dans l'ordre des citations
 
 
@@ -205,7 +210,7 @@ tex = changer(
      '\\section{Constructions et fonctionnelle associée}\n\n' + socle + '\n' + fonctionnelle, 1),
     (attente('Caractérisation') + '\n', '\n'.join([
         r'\section{Caractérisation}\label{sec:theoremes}', '', prolegomenes, theoremes]), 1),
-    (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
+    (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + ('\n' + fin_conclusion + '\n' if fin_conclusion else '') + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
      + '\n\\printeditnotes', 1))
 
 
