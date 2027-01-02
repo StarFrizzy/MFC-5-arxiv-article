@@ -126,7 +126,7 @@ prolegomenes = bloc('4-prolegomenes', changer(
 
 
 theoremes = changer(
-    th(entre(d4, r'\section{Caractérisation}', r'\section{Conclusion}')),
+    th(entre(d4, r'\section{Caractérisation}', r'\section*{Annexe~: visualisations')),
     (r'\section{Caractérisation}' + '\n', '', 1),
     (r'\subsection{Limite}', r'\subsection{Limite}\label{sec:th-limite}', 1),
     (r'\subsection{Le théorème de caractérisation}', r'\subsection{Le théorème de caractérisation}\label{sec:th-caract}', 1),
@@ -136,12 +136,6 @@ theoremes = changer(
     ('sous-section~2.2)', r'sous-section~\ref{sec:th-caract})', 4),
     ("D'après les théorèmes de la section~2,", r"D'après les théorèmes de la section~\ref{sec:theoremes},", 1))
 theoremes = bloc('4-theoremes', theoremes)
-
-conclusion = bloc('4-conclusion', changer(
-    th(entre(d4, r'\section{Conclusion}', r'\section*{Annexe~: visualisations')),
-    (r'\section{Conclusion}' + '\n', '', 1),
-    ('section~2 conduisent', r'section~\ref{sec:theoremes} conduisent', 1),
-))
 
 annexe = changer(
     th(entre(d4, r'\section*{Annexe~: visualisations', r'\begin{thebibliography}')),
@@ -158,7 +152,7 @@ m = re.search(r'\n(%[^\n]*\n)*\\begin\{thebibliography\}\{9\}\n(.*?)\\end\{thebi
 propres = m.group(2) if m else ''
 if m:
     principal = principal[:m.start()] + '\n' + principal[m.end():]
-# Texte du fichier principal sous la section Conclusion : placé après la conclusion recopiée.
+# Texte du fichier principal sous la section Conclusion : la conclusion propre à l'article.
 m = re.search(r'(\\section\{Conclusion\}\n)(.*?)(\\end\{document\})', principal, re.S)
 fin_conclusion = m.group(2).strip() if m else ''
 if fin_conclusion:
@@ -210,7 +204,7 @@ tex = changer(
      '\\section{Constructions et fonctionnelle associée}\n\n' + socle + '\n' + fonctionnelle, 1),
     (attente('Caractérisation') + '\n', '\n'.join([
         r'\section{Caractérisation}\label{sec:theoremes}', '', prolegomenes, theoremes]), 1),
-    (attente('Conclusion'), '\\section{Conclusion}\n\n' + conclusion + ('\n' + fin_conclusion + '\n' if fin_conclusion else '') + '\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
+    (attente('Conclusion'), '\\section{Conclusion}\n\n' + fin_conclusion + '\n\n\\clearpage\n' + annexe + '\n\\clearpage\n' + biblio
      + '\n\\printeditnotes', 1))
 
 
