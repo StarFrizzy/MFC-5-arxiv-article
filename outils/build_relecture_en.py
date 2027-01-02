@@ -68,13 +68,14 @@ RENVOI = r'Documents?~[0-9]|Subsections?~[0-9][0-9.]*[0-9]|Sections?~[0-9]|Theor
 
 def bloc(nom, texte):
     texte = re.sub(r'\n(\\clearpage\n)+', '\n', '\n' + texte).strip('\n') + '\n'
-    # Renvois restés en toutes lettres : signalés dans la console (texte non surligné).
+    # Renvois restés en toutes lettres : signalés dans la console, et entourés de \mfcrenvoi (surlignés avec marques).
     lignes = texte.split('\n')
     for k, l in enumerate(lignes):
         if l.lstrip().startswith(('\\section', '\\subsection', '\\subsubsection', '%')):
             continue
         for m in re.finditer(RENVOI, l):
             print('Hard reference:', nom, '-', m.group(0))
+        lignes[k] = re.sub(RENVOI, lambda m: r'\mfcrenvoi{' + m.group(0) + '}', l)
     texte = '\n'.join(lignes)
     blocs[nom] = texte
     return ('%%% DEBUT ' + nom + ' (' + source[nom[0]] + ')\n' + texte + '%%% FIN ' + nom + '\n')
@@ -177,16 +178,23 @@ def attente(titre):
 
 preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
                       if l.startswith((r'\newtheorem', r'\theoremstyle', r'\renewcommand{\mfgdraftlabel}')))
-# Notes d'édition sans marque en marge : le texte reste dans la liste de fin.
+# Fichier principal : avec marques. Fichier _sans_marques : définit \mfcsansmarques puis charge le principal.
+# Sans marques : pas de marge Brouillon / Travail en cours, notes d'édition sans marque (liste de fin gardée),
+# renvois en dur non surlignés.
 SANS_MARQUE_NOTE = (r'\makeatletter' '\n'
     r'\renewcommand{\editnote}[1]{\stepcounter{mfgeditnote}%' '\n'
     r'  \expandafter\g@addto@macro\expandafter\mfg@editnotes\expandafter{%' '\n'
     r'    \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}' '\n'
     r'\makeatother')
 
+INTERRUPTEUR = ('\\ifdefined\\mfcsansmarques\n'
+    '\\renewenvironment{inprogress}{}{}\n\\renewenvironment{indraft}{}{}\n'
+    + SANS_MARQUE_NOTE + '\n\\newcommand{\\mfcrenvoi}[1]{#1}\n'
+    '\\else\n\\newcommand{\\mfcrenvoi}[1]{\\colorbox{yellow}{#1}}\n\\fi')
+
 tex = changer(
     principal,
-    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}\n\\renewenvironment{inprogress}{}{}\n\\renewenvironment{indraft}{}{}\n' + SANS_MARQUE_NOTE, 1),
+    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}\n' + INTERRUPTEUR, 1),
     (r'\begin{document}', preambule + '\n\n\\begin{document}', 1),
     (r'\section{Two reference constructions}',
      r'\section{Two reference constructions}\label{sec:reference}', 1),
@@ -219,6 +227,8 @@ if os.path.exists(SORTIE):
     os.replace(SORTIE, SORTIE.replace('.tex', '_ancien.tex'))
 with open(SORTIE, 'w', encoding='utf-8') as f:
     f.write(tex)
+with open(SORTIE.replace('.tex', '_sans_marques.tex'), 'w', encoding='utf-8') as f:
+    f.write('\\def\\mfcsansmarques{}\n\\input{' + os.path.basename(SORTIE)[:-4] + '}\n')
 shutil.copy(os.path.join(D4, 'mfc_draft.tex'), RACINE)
 
 # Figures citées par le document, copiées depuis les dépôts 0 et 4.

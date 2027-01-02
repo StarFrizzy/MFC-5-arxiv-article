@@ -6,6 +6,7 @@
 \documentclass[10pt]{article}
 \input{mfc_preamble}
 \input{mfc_draft}
+\ifdefined\mfcsansmarques
 \renewenvironment{inprogress}{}{}
 \renewenvironment{indraft}{}{}
 \makeatletter
@@ -13,6 +14,10 @@
   \expandafter\g@addto@macro\expandafter\mfg@editnotes\expandafter{%
     \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}
 \makeatother
+\newcommand{\mfcrenvoi}[1]{#1}
+\else
+\newcommand{\mfcrenvoi}[1]{\colorbox{yellow}{#1}}
+\fi
 
 % ---------- Adaptations françaises (sans babel) ----------
 \renewcommand{\mfgtitle}{Une famille de fonctionnelles à un paramètre\\
@@ -595,8 +600,8 @@ détermine quelles constructions le partagent.
 \subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}
 
 \begin{indraft}
-La construction circulaire (document~2) et la construction elliptique
-(document~3) se comportent de la même façon quand $\lambda\to+\infty$~: leurs
+La construction circulaire (\mfcrenvoi{document~2}) et la construction elliptique
+(\mfcrenvoi{document~3}) se comportent de la même façon quand $\lambda\to+\infty$~: leurs
 fonctionnelles décroissent comme $1/\lambda$, et $\lambda\,\mathcal{F}(T,\lambda)$
 a la même limite pour les deux, à savoir
 $\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
@@ -639,7 +644,7 @@ $K_A(1)$, $K_B(1)$, $K_C(1)$ et les formes symboliques $K_A^\infty$, $K_B^\infty
 
 \begin{indraft}
 Les constructions par un convexe~$K_0$ orientées par~$(OX)$ sont définies dans le
-document~0, sous-section~2.6.
+\mfcrenvoi{document~0}, \mfcrenvoi{sous-section~2.6}.
 
 Pour une construction et un triangle $T$, on considère la condition
 suivante.
@@ -658,12 +663,12 @@ Les formes symboliques des constructions étudiées dans ce document sont repré
 
 %%% DEBUT 4-theoremes (document 4, commit cd972c5)
 \begin{indraft}
-Les trois constructions des encadrés de cette section sont définies dans le document~0,
-section~2 (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
+Les trois constructions des encadrés de cette section sont définies dans le \mfcrenvoi{document~0},
+\mfcrenvoi{section~2} (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
 coordonnées $x(\lambda)$, $y(\lambda)$ de $A'-A_0$ qui y sont introduits~; $O$
 est pris pour origine. Pour toute construction, l'aire radiale vaut
 $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$~: son calcul
-dans le document~2 ne fait intervenir que $O$, $A$, $A'$ et~$C$, et non les
+dans le \mfcrenvoi{document~2} ne fait intervenir que $O$, $A$, $A'$ et~$C$, et non les
 formes~$K$. Il en va de même en $B$ et $C$ par permutation circulaire.
 \end{indraft}
 
@@ -752,7 +757,7 @@ $\mathcal{C}_A(\lambda)=\lambda^2\bigl(a(A,B,C)+o(1)\bigr)$, d'où
 \end{proof}
 
 \begin{qabox}{Que vaut la limite pour les carrés parallèles au côté opposé~?}
-La construction est définie dans le document~0, sous-section~2.3 (définition, figure et emboîtement).
+La construction est définie dans le \mfcrenvoi{document~0}, \mfcrenvoi{sous-section~2.3} (définition, figure et emboîtement).
 
 \textbf{Limite.} $s(\lambda)=\lambda\,s_A+O(1)$ avec
 $s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)\ge1/\sqrt2$,
@@ -827,7 +832,7 @@ est l'aire symbolique d'au moins une construction.
 \end{tcolorbox}
 
 \begin{proof}[Démonstration du théorème]
-(1) D'après le document~2, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
+(1) D'après le \mfcrenvoi{document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$~;
 cette limite est strictement positive, car les trois sinus ne peuvent pas
 s'annuler ensemble pour un triangle. Donc
@@ -869,7 +874,7 @@ centre~$O$ de demi-axes $1$ selon $(OA)$ et $b$, d'aire $\pi b=a$.
 \end{proof}
 
 \begin{qabox}{(P) peut-elle être vérifiée avec des aires symboliques non constantes~?}
-Oui. La construction suivante réalise le théorème avec une aire symbolique qui dépend du triangle et du sommet~; $O$ est pris pour origine, avec le repère $(A_0;u,v)$ du document~0, section~2.
+Oui. La construction suivante réalise le théorème avec une aire symbolique qui dépend du triangle et du sommet~; $O$ est pris pour origine, avec le repère $(A_0;u,v)$ du \mfcrenvoi{document~0}, \mfcrenvoi{section~2}.
 
 \textbf{Construction.} Soient $\varepsilon=0{,}2$ et
 \[
@@ -884,8 +889,8 @@ $\lvert h\rvert\le\varepsilon\pi<1$, le rapport $b$ est compris entre
 $1/(1+\varepsilon\pi)\approx0{,}61$ et $1/(1-\varepsilon\pi)\approx2{,}69$. Les
 ellipses sont symétriques par rapport à $(OA)$ et $b$ ne dépend que des
 angles, donc la construction est compatible avec les similitudes.
-C'est une construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (document~0,
-sous-section~2.6), avec pour $K_0(A,B,C)$ l'ellipse de demi-axes $1$ et
+C'est une construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (\mfcrenvoi{document~0},
+\mfcrenvoi{sous-section~2.6}), avec pour $K_0(A,B,C)$ l'ellipse de demi-axes $1$ et
 $b(A,B,C)$, et pour~$f$ la règle du milieu~; comme $b$ change d'un sommet à
 l'autre, $K_0$ dépend du sommet, et la proposition «~Forme symbolique~»
 (encart sur l'aire constante, sous-section~\ref{sec:th-caract}) donne directement la limite obtenue ci-dessous.
@@ -1092,7 +1097,7 @@ choix particulièrement simple puisque $v$ y vérifiait déjà~(E).
 \end{qabox}
 
 \begin{qabox}{Que vaut la limite pour les ellipses de forme fixe~?}
-La construction est définie dans le document~0, sous-section~2.4 (définition, figure et emboîtement).
+La construction est définie dans le \mfcrenvoi{document~0}, \mfcrenvoi{sous-section~2.4} (définition, figure et emboîtement).
 
 \textbf{Limite.} $b(\lambda)^2=\lambda^2b_A^2+O(\lambda)$ avec
 $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$, et la forme symbolique est une ellipse d'aire
@@ -1119,8 +1124,8 @@ donc pas constant.
 
 \begin{qabox}{Que se passe-t-il quand l'aire symbolique est constante~?}
 \begin{proposition}[Forme symbolique]
-Toute construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (document~0,
-sous-section~2.6) vérifie~(H), avec $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ et
+Toute construction par un convexe~$K_0(A,B,C)$ orientée par~$(OX)$ (\mfcrenvoi{document~0},
+\mfcrenvoi{sous-section~2.6}) vérifie~(H), avec $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ et
 $a(A,B,C)=\operatorname{Aire}\bigl(K_0(A,B,C)\bigr)$.
 \end{proposition}
 
@@ -1161,7 +1166,7 @@ Toute construction par disques (quelle que soit la règle~$f$) est une
 construction par le disque unité orientée par $(OX)$, de rapport~$1$. La
 construction elliptique n'est pas de cette forme, car ses ellipses changent de
 forme avec~$\lambda$, mais sa forme symbolique est aussi le disque unité
-(document~3), de sorte que~(1) donne aussi le rapport~$1$.
+(\mfcrenvoi{document~3}), de sorte que~(1) donne aussi le rapport~$1$.
 \end{remarque}
 
 \textbf{Conclusion des exemples.} La limite peut être proportionnelle ou non
@@ -1171,7 +1176,7 @@ comptent les aires des formes symboliques, à travers l'équation~(E).
 \end{qabox}
 
 \begin{qabox}{Que vaut la limite pour les carrés orientés par $(OA)$~?}
-La construction est définie dans le document~0, sous-section~2.5 (définition, figure et emboîtement).
+La construction est définie dans le \mfcrenvoi{document~0}, \mfcrenvoi{sous-section~2.5} (définition, figure et emboîtement).
 
 \textbf{Limite.} $K_A(\lambda)/\lambda$ converge vers le carré de centre~$O$
 ayant un sommet en~$A$, d'aire~$2$ quel que soit le triangle~; la limite vaut
@@ -1179,7 +1184,7 @@ $\pi/2$ fois celle de la construction circulaire.
 \end{qabox}
 
 \begin{qabox}{Que vaut la limite pour les ellipses orientées par $(OA)$ de forme fixe~?}
-La construction est définie dans le document~0, sous-section~2.7 (définition, figure et emboîtement).
+La construction est définie dans le \mfcrenvoi{document~0}, \mfcrenvoi{sous-section~2.7} (définition, figure et emboîtement).
 
 \textbf{Limite.} D'après la proposition «~Forme symbolique~», $K_A(\lambda)/\lambda$
 converge vers l'ellipse de centre~$O$, de demi-axes $1$ selon~$(OA)$ et $b$
@@ -1238,7 +1243,7 @@ figures), l'auteur peut être contacté par l'intermédiaire de son profil ORCID
 
 \begin{indraft}
 Pour chaque construction, une animation montre comment les formes $K_X(\lambda)$
-et les formes symboliques $K_X^\infty$ (section~1) varient avec le
+et les formes symboliques $K_X^\infty$ (\mfcrenvoi{section~1}) varient avec le
 triangle. Une animation ne peut pas s'afficher dans un PDF~: pour la voir, ouvrir le
 lien Colab donné dans la légende de la figure de chaque construction. Chaque
 figure ci-dessous montre, pour le triangle scalène acutangle

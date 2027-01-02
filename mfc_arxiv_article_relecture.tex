@@ -1,6 +1,7 @@
 \documentclass[10pt]{article}
 \input{mfc_preamble}
 \input{mfc_draft}
+\ifdefined\mfcsansmarques
 \renewenvironment{inprogress}{}{}
 \renewenvironment{indraft}{}{}
 \makeatletter
@@ -8,6 +9,10 @@
   \expandafter\g@addto@macro\expandafter\mfg@editnotes\expandafter{%
     \expandafter\mfg@noteitem\expandafter{\the\value{mfgeditnote}}{#1}}}
 \makeatother
+\newcommand{\mfcrenvoi}[1]{#1}
+\else
+\newcommand{\mfcrenvoi}[1]{\colorbox{yellow}{#1}}
+\fi
 
 % Final document: concatenation of Documents 0, 1, 2, 3 and 4, with their
 % abstracts turned into transitions, a conclusion and a global abstract.
@@ -574,8 +579,8 @@ constructions share it.
 \subsection{Prolegomena: Symbolic shapes}\label{sec:prolegomenes}
 
 \begin{indraft}
-The circular construction (Document~2) and the elliptic construction
-(Document~3) behave in the same way as $\lambda\to+\infty$: their functionals
+The circular construction (\mfcrenvoi{Document~2}) and the elliptic construction
+(\mfcrenvoi{Document~3}) behave in the same way as $\lambda\to+\infty$: their functionals
 decrease like $1/\lambda$, and $\lambda\,\mathcal{F}(T,\lambda)$ has the same
 limit for both, namely
 $\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
@@ -619,7 +624,7 @@ $K_B^\infty$, $K_C^\infty$.}
 
 \begin{indraft}
 Constructions by a convex set~$K_0$ oriented by~$(OX)$ are defined in
-Document~0, Subsection~2.6.
+\mfcrenvoi{Document~0}, \mfcrenvoi{Subsection~2.6}.
 
 For a construction and a triangle $T$, we consider the following condition.
 \begin{itemize}
@@ -637,12 +642,12 @@ The symbolic shapes of the constructions studied in this document are shown in t
 
 %%% DEBUT 4-theoremes (Document 4, commit cd972c5)
 \begin{indraft}
-The three constructions of the boxes of this section are defined in Document~0, Section~2
+The three constructions of the boxes of this section are defined in \mfcrenvoi{Document~0}, \mfcrenvoi{Section~2}
 (\emph{Examples of constructions}), with the frame $(A_0;u,v)$ and the
 coordinates $x(\lambda)$, $y(\lambda)$ of $A'-A_0$ introduced there; $O$ is
 taken as origin. For every construction, the radial area is
 $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$: its
-computation in Document~2 involves only $O$, $A$, $A'$ and~$C$, not the
+computation in \mfcrenvoi{Document~2} involves only $O$, $A$, $A'$ and~$C$, not the
 shapes~$K$. The same holds at $B$ and $C$ by circular permutation.
 \end{indraft}
 
@@ -729,7 +734,7 @@ $\mathcal{C}_A(\lambda)=\lambda^2\bigl(a(A,B,C)+o(1)\bigr)$, hence
 \end{proof}
 
 \begin{qabox}{What is the limit for squares parallel to the opposite side?}
-The construction is defined in Document~0, Subsection~2.3 (definition, figure and nestedness).
+The construction is defined in \mfcrenvoi{Document~0}, \mfcrenvoi{Subsection~2.3} (definition, figure and nestedness).
 
 \textbf{Limit.} $s(\lambda)=\lambda\,s_A+O(1)$ with
 $s_A=\max\bigl(\lvert\sin(B-C)\rvert,\lvert\cos(B-C)\rvert\bigr)\ge1/\sqrt2$,
@@ -803,7 +808,7 @@ the symbolic area of at least one construction.
 \end{tcolorbox}
 
 \begin{proof}[Proof of the theorem]
-(1) By Document~2, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
+(1) By \mfcrenvoi{Document~2}, $\lambda\,\mathcal{S}(T,\lambda)\to\frac{1}{2\pi}
 \bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$; this
 limit is positive, since the three sines cannot vanish together for a
 triangle. Hence $\mathcal{F}/\mathcal{S}=\lambda\mathcal{F}/\lambda\mathcal{S}$
@@ -845,7 +850,7 @@ with semi-axes $1$ along $(OA)$ and $b$, whose area is $\pi b=a$.
 \end{proof}
 
 \begin{qabox}{Can (P) hold with symbolic areas that are not constant?}
-Yes. The following construction realizes the theorem with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of Document~0, Section~2.
+Yes. The following construction realizes the theorem with a symbolic area that depends on the triangle and on the vertex; $O$ is taken as origin, with the frame $(A_0;u,v)$ of \mfcrenvoi{Document~0}, \mfcrenvoi{Section~2}.
 
 \textbf{Construction.} Let $\varepsilon=0.2$ and
 \[
@@ -861,7 +866,7 @@ $1/(1+\varepsilon\pi)\approx0.61$ and $1/(1-\varepsilon\pi)\approx2.69$. The
 ellipses are symmetric with respect to $(OA)$ and $b$ depends only on the
 angles, so the construction is compatible with similarities.
 This is a construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$
-(Document~0, Subsection~2.6), with $K_0(A,B,C)$ the ellipse with semi-axes $1$
+(\mfcrenvoi{Document~0}, \mfcrenvoi{Subsection~2.6}), with $K_0(A,B,C)$ the ellipse with semi-axes $1$
 and $b(A,B,C)$, and $f$ the midpoint rule; since $b$ changes from one vertex to
 another, $K_0$ depends on the vertex, and the proposition \emph{Symbolic shape}
 (box on the constant area, Subsection~\ref{sec:th-caract}) directly gives the limit obtained below.
@@ -1065,7 +1070,7 @@ choice since $v$ already satisfied~(E).
 \end{qabox}
 
 \begin{qabox}{What is the limit for ellipses of fixed shape?}
-The construction is defined in Document~0, Subsection~2.4 (definition, figure and nestedness).
+The construction is defined in \mfcrenvoi{Document~0}, \mfcrenvoi{Subsection~2.4} (definition, figure and nestedness).
 
 \textbf{Limit.} $b(\lambda)^2=\lambda^2b_A^2+O(\lambda)$ with
 $b_A^2=\sin^2(B-C)+\tfrac14\cos^2(B-C)$, and the symbolic shape is an ellipse of area
@@ -1091,8 +1096,8 @@ triangle and for the triangle $(5\pi/12,\pi/3,\pi/4)$, so it is not constant.
 
 \begin{qabox}{What happens when the symbolic area is constant?}
 \begin{proposition}[Symbolic shape]
-Every construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$ (Document~0,
-Subsection~2.6) satisfies~(H), with $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ and
+Every construction by a convex set~$K_0(A,B,C)$ oriented by~$(OX)$ (\mfcrenvoi{Document~0},
+\mfcrenvoi{Subsection~2.6}) satisfies~(H), with $K_A^\infty=\rho_A\bigl(K_0(A,B,C)\bigr)$ and
 $a(A,B,C)=\operatorname{Area}\bigl(K_0(A,B,C)\bigr)$.
 \end{proposition}
 
@@ -1131,7 +1136,7 @@ conclude by~(2).
 Every construction by discs (whatever the rule~$f$) is a construction by the
 unit disc oriented by $(OX)$, with ratio~$1$. The elliptic construction is not
 of this form, since its ellipses change shape with~$\lambda$, but its symbolic
-shape is also the unit disc (Document~3), so that~(1) gives the ratio~$1$ as
+shape is also the unit disc (\mfcrenvoi{Document~3}), so that~(1) gives the ratio~$1$ as
 well.
 \end{remark}
 
@@ -1142,7 +1147,7 @@ shapes matter, through equation~(E).
 \end{qabox}
 
 \begin{qabox}{What is the limit for squares oriented by $(OA)$?}
-The construction is defined in Document~0, Subsection~2.5 (definition, figure and nestedness).
+The construction is defined in \mfcrenvoi{Document~0}, \mfcrenvoi{Subsection~2.5} (definition, figure and nestedness).
 
 \textbf{Limit.} $K_A(\lambda)/\lambda$ converges to the square of centre~$O$
 with a vertex at~$A$, of area~$2$ whatever the triangle; the limit is
@@ -1150,7 +1155,7 @@ $\pi/2$ times that of the circular construction.
 \end{qabox}
 
 \begin{qabox}{What is the limit for ellipses oriented by $(OA)$ of fixed shape?}
-The construction is defined in Document~0, Subsection~2.7 (definition, figure and nestedness).
+The construction is defined in \mfcrenvoi{Document~0}, \mfcrenvoi{Subsection~2.7} (definition, figure and nestedness).
 
 \textbf{Limit.} By the proposition \emph{Symbolic shape}, $K_A(\lambda)/\lambda$
 converges to the ellipse of centre~$O$ with semi-axes $1$ along~$(OA)$ and $b$
@@ -1209,7 +1214,7 @@ the author can be contacted through his ORCID profile
 
 \begin{indraft}
 For each construction, an animation shows how the shapes $K_X(\lambda)$ and the
-symbolic shapes $K_X^\infty$ (Section~1) change with the triangle.
+symbolic shapes $K_X^\infty$ (\mfcrenvoi{Section~1}) change with the triangle.
 An animation cannot be shown in a PDF: to watch it, open the Colab link given
 in the caption of the figure of each construction. Each figure below shows,
 for the scalene acute triangle $(2\pi/9,4\pi/9,\pi/3)$, the same for all the
