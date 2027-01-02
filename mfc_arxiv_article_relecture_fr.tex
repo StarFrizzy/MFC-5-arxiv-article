@@ -584,7 +584,7 @@ détermine quelles constructions le partagent.
 
 \section{Caractérisation}\label{sec:theoremes}
 
-%%% DEBUT 4-prolegomenes (document 4, commit 98520d0)
+%%% DEBUT 4-prolegomenes (document 4, commit 5e2fd34)
 \subsection{Prolégomènes~: Formes symboliques}\label{sec:prolegomenes}
 
 \begin{indraft}
@@ -649,7 +649,7 @@ pour tout triangle.
 Les formes symboliques des constructions étudiées dans ce document sont représentées en annexe.
 %%% FIN 4-prolegomenes
 
-%%% DEBUT 4-theoremes (document 4, commit 98520d0)
+%%% DEBUT 4-theoremes (document 4, commit 5e2fd34)
 \begin{indraft}
 Les trois constructions des encadrés de cette section sont définies dans le \colorbox{yellow}{document~0},
 \colorbox{yellow}{section~2} (\emph{Exemples de constructions}), avec le repère $(A_0;u,v)$ et les
@@ -1017,7 +1017,10 @@ $\bigl(f(t),f(\sigma t),f(\sigma^2 t)\bigr)$, qui doit appartenir au plan de
 $\mathbb{R}^3$ orthogonal à $\bigl(p(t),p(\sigma t),p(\sigma^2 t)\bigr)$~; la formule
 du point~(2) du théorème est la projection orthogonale de
 $\bigl(v(t),v(\sigma t),v(\sigma^2 t)\bigr)$ sur ce plan
-(figure~\ref{fig:E-orbit}).
+(figure~\ref{fig:E-orbit}). Avec $w=p\,f$, (E) s'écrit $w+w\circ\sigma+w\circ\sigma^2=0$~:
+c'est un cas élémentaire d'équation cohomologique, et elle équivaut à l'existence
+d'une fonction $q$ telle que $w=q-q\circ\sigma$ (voir par
+exemple~\cite{katok-hasselblatt} pour ces équations en systèmes dynamiques).
 
 \begin{center}
 \IfFileExists{figures/questions/fig_E_orbit.pdf}{%
@@ -1183,7 +1186,7 @@ la limite vaut $1/b$ fois celle de la construction circulaire.
 
 \section{Conclusion}
 
-%%% DEBUT 4-conclusion (document 4, commit 98520d0)
+%%% DEBUT 4-conclusion (document 4, commit 5e2fd34)
 \begin{inprogress}
 Quand $\lambda\to+\infty$, la fonctionnelle de toute construction vérifiant~(H)
 ne dépend plus que des aires de ses formes symboliques. Les théorèmes de la
@@ -1219,7 +1222,7 @@ exemple parce qu'elle oscille.
 %%% FIN 4-conclusion
 
 \clearpage
-%%% DEBUT 4-annexe (document 4, commit 98520d0)
+%%% DEBUT 4-annexe (document 4, commit 5e2fd34)
 \section*{Annexe~: visualisations des formes symboliques}
 \addcontentsline{toc}{section}{Annexe~: visualisations des formes symboliques}
 
@@ -1446,16 +1449,22 @@ arXiv:2101.03734 [math.MG], 2021, \url{https://arxiv.org/abs/2101.03734}.
 L.~Mimoun, \emph{Une famille de fonctionnelles à un paramètre sur les formes de
 triangles~: deux constructions de référence, étude complète}, fichier annexe joint
 à cet article sur arXiv.
-%%% DEBUT 4-bib-schneider (document 4, commit 98520d0)
+%%% DEBUT 4-bib-schneider (document 4, commit 5e2fd34)
 \bibitem{schneider}
 R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~151, Cambridge University
 Press, 2014.
 %%% FIN 4-bib-schneider
-%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit 98520d0)
+%%% DEBUT 4-bib-bibmath-eq3 (document 4, commit 5e2fd34)
 \bibitem{bibmath-eq3}
 Star\_Frizzy, gebrane, etzz2c \emph{et al.}, \emph{Une équation fonctionnelle à trois termes}, forum Bibm@th, décembre~2026, \url{https://www.bibmath.net/forums/d/18550-une-equation-fonctionnelle-a-trois-termes}. Résolution dans le cas général $T^n=\mathrm{id}$, y compris lorsque $p$ s'annule.
 %%% FIN 4-bib-bibmath-eq3
+%%% DEBUT 4-bib-katok-hasselblatt (document 4, commit 5e2fd34)
+\bibitem{katok-hasselblatt}
+A.~Katok, B.~Hasselblatt, \emph{Introduction to the Modern Theory of
+Dynamical Systems}, Encyclopedia of Mathematics and its Applications~54,
+Cambridge University Press, 1995.
+%%% FIN 4-bib-katok-hasselblatt
 \end{thebibliography}
 
 \printeditnotes
