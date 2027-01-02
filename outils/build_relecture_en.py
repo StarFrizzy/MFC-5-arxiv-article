@@ -180,7 +180,7 @@ preambule = '\n'.join(l for l in d4[:d4.index(r'\begin{document}')].split('\n')
                       if l.startswith((r'\newtheorem', r'\theoremstyle', r'\renewcommand{\mfgdraftlabel}')))
 tex = changer(
     principal,
-    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}', 1),
+    (r'\input{mfc_preamble}', '\\input{mfc_preamble}\n\\input{mfc_draft}\n\\renewenvironment{inprogress}{}{}\n\\renewenvironment{indraft}{}{}', 1),
     (r'\begin{document}', preambule + '\n\n\\begin{document}', 1),
     (r'\section{Two reference constructions}',
      r'\section{Two reference constructions}\label{sec:reference}', 1),
